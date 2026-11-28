@@ -1,0 +1,24 @@
+body {
+  background: #101112;
+  isolation: isolate;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(135deg, #ffffff08, transparent 45%, #0005), url('/backgrounds/basalt-site.webp');
+  background-position: center;
+  background-size:
+    cover,
+    max(2400px, 190vw) auto;
+  background-repeat: no-repeat;
+  filter: contrast(1.35);
+  pointer-events: none;
+  z-index: -1;
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+  body::before {
+    display: none;
+  }
+}

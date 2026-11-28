@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr" data-site-locale="zh">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="/assets/icon-DOE4HP7g.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+    <title>自定义应用接入模型切换 · EchoBird 文档</title>
+    <script type="module" crossorigin src="/assets/docs-Bn71nT5T.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/assets/site-translations-CV43YhLl.js">
+    <link rel="stylesheet" crossorigin href="/assets/docs-DOqtvY2a.css">
+  <meta name="description" content="用 JSON 连接器，让 EchoBird 为本机已安装的应用切换模型。" /><!--site-seo-start--><link rel="canonical" href="https://echobird.ai/zh/docs/application-connector/" /><link rel="alternate" hreflang="zh-CN" href="https://echobird.ai/zh/docs/application-connector/" /><link rel="alternate" hreflang="en" href="https://echobird.ai/docs/application-connector/" /><link rel="alternate" hreflang="x-default" href="https://echobird.ai/docs/application-connector/" /><meta property="og:locale" content="zh_CN" /><meta property="og:title" content="自定义应用接入模型切换 · EchoBird 文档" /><meta property="og:description" content="用 JSON 连接器，让 EchoBird 为本机已安装的应用切换模型。" /><!--site-seo-end--></head>
+  <body>
+    <a class="skip-link" href="#doc-main">跳到正文</a>
+    <header class="docs-header">
+      <div class="docs-header-inner">
+        <a class="docs-brand" href="/zh/"
+          ><img src="/brand/bird.png" width="34" height="34" alt="" /><span>EchoBird</span
+          ><span class="docs-brand-label">文档</span></a
+        >
+        <div class="docs-search">
+          <label class="visually-hidden" for="doc-search">搜索文档</label>
+          <input
+            id="doc-search"
+            type="search"
+            placeholder="搜索页面、操作或问题"
+            autocomplete="off"
+            aria-controls="doc-search-results"
+            aria-expanded="false"
+            aria-autocomplete="list"
+            role="combobox"
+            aria-haspopup="listbox"
+          />
+          <kbd class="search-key" aria-hidden="true">/</kbd>
+          <div class="doc-search-panel" hidden>
+            <p class="search-caption" role="status"></p>
+            <div id="doc-search-results" role="listbox" aria-label="搜索结果"></div>
+            <p class="search-hint">上下选择 · Enter 打开 · Esc 关闭</p>
+          </div>
+        </div>
+        <nav class="docs-top-links" aria-label="官网导航">
+          <a href="/zh/">首页</a
+          ><a
+            href="https://github.com/edison7009/EchoBird"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          ><!--site-language-start--><a class="site-language" data-site-language href="/docs/application-connector/" lang="en" hreflang="en">English</a><!--site-language-end--><a href="/zh/#download">更多下载</a>
+        </nav>
+        <button
+          class="docs-menu-button"
+          type="button"
+          aria-controls="doc-sidebar"
+          aria-expanded="false"
+        >目录</button>
+      </div>
+    </header>
+    <div class="docs-layout">
+      <aside class="docs-sidebar" id="doc-sidebar" aria-label="目录">
+        <div class="sidebar-heading">使用指南</div>
+        <nav id="doc-chapters" aria-label="使用指南">
+          <!--doc-chapters-start--><section class="doc-nav-group"><h2>开始使用</h2><a href="/zh/docs/">认识 EchoBird</a><a href="/zh/docs/quick-start/">第一次使用</a><a href="/zh/docs/navigation/">界面与页面导航</a></section><section class="doc-nav-group"><h2>核心工作流</h2><a href="/zh/docs/apps/">应用桌面与商店</a><a href="/zh/docs/accounts/">账号中心</a><a href="/zh/docs/models/">模型中心</a><a href="/zh/docs/smart-access/">智能接入</a><a href="/zh/docs/statistics/">请求统计</a><a href="/zh/docs/assistant/">AI 助手</a><a href="/zh/docs/local-models/">本地大模型</a></section><section class="doc-nav-group"><h2>桌面与扩展</h2><a href="/zh/docs/voice/">语音输入与划词</a><a href="/zh/docs/usage-island/">用量岛</a><a href="/zh/docs/pets/">宠物与 TokenPet</a><a href="/zh/docs/plugins/">插件</a><a href="/zh/docs/news/">AI 资讯</a><a href="/zh/docs/career/">AI 生涯</a></section><section class="doc-nav-group"><h2>帮助与参考</h2><a href="/zh/docs/settings/">设置与个性化</a><a href="/zh/docs/workflows/">组合使用教程</a><a href="/zh/docs/support/">意见反馈与更新日志</a><a href="/zh/docs/troubleshooting/">常见问题与排查</a></section><section class="doc-nav-group"><h2>开放接口</h2><a href="/zh/docs/open-bridge/">读取和调用 EchoBird</a><a href="/zh/docs/application-connector/" aria-current="page">自定义应用接入模型切换</a><a href="/zh/docs/model-import/">模型商/中转站 快速导入</a></section><!--doc-chapters-end-->
+        </nav>
+        <a class="docs-help" href="mailto:hi@echobird.ai">联系 EchoBird</a>
+      </aside>
+      <button class="sidebar-backdrop" type="button" aria-label="关闭目录" hidden></button>
+      <main id="doc-main" tabindex="-1">
+        <article class="doc-article">
+          <div class="doc-breadcrumb" aria-label="当前位置">
+            <span>使用文档</span><span>/</span><span id="doc-group">开放接口</span>
+          </div>
+          <h1 id="doc-title">自定义应用接入模型切换</h1>
+          <p class="doc-summary">
+            <span id="doc-summary">用 JSON 连接器，让 EchoBird 为本机已安装的应用切换模型。</span><span class="doc-summary-links" id="doc-summary-links"><!--doc-summary-links-start--><!--doc-summary-links-end--></span>
+          </p>
+          <div class="doc-body" id="doc-body"><!--doc-body-start--><section aria-labelledby="connector-workflow"><h2 id="connector-workflow">接入已安装的应用</h2><ol class="doc-steps"><li>在应用详情选择<strong>接入到模型切换</strong>，发送填入 AI 助手输入框的短语。助手询问时，可以提供官网、配置文档或源码仓库链接。</li><li>助手核实支持后会询问是否接入。回复确认后，由 EchoBird 查找应用配置并完成接入。成功后，应用会出现在<strong>「我的」</strong>。</li><li>在「我的」里选一个兼容模型，用底部按钮切换或启动。要撤销切换，选择<strong>恢复切换前的配置</strong>并应用。</li></ol></section><section aria-labelledby="connector-format"><h2 id="connector-format">连接器 v1 格式</h2><p>应用需要有一个不超过 1 MiB 的现有 JSON 配置文件，API 基础地址、模型 ID 和密钥分别保存为文本字段。Chat Completions 使用 <code>openai</code>，Responses API 使用 <code>openai-responses</code>，Messages API 使用 <code>anthropic</code>。路径数组逐项填写从根对象到字段的原始键名。</p><pre><code>{
+  "version": 1,
+  "protocol": "openai",
+  "fields": {
+    "baseUrl": ["provider", "baseURL"],
+    "modelId": ["provider", "model"],
+    "apiKey": ["provider", "apiKey"]
+  }
+}</code></pre><p>这个示例对应 <code>provider</code> 对象下的三个字段。草稿只填写字段路径，实际值由 EchoBird 从所选模型取得。恢复时只还原仍保留 EchoBird 写入值的字段，用户后来手动修改的字段会保留。</p></section><!--doc-body-end--></div>
+          <nav class="doc-pagination" aria-label="相邻文档">
+            <!--doc-pagination-start--><a class="doc-previous" href="/zh/docs/open-bridge/"><small>上一章</small><strong>读取和调用 EchoBird</strong></a><a class="doc-next" href="/zh/docs/model-import/"><small>下一章</small><strong>模型商/中转站 快速导入</strong></a><!--doc-pagination-end-->
+          </nav>
+        </article>
+        <footer class="docs-footer">
+          <span>© 2026 EchoBird</span
+          ><a
+            href="https://github.com/edison7009/EchoBird/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            >反馈文档问题</a
+          >
+        </footer>
+      </main>
+      <aside class="doc-toc" aria-label="本页内容">
+        <div>本页内容</div>
+        <nav id="doc-outline"><!--doc-outline-start--><a href="/zh/docs/application-connector/#connector-workflow" data-heading="connector-workflow">接入已安装的应用</a><a href="/zh/docs/application-connector/#connector-format" data-heading="connector-format">连接器 v1 格式</a><!--doc-outline-end--></nav>
+      </aside>
+    </div>
+    <div class="visually-hidden" id="doc-announcement" aria-live="polite"></div>
+    <noscript
+      ><p class="no-script">
+        请启用 JavaScript 以浏览文档目录和正文。你也可以通过 hi@echobird.ai 联系我们。
+      </p></noscript
+    >
+  </body>
+</html>

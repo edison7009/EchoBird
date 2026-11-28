@@ -1,3 +1,5 @@
+@import './site-backdrop.css';
+
 * {
   box-sizing: border-box;
   cursor: default;
@@ -8,19 +10,9 @@ html {
 }
 body {
   margin: 0;
-  background: #272c2f;
   color: #f0f0eb;
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   -webkit-font-smoothing: antialiased;
-}
-body:before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: url(/backgrounds/basalt-dark.png) center/cover;
-  opacity: 0.8;
-  pointer-events: none;
-  z-index: -1;
 }
 a {
   color: inherit;
@@ -517,13 +509,6 @@ footer {
     scroll-behavior: auto;
   }
 }
-body {
-  isolation: isolate;
-}
-body:before {
-  opacity: 0.8;
-}
-
 .b .live-demo {
   margin: 0;
   min-width: 0;
@@ -560,28 +545,6 @@ body:before {
 }
 .hero-promise > span {
   white-space: nowrap;
-}
-
-/* Large-scale black basalt surrounds the finer-grained desktop surface. */
-body {
-  background: #101112;
-}
-body:before {
-  display: block;
-  background-image:
-    linear-gradient(135deg, #ffffff08, transparent 45%, #0005), url('/backgrounds/basalt-dark.png');
-  background-position: center;
-  background-size:
-    cover,
-    max(2400px, 190vw) auto;
-  background-repeat: no-repeat;
-  opacity: 1;
-  filter: contrast(1.35);
-}
-@media (forced-colors: active), (prefers-contrast: more) {
-  body:before {
-    display: none;
-  }
 }
 
 .b .hero .eyebrow {
@@ -1306,7 +1269,7 @@ body:before {
 .site-language-options {
   position: absolute;
   inset-inline-end: 0;
-  top: calc(100% + 12px);
+  top: 100%;
   z-index: 100;
   display: grid;
   row-gap: 4px;
@@ -1331,6 +1294,15 @@ body:before {
 .site-language-options a[aria-current] {
   background: #ffffff0d;
 }
+[data-open-api-menu] summary {
+  padding-block: 8px;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+}
+[data-open-api-menu] .site-language-options {
+  inset-inline: 0 auto;
+}
 html[dir='rtl'] .install-command code {
   direction: ltr;
   unicode-bidi: isolate;
@@ -1348,8 +1320,16 @@ html[dir='rtl'] .install-command code {
 }
 
 @media (max-width: 400px) {
+  nav#home {
+    height: auto;
+    min-height: 72px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding-block: 10px;
+  }
   .navlinks {
     gap: 8px;
+    margin-inline-start: auto;
   }
 }
 

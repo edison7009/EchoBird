@@ -87,6 +87,40 @@ export const modelImportEnglish = {
   ].join(''),
 };
 
+const applicationConnectorExample = `<pre><code>{
+  "version": 1,
+  "protocol": "openai",
+  "fields": {
+    "baseUrl": ["provider", "baseURL"],
+    "modelId": ["provider", "model"],
+    "apiKey": ["provider", "apiKey"]
+  }
+}</code></pre>`;
+
+export const applicationConnectorEnglish = {
+  id: 'application-connector',
+  title: 'Connect an App to Model Switching',
+  summary: 'Use a JSON connector to switch models in an installed application from EchoBird.',
+  body: [
+    section(
+      'connector-workflow',
+      'Connect an installed app',
+      steps([
+        'Open the app’s details, select <strong>Connect to model switching</strong> and send the prefilled phrase in the AI Assistant. Provide an official website, configuration docs or source repository if asked and you have a link.',
+        'If the assistant verifies support, reply to its confirmation question. When EchoBird finds the app’s configuration and completes the connection, the app appears under <strong>My apps</strong>.',
+        'Select a compatible model under My apps and use the existing switch or launch controls. To undo a switch, select <strong>Restore settings from before the switch</strong> and apply it.',
+      ])
+    ),
+    section(
+      'connector-format',
+      'Connector v1 format',
+      '<p>Select an existing JSON file up to 1 MiB that stores three separate string fields for the API base URL, model ID and key. Use <code>openai</code> for Chat Completions, <code>openai-responses</code> for the Responses API, or <code>anthropic</code> for the Messages API. Each path lists the exact object keys from the root to the field.</p>' +
+        applicationConnectorExample +
+        '<p>The example maps three fields inside <code>provider</code>. Supply field paths only. EchoBird gets the values from the model you select. Restore reverts mapped fields that still contain the values written by EchoBird and preserves later manual edits.</p>'
+    ),
+  ].join(''),
+};
+
 export const docsGroups = ['开始使用', '核心工作流', '桌面与扩展', '帮助与参考', '开放接口'];
 export const docsArticles = [
   {
@@ -1082,7 +1116,7 @@ export const docsArticles = [
   {
     id: 'open-bridge',
     group: '开放接口',
-    title: '应用读取和调用 EchoBird',
+    title: '读取和调用 EchoBird',
     summary: 'OpenBridge：让本机的其他应用读取 EchoBird 的账号和模型列表，并调用 EchoBird 切换模型或账号。',
     body: [
       `<p class="doc-lead">OpenBridge 是 EchoBird 在本机提供的开放接口。终端、编辑器插件或你自己的脚本可以通过它读取某个工具在 EchoBird 里的账号和模型，并让 EchoBird 切换到其中一项，例如额度用完时自动换一个账号继续工作。切换仍由 EchoBird 完成，接入方不需要读写任何工具的配置文件。</p>`,
@@ -1185,6 +1219,30 @@ curl -s -X POST -H "Authorization: Bearer $TOKEN" \\
           '切换会改变该工具全局的登录或模型，正在使用它的其他窗口也会受影响。请只在用户开启了相应功能、或明确操作时才切换，不要频繁轮询切换。',
           '接口按 <code>bridgeVersion</code> 演进：同一版本内只会新增字段，不会改变已有字段的含义。',
         ])
+      ),
+    ].join(''),
+  },
+  {
+    id: 'application-connector',
+    group: '开放接口',
+    title: '自定义应用接入模型切换',
+    summary: '用 JSON 连接器，让 EchoBird 为本机已安装的应用切换模型。',
+    body: [
+      section(
+        'connector-workflow',
+        '接入已安装的应用',
+        steps([
+          '在应用详情选择<strong>接入到模型切换</strong>，发送填入 AI 助手输入框的短语。助手询问时，可以提供官网、配置文档或源码仓库链接。',
+          '助手核实支持后会询问是否接入。回复确认后，由 EchoBird 查找应用配置并完成接入。成功后，应用会出现在<strong>「我的」</strong>。',
+          '在「我的」里选一个兼容模型，用底部按钮切换或启动。要撤销切换，选择<strong>恢复切换前的配置</strong>并应用。',
+        ])
+      ),
+      section(
+        'connector-format',
+        '连接器 v1 格式',
+        '<p>应用需要有一个不超过 1 MiB 的现有 JSON 配置文件，API 基础地址、模型 ID 和密钥分别保存为文本字段。Chat Completions 使用 <code>openai</code>，Responses API 使用 <code>openai-responses</code>，Messages API 使用 <code>anthropic</code>。路径数组逐项填写从根对象到字段的原始键名。</p>' +
+          applicationConnectorExample +
+          '<p>这个示例对应 <code>provider</code> 对象下的三个字段。草稿只填写字段路径，实际值由 EchoBird 从所选模型取得。恢复时只还原仍保留 EchoBird 写入值的字段，用户后来手动修改的字段会保留。</p>'
       ),
     ].join(''),
   },

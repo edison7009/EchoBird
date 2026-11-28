@@ -149,6 +149,13 @@ test('all website languages have complete translated homes and only two document
     assert.match(html, /class="site-language-label" lang="en">Language<\/span>/, locale);
     assert.match(html, /class="site-language-icon"[^>]+aria-hidden="true"/, locale);
     assert.ok(html.includes(`href="${docPath(locale)}"`), locale);
+    const openApi = html.match(/<!--open-api-menu-start-->(.*?)<!--open-api-menu-end-->/)?.[1];
+    assert.ok(html.indexOf('<!--open-api-menu-start-->') < html.indexOf('class="docs-link"'), locale);
+    assert.deepEqual(
+      [...(openApi ?? '').matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
+      ['open-bridge', 'application-connector', 'model-import'].map((id) => docPath(locale, id)),
+      locale
+    );
     assert.ok(
       html.includes(
         `/demo.html?lang=${locale === 'tr' ? 'tr' : ['zh', 'zh-Hant'].includes(locale) ? 'zh' : 'en'}`

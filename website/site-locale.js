@@ -98,8 +98,7 @@ export function initializeSiteLocale() {
       }
     });
   }
-  const menu = document.querySelector('[data-site-language-menu]');
-  if (menu) {
+  for (const menu of document.querySelectorAll('[data-site-language-menu], [data-open-api-menu]')) {
     document.addEventListener('click', (event) => {
       if (!menu.contains(event.target)) menu.open = false;
     });
@@ -108,6 +107,16 @@ export function initializeSiteLocale() {
         menu.open = false;
         menu.querySelector('summary').focus();
       }
+    });
+    menu.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') menu.open = true;
+    });
+    menu.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !menu.contains(document.activeElement))
+        menu.open = false;
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (!menu.contains(event.relatedTarget) && !menu.matches(':hover')) menu.open = false;
     });
   }
   return locale;

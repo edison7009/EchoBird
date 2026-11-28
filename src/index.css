@@ -157,7 +157,7 @@
 /* Approved fine-sand basalt: static grain and pores over the current palette.
    Transparent shadows/highlights retain the theme's underlying base color. */
 .app-background-basalt {
-  background-image: url('/backgrounds/basalt-dark.png');
+  background-image: url('/backgrounds/basalt-site.webp');
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;

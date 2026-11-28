@@ -72,13 +72,23 @@ function rootAssets(html, locale) {
     return `${attr}="/${raw}"`;
   });
 }
+function renderHeaderMenu(attributes, summary, links) {
+  return `<details class="site-language-menu" ${attributes}>${summary}<div class="site-language-options">${links}</div></details>`;
+}
 function renderLanguageLink(html, locale, article) {
   let control;
   if (article) {
     const target = locale === 'zh' ? 'en' : 'zh';
     control = `<a class="site-language" data-site-language href="${docPath(target, article)}" lang="${target}" hreflang="${target}">${target === 'en' ? 'English' : '中文'}</a>`;
   } else {
-    control = `<details class="site-language-menu" data-site-language-menu><summary class="site-language" dir="ltr" aria-label="Language / ${escapeHtml(homeTranslations[locale]?.['aria.language'] || (locale === 'zh' ? '选择语言' : 'Choose language'))}"><svg class="site-language-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z" /></svg><span class="site-language-label" lang="en">Language</span></summary><div class="site-language-options">${siteLocales.map((code) => `<a class="site-language" data-site-language="${code}" href="${homePath(code)}" dir="auto" lang="${siteLanguages[code].tag}" hreflang="${siteLanguages[code].tag}"${code === locale ? ' aria-current="true"' : ''}>${siteLanguages[code].label}</a>`).join('')}</div></details>`;
+    const summary = `<summary class="site-language" dir="ltr" aria-label="Language / ${escapeHtml(homeTranslations[locale]?.['aria.language'] || (locale === 'zh' ? '选择语言' : 'Choose language'))}"><svg class="site-language-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z" /></svg><span class="site-language-label" lang="en">Language</span></summary>`;
+    const links = siteLocales
+      .map(
+        (code) =>
+          `<a class="site-language" data-site-language="${code}" href="${homePath(code)}" dir="auto" lang="${siteLanguages[code].tag}" hreflang="${siteLanguages[code].tag}"${code === locale ? ' aria-current="true"' : ''}>${siteLanguages[code].label}</a>`
+      )
+      .join('');
+    control = renderHeaderMenu('data-site-language-menu', summary, links);
   }
   if (html.includes('<!--site-language-start-->'))
     return html.replace(
@@ -110,6 +120,28 @@ export function renderHome(html, locale = 'zh') {
   }
   html = rootAssets(html, locale);
   html = renderLanguageLink(html, locale);
+  if (html.includes('<!--open-api-menu-start-->')) {
+    const language = docsLocale(locale);
+    const links = [
+      ['open-bridge', '外部读取和调用', 'Read and control'],
+      ['application-connector', '自定义应用接入', 'App integration'],
+      ['model-import', '模型商 / 站长接入', 'Providers / relays'],
+    ];
+    const items = links
+      .map(
+        ([id, zh, en]) => `<a href="${docPath(language, id)}">${language === 'zh' ? zh : en}</a>`
+      )
+      .join('');
+    html = replaceRegion(
+      html,
+      'open-api-menu',
+      renderHeaderMenu(
+        `data-open-api-menu lang="${siteLanguages[language].tag}"`,
+        `<summary>${uiStrings[language].groups.开放接口}</summary>`,
+        items
+      )
+    );
+  }
   if (locale === 'zh')
     html = html.replace(/(<div class="cloud-downloads"[^>]*)\bhidden\b([^>]*>)/, '$1$2');
   if (locale !== 'zh')
