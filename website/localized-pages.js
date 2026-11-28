@@ -1,5 +1,6 @@
 import { homeTranslations, uiStrings } from './site-translations.js';
 import { getOrderedArticles, localizedDocBody } from './docs-locales.js';
+import { modelImportSummaryLinks } from './model-import-integrations.js';
 import { docPath, homePath } from './site-locale.js';
 import { siteLanguages, siteLocales, docsLocales, docsLocale } from './site-language-config.js';
 const origin = 'https://echobird.ai';
@@ -177,7 +178,8 @@ export function renderDocs(html, locale = 'zh', id = 'welcome') {
       .join('')
   );
   html = textAt(html, 'doc-title', article.title, 'h1');
-  html = textAt(html, 'doc-summary', article.summary, 'p');
+  html = textAt(html, 'doc-summary', article.summary);
+  html = replaceRegion(html, 'doc-summary-links', modelImportSummaryLinks(id, locale));
   html = textAt(html, 'doc-group', ui.groups[article.group]);
   html = html
     .replace(/href="\.\/#download"/g, `href="${homePath(locale)}#download"`)

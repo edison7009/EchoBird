@@ -12,7 +12,7 @@ import { shouldShowChineseMirrors } from './download.js';
 
 test('every English chapter has a complete translation with the same structure and anchors', () => {
   const english = getDocsArticles('en');
-  assert.equal(english.length, 21);
+  assert.equal(english.length, docsArticles.length);
   for (const source of docsArticles) {
     const translated = english.find((a) => a.id === source.id);
     assert.ok(translated);
@@ -57,6 +57,20 @@ test('localized document URLs resolve and search the requested language', () => 
   assert.equal(route.article.title, 'Models');
   assert.equal(searchDocs('TokenPet', 'en')[0].article.id, 'pets');
   assert.ok(searchDocs('account', 'en').length > 0);
+});
+test('model import summary links point to their own platform guides in both languages', async () => {
+  const template = await readFile(new URL('./docs.html', import.meta.url), 'utf8');
+  for (const locale of docsLocales) {
+    const html = renderDocs(template, locale, 'model-import');
+    const links = html.match(/<!--doc-summary-links-start-->(.*?)<!--doc-summary-links-end-->/)[1];
+    for (const [anchor, name] of [
+      ['new-api-integration', 'New API'],
+      ['sub2api-integration', 'Sub2API'],
+    ]) {
+      assert.ok(links.includes(`<a href="${docPath(locale, 'model-import')}#${anchor}">${name}</a>`));
+      assert.ok(html.includes(`<details id="${anchor}"><summary>${name}</summary>`));
+    }
+  }
 });
 test('Chinese mirror visibility follows an explicit URL language before other preferences', () => {
   assert.equal(shouldShowChineseMirrors({ language: 'zh-CN' }, 'zh-CN', 'en'), false);

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr" data-site-locale="zh">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="/assets/icon-DOE4HP7g.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+    <title>模型商/中转站 快速导入 · EchoBird 文档</title>
+    <script type="module" crossorigin src="/assets/docs-Bnpn48Z1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/assets/site-translations-BUlNzg4a.js">
+    <link rel="stylesheet" crossorigin href="/assets/docs-HJfEO19A.css">
+  <meta name="description" content="在控制台添加「导入到 EchoBird」复制图标，让你的客户快速导入模型配置。" /><!--site-seo-start--><link rel="canonical" href="https://echobird.ai/zh/docs/model-import/" /><link rel="alternate" hreflang="zh-CN" href="https://echobird.ai/zh/docs/model-import/" /><link rel="alternate" hreflang="en" href="https://echobird.ai/docs/model-import/" /><link rel="alternate" hreflang="x-default" href="https://echobird.ai/docs/model-import/" /><meta property="og:locale" content="zh_CN" /><meta property="og:title" content="模型商/中转站 快速导入 · EchoBird 文档" /><meta property="og:description" content="在控制台添加「导入到 EchoBird」复制图标，让你的客户快速导入模型配置。" /><!--site-seo-end--></head>
+  <body>
+    <a class="skip-link" href="#doc-main">跳到正文</a>
+    <header class="docs-header">
+      <div class="docs-header-inner">
+        <a class="docs-brand" href="/zh/"
+          ><img src="/brand/bird.png" width="34" height="34" alt="" /><span>EchoBird</span
+          ><span class="docs-brand-label">文档</span></a
+        >
+        <div class="docs-search">
+          <label class="visually-hidden" for="doc-search">搜索文档</label>
+          <input
+            id="doc-search"
+            type="search"
+            placeholder="搜索页面、操作或问题"
+            autocomplete="off"
+            aria-controls="doc-search-results"
+            aria-expanded="false"
+            aria-autocomplete="list"
+            role="combobox"
+            aria-haspopup="listbox"
+          />
+          <kbd class="search-key" aria-hidden="true">/</kbd>
+          <div class="doc-search-panel" hidden>
+            <p class="search-caption" role="status"></p>
+            <div id="doc-search-results" role="listbox" aria-label="搜索结果"></div>
+            <p class="search-hint">上下选择 · Enter 打开 · Esc 关闭</p>
+          </div>
+        </div>
+        <nav class="docs-top-links" aria-label="官网导航">
+          <a href="/zh/">首页</a
+          ><a
+            href="https://github.com/edison7009/EchoBird"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          ><!--site-language-start--><a class="site-language" data-site-language href="/docs/model-import/" lang="en" hreflang="en">English</a><!--site-language-end--><a href="/zh/#download">更多下载</a>
+        </nav>
+        <button
+          class="docs-menu-button"
+          type="button"
+          aria-controls="doc-sidebar"
+          aria-expanded="false"
+        >目录</button>
+      </div>
+    </header>
+    <div class="docs-layout">
+      <aside class="docs-sidebar" id="doc-sidebar" aria-label="目录">
+        <div class="sidebar-heading">使用指南</div>
+        <nav id="doc-chapters" aria-label="使用指南">
+          <!--doc-chapters-start--><section class="doc-nav-group"><h2>开始使用</h2><a href="/zh/docs/">认识 EchoBird</a><a href="/zh/docs/quick-start/">第一次使用</a><a href="/zh/docs/navigation/">界面与页面导航</a></section><section class="doc-nav-group"><h2>核心工作流</h2><a href="/zh/docs/apps/">应用桌面与商店</a><a href="/zh/docs/accounts/">账号中心</a><a href="/zh/docs/models/">模型中心</a><a href="/zh/docs/smart-access/">智能接入</a><a href="/zh/docs/statistics/">请求统计</a><a href="/zh/docs/assistant/">AI 助手</a><a href="/zh/docs/local-models/">本地大模型</a></section><section class="doc-nav-group"><h2>桌面与扩展</h2><a href="/zh/docs/voice/">语音输入与划词</a><a href="/zh/docs/usage-island/">用量岛</a><a href="/zh/docs/pets/">宠物与 TokenPet</a><a href="/zh/docs/plugins/">插件</a><a href="/zh/docs/news/">AI 资讯</a><a href="/zh/docs/career/">AI 生涯</a></section><section class="doc-nav-group"><h2>帮助与参考</h2><a href="/zh/docs/settings/">设置与个性化</a><a href="/zh/docs/workflows/">组合使用教程</a><a href="/zh/docs/support/">意见反馈与更新日志</a><a href="/zh/docs/troubleshooting/">常见问题与排查</a></section><section class="doc-nav-group"><h2>开放接口</h2><a href="/zh/docs/open-bridge/">应用读取和调用 EchoBird</a><a href="/zh/docs/model-import/" aria-current="page">模型商/中转站 快速导入</a></section><!--doc-chapters-end-->
+        </nav>
+        <a class="docs-help" href="mailto:hi@echobird.ai">联系 EchoBird</a>
+      </aside>
+      <button class="sidebar-backdrop" type="button" aria-label="关闭目录" hidden></button>
+      <main id="doc-main" tabindex="-1">
+        <article class="doc-article">
+          <div class="doc-breadcrumb" aria-label="当前位置">
+            <span>使用文档</span><span>/</span><span id="doc-group">开放接口</span>
+          </div>
+          <h1 id="doc-title">模型商/中转站 快速导入</h1>
+          <p class="doc-summary">
+            <span id="doc-summary">在控制台添加「导入到 EchoBird」复制图标，让你的客户快速导入模型配置。</span><span class="doc-summary-links" id="doc-summary-links"><!--doc-summary-links-start--><a href="/zh/docs/model-import/#new-api-integration">New API</a><a href="/zh/docs/model-import/#sub2api-integration">Sub2API</a><!--doc-summary-links-end--></span>
+          </p>
+          <div class="doc-body" id="doc-body"><!--doc-body-start--><section aria-labelledby="import-flow"><h2 id="import-flow">用户如何导入</h2><p>模型服务商和 New API、Sub2API 等中转站可以在模型旁放一个复制图标，悬停提示为「在 EchoBird 一键导入：设置 → 通用 → 合作链接导入」。用户点击图标复制链接。</p></section><section aria-labelledby="link-fields"><h2 id="link-fields">链接格式和字段</h2><p>链接以 <code>echobird://models/add?</code> 开头，用 <code>URLSearchParams</code> 编码查询参数。字段名区分大小写。服务同时支持 OpenAI 和 Anthropic 时，可在一条链接里带上两个地址。只支持一种协议时，填写对应的地址即可。</p><div class="doc-table" data-columns="3"><table><thead><tr><th scope="col">字段</th><th scope="col">是否必填</th><th scope="col">取值</th></tr></thead><tbody><tr><td><code>name</code></td><td>必填</td><td>模型在列表中的显示名称。</td></tr><tr><td><code>modelId</code></td><td>必填</td><td>服务商 API 接受的准确模型 ID。</td></tr><tr><td><code>baseUrl</code></td><td>至少一个地址</td><td>OpenAI 兼容基础地址，例如 https://api.example.invalid/v1。</td></tr><tr><td><code>anthropicUrl</code></td><td>至少一个地址</td><td>Anthropic 兼容基础地址，例如 https://api.example.invalid/anthropic。</td></tr><tr><td><code>apiKey</code></td><td>选填</td><td>当前用户的 API Key。免密钥服务或需要用户手动填写时可省略。</td></tr></tbody></table></div><p>地址必须使用 HTTP 或 HTTPS。请传入基础地址，去掉内嵌凭据、查询参数和片段。</p></section><section aria-labelledby="button-code"><h2 id="button-code">按钮代码</h2><p>将示例中的模型和 API 地址替换为实际值。在 HTTPS 控制台使用当前登录用户选择的模型和密钥生成链接。</p><pre><code>&lt;button type="button" id="copy-echobird"
+  title="在 EchoBird 一键导入：设置 → 通用 → 合作链接导入"
+  aria-label="导入到 EchoBird"&gt;
+  &lt;svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" aria-hidden="true"&gt;
+    &lt;rect x="8" y="8" width="13" height="13" rx="2" /&gt;
+    &lt;path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1" /&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;
+&lt;output id="echobird-copy-status"&gt;&lt;/output&gt;
+&lt;script type="module"&gt;
+  const params = new URLSearchParams({
+    name: 'Example Gateway',
+    modelId: 'example/model',
+    baseUrl: 'https://api.example.invalid/v1',
+    anthropicUrl: 'https://api.example.invalid/anthropic',
+    apiKey: 'demo-key',
+  });
+  const link = 'echobird://models/add?' + params.toString();
+
+  const copy = document.querySelector('#copy-echobird');
+  const status = document.querySelector('#echobird-copy-status');
+  copy.addEventListener('click', async () =&gt; {
+    try {
+      await navigator.clipboard.writeText(link);
+      status.textContent = '链接已复制';
+    } catch {
+      status.textContent = '复制失败';
+    }
+  });
+&lt;/script&gt;</code></pre><p>示例会为 <code>Example Gateway</code> 预填两个 API 地址和模型 ID <code>example/model</code>。可用示例地址和密钥验证导入和保存流程。</p><p>含 API Key 的链接本身就是凭据。请只在用户登录后的控制台生成，避免将它放入公开页面、统计事件或日志。</p></section><section aria-labelledby="gateway-integrations"><h2 id="gateway-integrations">New API 和 Sub2API 接入</h2><details id="new-api-integration"><summary>New API</summary><p>打开 <code>web/src/features/keys/components/data-table-row-actions.tsx</code>，搜索 <code>Copy Connection Info</code> 找到「复制连接信息」菜单项。把下面的代码贴在该项结束后、紧接着的 <code>&lt;DropdownMenuSeparator /&gt;</code> 之前。文件里已包含读取完整密钥、复制和消息提示所需的函数。<a href="https://github.com/QuantumNous/new-api/blob/04dfcbb7128982d78b63a2ecb15f6d20c7305f44/web/src/features/keys/components/data-table-row-actions.tsx#L237-L255">查看 New API 源码位置</a></p><pre><code>&lt;DropdownMenuItem
+  title="在 EchoBird 一键导入：设置 → 通用 → 合作链接导入"
+  disabled={isRealKeyLoading}
+  onClick={async () =&gt; {
+    const modelId = window.prompt("填写要导入的模型 ID")?.trim()
+    if (!modelId) return
+
+    const key = await resolveRealKey(apiKey.id)
+    if (!key) return
+
+    const root = getServerAddress().replace(/\/+$/, '').replace(/\/v1$/i, '')
+    const params = new URLSearchParams({
+      name: apiKey.name || modelId,
+      modelId,
+      baseUrl: root + '/v1',
+      anthropicUrl: root,
+      apiKey: key,
+    })
+    const link = 'echobird://models/add?' + params.toString()
+
+    if (await copyToClipboard(link)) toast.success("链接已复制")
+    else toast.error("复制失败")
+  }}
+&gt;
+  导入到 EchoBird
+  &lt;DropdownMenuShortcut&gt;
+    &lt;Copy size={16} /&gt;
+  &lt;/DropdownMenuShortcut&gt;
+&lt;/DropdownMenuItem&gt;</code></pre><p>示例同时填 OpenAI 和 Anthropic 的地址。用当前密钥实际可调用的模型 ID 测试。站点只为该模型提供一种协议时，删掉另一种地址对应的字段。</p><p>使用 Docker 部署时，在源码根目录构建镜像。然后回到原部署目录，把原 Compose 文件中 <code>new-api</code> 服务的 <code>image</code> 改为 <code>new-api:echobird</code>，执行 <code>docker compose up -d --no-deps new-api</code>。原来使用 <code>-f</code> 指定文件的，继续带上同一个参数。沿用现有数据库、卷和环境配置。</p><pre><code>docker build -t new-api:echobird .</code></pre></details><details id="sub2api-integration"><summary>Sub2API</summary><p>打开 <code>frontend/src/views/user/KeysView.vue</code>，搜索 <code>openUseKeyModal(row)</code> 找到「使用密钥」按钮。把下面的按钮紧接着贴在它后面。<a href="https://github.com/Wei-Shaw/sub2api/blob/f53641e53c8da5efd959595c1eac696bdc0a3a57/frontend/src/views/user/KeysView.vue#L402-L411">查看 Sub2API 源码位置</a></p><pre><code>&lt;button
+  v-if="row.group?.platform === 'openai' || row.group?.platform === 'anthropic'"
+  type="button"
+  title="在 EchoBird 一键导入：设置 → 通用 → 合作链接导入"
+  @click="importToEchoBird(row)"
+  class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500"
+&gt;
+  &lt;Icon name="copy" size="sm" /&gt;
+  &lt;span class="text-xs"&gt;导入到 EchoBird&lt;/span&gt;
+&lt;/button&gt;</code></pre><p>在同一个文件的 <code>&lt;script setup&gt;</code> 里，找到 <code>const copyToClipboard =</code>，把下面的函数粘贴到该函数结束后。按钮会在 OpenAI 和 Anthropic 分组的密钥行显示，并按分组填入对应的 API 地址。</p><pre><code>const importToEchoBird = async (row: ApiKey) =&gt; {
+  const platform = row.group?.platform
+  if (platform !== 'openai' &amp;&amp; platform !== 'anthropic') return
+
+  const modelId = window.prompt("填写要导入的模型 ID")?.trim()
+  if (!modelId) return
+
+  const root = (publicSettings.value?.api_base_url || window.location.origin)
+    .replace(/\/+$/, '')
+    .replace(/\/v1$/i, '')
+  const params = new URLSearchParams({
+    name: row.name || modelId,
+    modelId,
+    apiKey: row.key,
+  })
+  if (platform === 'openai') params.set('baseUrl', root + '/v1')
+  else params.set('anthropicUrl', root)
+  await clipboardCopy('echobird://models/add?' + params.toString(), "链接已复制")
+}</code></pre><p>使用 Docker 部署时，在源码根目录构建镜像。然后回到原部署目录，把原 Compose 文件中 <code>sub2api</code> 服务的 <code>image</code> 改为 <code>sub2api:echobird</code>，执行 <code>docker compose up -d --no-deps sub2api</code>。原来使用 <code>-f</code> 指定文件的，继续带上同一个参数。沿用现有数据库、卷和环境配置。</p><pre><code>docker build -t sub2api:echobird .</code></pre></details></section><!--doc-body-end--></div>
+          <nav class="doc-pagination" aria-label="相邻文档">
+            <!--doc-pagination-start--><a class="doc-previous" href="/zh/docs/open-bridge/"><small>上一章</small><strong>应用读取和调用 EchoBird</strong></a><!--doc-pagination-end-->
+          </nav>
+        </article>
+        <footer class="docs-footer">
+          <span>© 2026 EchoBird</span
+          ><a
+            href="https://github.com/edison7009/EchoBird/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            >反馈文档问题</a
+          >
+        </footer>
+      </main>
+      <aside class="doc-toc" aria-label="本页内容">
+        <div>本页内容</div>
+        <nav id="doc-outline"><!--doc-outline-start--><a href="/zh/docs/model-import/#import-flow" data-heading="import-flow">用户如何导入</a><a href="/zh/docs/model-import/#link-fields" data-heading="link-fields">链接格式和字段</a><a href="/zh/docs/model-import/#button-code" data-heading="button-code">按钮代码</a><a href="/zh/docs/model-import/#gateway-integrations" data-heading="gateway-integrations">New API 和 Sub2API 接入</a><!--doc-outline-end--></nav>
+      </aside>
+    </div>
+    <div class="visually-hidden" id="doc-announcement" aria-live="polite"></div>
+    <noscript
+      ><p class="no-script">
+        请启用 JavaScript 以浏览文档目录和正文。你也可以通过 hi@echobird.ai 联系我们。
+      </p></noscript
+    >
+  </body>
+</html>

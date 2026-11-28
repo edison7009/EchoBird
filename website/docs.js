@@ -1,6 +1,7 @@
 import { docsGroups } from './docs-content.js';
 import { resolveDocRoute, searchDocs } from './docs-model.js';
 import { getOrderedArticles, localizedDocBody } from './docs-locales.js';
+import { modelImportSummaryLinks } from './model-import-integrations.js';
 import { initializeSiteLocale, docPath } from './site-locale.js';
 import { uiStrings } from './site-translations.js';
 const locale = initializeSiteLocale();
@@ -9,6 +10,7 @@ const orderedArticles = getOrderedArticles(locale);
 
 const chapters = document.getElementById('doc-chapters');
 const body = document.getElementById('doc-body');
+const summaryLinks = document.getElementById('doc-summary-links');
 const toc = document.querySelector('.doc-toc nav');
 const menuButton = document.querySelector('.docs-menu-button');
 const backdrop = document.querySelector('.sidebar-backdrop');
@@ -111,12 +113,13 @@ document.addEventListener('keydown', (event) => {
 
 function renderRoute(initial = false) {
   const { article, heading } = resolveDocRoute(location.hash, locale, location.pathname);
-  if (article !== currentArticle) {
+  if (article.id !== currentArticle?.id) {
     currentArticle = article;
     document.title = `${article.title} · EchoBird ${ui.docs}`;
     document.getElementById('doc-title').textContent = article.title;
     document.getElementById('doc-group').textContent = ui.groups[article.group];
     document.getElementById('doc-summary').textContent = article.summary;
+    summaryLinks.innerHTML = modelImportSummaryLinks(article.id, locale);
     // All HTML is authored locally in docs-content.js; search input never enters this markup.
     body.innerHTML = localizedDocBody(article.body, locale);
     headings = [...body.querySelectorAll('h2[id]')];
@@ -133,7 +136,7 @@ function renderRoute(initial = false) {
     }
     const pagination = document.querySelector('.doc-pagination');
     pagination.replaceChildren();
-    const index = orderedArticles.indexOf(article);
+    const index = orderedArticles.findIndex((item) => item.id === article.id);
     for (const [other, label, className] of [
       [orderedArticles[index - 1], ui.previous, 'doc-previous'],
       [orderedArticles[index + 1], ui.next, 'doc-next'],
@@ -152,8 +155,12 @@ function renderRoute(initial = false) {
   closeMenu();
   closeSearch();
   requestAnimationFrame(() => {
-    const target = heading ? headings.find((item) => item.id === heading) : null;
-    forcedHeading = target?.id ?? null;
+    const target =
+      headings.find((item) => item.id === heading) ??
+      [...body.querySelectorAll('details[id]')].find((item) => item.id === heading);
+    const disclosure = target instanceof HTMLDetailsElement;
+    if (disclosure) target.open = true;
+    forcedHeading = disclosure ? target.closest('section')?.querySelector('h2[id]')?.id : target?.id;
     if (target)
       target.scrollIntoView({
         block: 'start',
@@ -256,4 +263,15 @@ document.addEventListener('keydown', (event) => {
   }
 });
 window.addEventListener('hashchange', () => renderRoute());
+summaryLinks.addEventListener('click', (event) => {
+  const link = event.target.closest('a');
+  if (
+    link?.hash === location.hash &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  )
+    renderRoute();
+});
 renderRoute(true);

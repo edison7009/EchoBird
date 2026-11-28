@@ -1,9 +1,11 @@
 import { docPath, homePath } from './site-locale.js';
-import { docsArticles, docsGroups } from './docs-content.js';
+import { docsArticles, docsGroups, modelImportEnglish } from './docs-content.js';
 import core from './locales/docs-en-core.json' with { type: 'json' };
 import desktop from './locales/docs-en-desktop.json' with { type: 'json' };
 import help from './locales/docs-en-start-help.json' with { type: 'json' };
-const english = new Map([...core, ...desktop, ...help].map((article) => [article.id, article]));
+const english = new Map(
+  [...core, ...desktop, ...help, modelImportEnglish].map((article) => [article.id, article])
+);
 export function getDocsArticles(locale = 'zh') {
   return docsArticles.map((article) =>
     locale === 'en' ? { ...article, ...english.get(article.id) } : article

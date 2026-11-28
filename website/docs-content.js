@@ -1,4 +1,6 @@
 // Product documentation. Keep user-facing explanations separate from internal research notes.
+import { modelImportIntegrationGuides } from './model-import-integrations.js';
+
 const section = (id, title, body) =>
   `<section aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${body}</section>`;
 const steps = (items) =>
@@ -8,6 +10,82 @@ const note = (title, text) =>
   `<aside class="doc-note"><strong>${title}</strong><p>${text}</p></aside>`;
 const table = (heads, rows) =>
   `<div class="doc-table" data-columns="${heads.length}"><table><thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((v) => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+const modelImportTooltip = '在 EchoBird 一键导入：设置 → 通用 → 合作链接导入';
+const modelImportTooltipEnglish = 'Import in EchoBird: Settings → General → Import Partner Link';
+const modelImportExample = (label, tooltip, copied, failed) => `<pre><code>&lt;button type="button" id="copy-echobird"
+  title="${tooltip}"
+  aria-label="${label}"&gt;
+  &lt;svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" aria-hidden="true"&gt;
+    &lt;rect x="8" y="8" width="13" height="13" rx="2" /&gt;
+    &lt;path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1" /&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;
+&lt;output id="echobird-copy-status"&gt;&lt;/output&gt;
+&lt;script type="module"&gt;
+  const params = new URLSearchParams({
+    name: 'Example Gateway',
+    modelId: 'example/model',
+    baseUrl: 'https://api.example.invalid/v1',
+    anthropicUrl: 'https://api.example.invalid/anthropic',
+    apiKey: 'demo-key',
+  });
+  const link = 'echobird://models/add?' + params.toString();
+
+  const copy = document.querySelector('#copy-echobird');
+  const status = document.querySelector('#echobird-copy-status');
+  copy.addEventListener('click', async () =&gt; {
+    try {
+      await navigator.clipboard.writeText(link);
+      status.textContent = '${copied}';
+    } catch {
+      status.textContent = '${failed}';
+    }
+  });
+&lt;/script&gt;</code></pre>`;
+
+export const modelImportEnglish = {
+  id: 'model-import',
+  title: 'Model Import for Providers',
+  summary: 'Add an Import to EchoBird copy icon to your dashboard so customers can quickly import their model settings.',
+  body: [
+    section(
+      'import-flow',
+      'How import works',
+      `<p>Model providers and gateways such as New API and Sub2API can place a copy icon next to each model with the tooltip “${modelImportTooltipEnglish}”. Users click it to copy the model link.</p>`
+    ),
+    section(
+      'link-fields',
+      'Link format and fields',
+      '<p>Start with <code>echobird://models/add?</code> and encode query parameters with <code>URLSearchParams</code>. Field names are case-sensitive. Supply both API addresses when your service offers both protocols. If your service offers one protocol, supply that address.</p>' +
+        table(
+          ['Field', 'Required', 'Value'],
+          [
+            ['<code>name</code>', 'Yes', 'Display name in the model list.'],
+            ['<code>modelId</code>', 'Yes', 'The exact model ID accepted by your API.'],
+            ['<code>baseUrl</code>', 'One or both', 'OpenAI-compatible base URL, e.g. https://api.example.invalid/v1.'],
+            ['<code>anthropicUrl</code>', 'One or both', 'Anthropic-compatible base URL, e.g. https://api.example.invalid/anthropic.'],
+            ['<code>apiKey</code>', 'Optional', 'The current user’s API key. Omit it for keyless endpoints or to let the user enter it.'],
+          ]
+        ) +
+        '<p>Addresses must use HTTP or HTTPS. Supply base URLs without embedded credentials, query parameters, or fragments.</p>'
+    ),
+    section(
+      'button-code',
+      'Button example',
+      '<p>Replace the sample model and API address with values from your service. On an HTTPS dashboard, generate the link with the signed-in user’s selected model and key.</p>' +
+        modelImportExample('Import to EchoBird', modelImportTooltipEnglish, 'Link copied', 'Copy failed') +
+        '<p>The sample fills both API address fields for <code>Example Gateway</code>, with model ID <code>example/model</code>. Use the sample addresses and key to verify the import and save flow.</p>' +
+        '<p>A link that includes a key should be treated as a credential. Keep it in the signed-in dashboard and out of public pages, analytics, and logs.</p>'
+    ),
+    section(
+      'gateway-integrations',
+      'New API and Sub2API setup',
+      modelImportIntegrationGuides('en', modelImportTooltipEnglish)
+    ),
+  ].join(''),
+};
 
 export const docsGroups = ['开始使用', '核心工作流', '桌面与扩展', '帮助与参考', '开放接口'];
 export const docsArticles = [
@@ -1107,6 +1185,48 @@ curl -s -X POST -H "Authorization: Bearer $TOKEN" \\
           '切换会改变该工具全局的登录或模型，正在使用它的其他窗口也会受影响。请只在用户开启了相应功能、或明确操作时才切换，不要频繁轮询切换。',
           '接口按 <code>bridgeVersion</code> 演进：同一版本内只会新增字段，不会改变已有字段的含义。',
         ])
+      ),
+    ].join(''),
+  },
+  {
+    id: 'model-import',
+    group: '开放接口',
+    title: '模型商/中转站 快速导入',
+    summary: '在控制台添加「导入到 EchoBird」复制图标，让你的客户快速导入模型配置。',
+    body: [
+      section(
+        'import-flow',
+        '用户如何导入',
+        `<p>模型服务商和 New API、Sub2API 等中转站可以在模型旁放一个复制图标，悬停提示为「${modelImportTooltip}」。用户点击图标复制链接。</p>`
+      ),
+      section(
+        'link-fields',
+        '链接格式和字段',
+        '<p>链接以 <code>echobird://models/add?</code> 开头，用 <code>URLSearchParams</code> 编码查询参数。字段名区分大小写。服务同时支持 OpenAI 和 Anthropic 时，可在一条链接里带上两个地址。只支持一种协议时，填写对应的地址即可。</p>' +
+          table(
+            ['字段', '是否必填', '取值'],
+            [
+              ['<code>name</code>', '必填', '模型在列表中的显示名称。'],
+              ['<code>modelId</code>', '必填', '服务商 API 接受的准确模型 ID。'],
+              ['<code>baseUrl</code>', '至少一个地址', 'OpenAI 兼容基础地址，例如 https://api.example.invalid/v1。'],
+              ['<code>anthropicUrl</code>', '至少一个地址', 'Anthropic 兼容基础地址，例如 https://api.example.invalid/anthropic。'],
+              ['<code>apiKey</code>', '选填', '当前用户的 API Key。免密钥服务或需要用户手动填写时可省略。'],
+            ]
+          ) +
+          '<p>地址必须使用 HTTP 或 HTTPS。请传入基础地址，去掉内嵌凭据、查询参数和片段。</p>'
+      ),
+      section(
+        'button-code',
+        '按钮代码',
+        '<p>将示例中的模型和 API 地址替换为实际值。在 HTTPS 控制台使用当前登录用户选择的模型和密钥生成链接。</p>' +
+          modelImportExample('导入到 EchoBird', modelImportTooltip, '链接已复制', '复制失败') +
+          '<p>示例会为 <code>Example Gateway</code> 预填两个 API 地址和模型 ID <code>example/model</code>。可用示例地址和密钥验证导入和保存流程。</p>' +
+          '<p>含 API Key 的链接本身就是凭据。请只在用户登录后的控制台生成，避免将它放入公开页面、统计事件或日志。</p>'
+      ),
+      section(
+        'gateway-integrations',
+        'New API 和 Sub2API 接入',
+        modelImportIntegrationGuides('zh', modelImportTooltip)
       ),
     ].join(''),
   },

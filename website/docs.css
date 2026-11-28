@@ -249,6 +249,23 @@ h1 {
   line-height: 1.85;
   margin: 18px 0 40px;
 }
+.doc-summary-links:not(:empty) {
+  display: inline-flex;
+  gap: 12px;
+  margin-inline-start: 12px;
+}
+.doc-summary-links a {
+  color: #e6a07f;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.doc-body details[id] {
+  scroll-margin-top: calc(var(--docs-header-height, 80px) + 16px);
+}
+#new-api-integration > summary,
+#sub2api-integration > summary {
+  cursor: pointer;
+}
 .doc-body {
   font-size: 16px;
   line-height: 1.95;

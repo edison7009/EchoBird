@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-site-locale="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="/assets/icon-DOE4HP7g.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+    <title>Model Import for Providers · EchoBird Docs</title>
+    <script type="module" crossorigin src="/assets/docs-Bnpn48Z1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/assets/site-translations-BUlNzg4a.js">
+    <link rel="stylesheet" crossorigin href="/assets/docs-HJfEO19A.css">
+  <meta name="description" content="Add an Import to EchoBird copy icon to your dashboard so customers can quickly import their model settings." /><!--site-seo-start--><link rel="canonical" href="https://echobird.ai/docs/model-import/" /><link rel="alternate" hreflang="zh-CN" href="https://echobird.ai/zh/docs/model-import/" /><link rel="alternate" hreflang="en" href="https://echobird.ai/docs/model-import/" /><link rel="alternate" hreflang="x-default" href="https://echobird.ai/docs/model-import/" /><meta property="og:locale" content="en_US" /><meta property="og:title" content="Model Import for Providers · EchoBird Docs" /><meta property="og:description" content="Add an Import to EchoBird copy icon to your dashboard so customers can quickly import their model settings." /><!--site-seo-end--></head>
+  <body>
+    <a class="skip-link" href="#doc-main">Skip to content</a>
+    <header class="docs-header">
+      <div class="docs-header-inner">
+        <a class="docs-brand" href="/"
+          ><img src="/brand/bird.png" width="34" height="34" alt="" /><span>EchoBird</span
+          ><span class="docs-brand-label">Docs</span></a
+        >
+        <div class="docs-search">
+          <label class="visually-hidden" for="doc-search">Search documentation</label>
+          <input
+            id="doc-search"
+            type="search"
+            placeholder="Search pages, steps, or questions"
+            autocomplete="off"
+            aria-controls="doc-search-results"
+            aria-expanded="false"
+            aria-autocomplete="list"
+            role="combobox"
+            aria-haspopup="listbox"
+          />
+          <kbd class="search-key" aria-hidden="true">/</kbd>
+          <div class="doc-search-panel" hidden>
+            <p class="search-caption" role="status"></p>
+            <div id="doc-search-results" role="listbox" aria-label="Search results"></div>
+            <p class="search-hint">Up/Down to select · Enter to open · Esc to close</p>
+          </div>
+        </div>
+        <nav class="docs-top-links" aria-label="Website navigation">
+          <a href="/">Home</a
+          ><a
+            href="https://github.com/edison7009/EchoBird"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          ><!--site-language-start--><a class="site-language" data-site-language href="/zh/docs/model-import/" lang="zh" hreflang="zh">中文</a><!--site-language-end--><a href="/#download">Download</a>
+        </nav>
+        <button
+          class="docs-menu-button"
+          type="button"
+          aria-controls="doc-sidebar"
+          aria-expanded="false"
+        >Menu</button>
+      </div>
+    </header>
+    <div class="docs-layout">
+      <aside class="docs-sidebar" id="doc-sidebar" aria-label="Menu">
+        <div class="sidebar-heading">User guide</div>
+        <nav id="doc-chapters" aria-label="User guide">
+          <!--doc-chapters-start--><section class="doc-nav-group"><h2>Get started</h2><a href="/docs/">Meet EchoBird</a><a href="/docs/quick-start/">Quick Start</a><a href="/docs/navigation/">Interface and Navigation</a></section><section class="doc-nav-group"><h2>Core workflows</h2><a href="/docs/apps/">App Desktop and Store</a><a href="/docs/accounts/">Accounts</a><a href="/docs/models/">Models</a><a href="/docs/smart-access/">Smart Routes</a><a href="/docs/statistics/">Request Statistics</a><a href="/docs/assistant/">AI Assistant</a><a href="/docs/local-models/">Local LLM</a></section><section class="doc-nav-group"><h2>Desktop and extensions</h2><a href="/docs/voice/">Voice input and text selection</a><a href="/docs/usage-island/">Usage Island</a><a href="/docs/pets/">Pets and TokenPet</a><a href="/docs/plugins/">Plugins</a><a href="/docs/news/">AI Latest News</a><a href="/docs/career/">My AI Career</a></section><section class="doc-nav-group"><h2>Help and reference</h2><a href="/docs/settings/">Settings and Personalization</a><a href="/docs/workflows/">Workflow Guides</a><a href="/docs/support/">Feedback and Release Notes</a><a href="/docs/troubleshooting/">Troubleshooting</a></section><section class="doc-nav-group"><h2>Open API</h2><a href="/docs/open-bridge/">Apps reading and calling EchoBird</a><a href="/docs/model-import/" aria-current="page">Model Import for Providers</a></section><!--doc-chapters-end-->
+        </nav>
+        <a class="docs-help" href="mailto:hi@echobird.ai">Contact EchoBird</a>
+      </aside>
+      <button class="sidebar-backdrop" type="button" aria-label="Close contents" hidden></button>
+      <main id="doc-main" tabindex="-1">
+        <article class="doc-article">
+          <div class="doc-breadcrumb" aria-label="当前位置">
+            <span>Documentation</span><span>/</span><span id="doc-group">Open API</span>
+          </div>
+          <h1 id="doc-title">Model Import for Providers</h1>
+          <p class="doc-summary">
+            <span id="doc-summary">Add an Import to EchoBird copy icon to your dashboard so customers can quickly import their model settings.</span><span class="doc-summary-links" id="doc-summary-links"><!--doc-summary-links-start--><a href="/docs/model-import/#new-api-integration">New API</a><a href="/docs/model-import/#sub2api-integration">Sub2API</a><!--doc-summary-links-end--></span>
+          </p>
+          <div class="doc-body" id="doc-body"><!--doc-body-start--><section aria-labelledby="import-flow"><h2 id="import-flow">How import works</h2><p>Model providers and gateways such as New API and Sub2API can place a copy icon next to each model with the tooltip “Import in EchoBird: Settings → General → Import Partner Link”. Users click it to copy the model link.</p></section><section aria-labelledby="link-fields"><h2 id="link-fields">Link format and fields</h2><p>Start with <code>echobird://models/add?</code> and encode query parameters with <code>URLSearchParams</code>. Field names are case-sensitive. Supply both API addresses when your service offers both protocols. If your service offers one protocol, supply that address.</p><div class="doc-table" data-columns="3"><table><thead><tr><th scope="col">Field</th><th scope="col">Required</th><th scope="col">Value</th></tr></thead><tbody><tr><td><code>name</code></td><td>Yes</td><td>Display name in the model list.</td></tr><tr><td><code>modelId</code></td><td>Yes</td><td>The exact model ID accepted by your API.</td></tr><tr><td><code>baseUrl</code></td><td>One or both</td><td>OpenAI-compatible base URL, e.g. https://api.example.invalid/v1.</td></tr><tr><td><code>anthropicUrl</code></td><td>One or both</td><td>Anthropic-compatible base URL, e.g. https://api.example.invalid/anthropic.</td></tr><tr><td><code>apiKey</code></td><td>Optional</td><td>The current user’s API key. Omit it for keyless endpoints or to let the user enter it.</td></tr></tbody></table></div><p>Addresses must use HTTP or HTTPS. Supply base URLs without embedded credentials, query parameters, or fragments.</p></section><section aria-labelledby="button-code"><h2 id="button-code">Button example</h2><p>Replace the sample model and API address with values from your service. On an HTTPS dashboard, generate the link with the signed-in user’s selected model and key.</p><pre><code>&lt;button type="button" id="copy-echobird"
+  title="Import in EchoBird: Settings → General → Import Partner Link"
+  aria-label="Import to EchoBird"&gt;
+  &lt;svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" aria-hidden="true"&gt;
+    &lt;rect x="8" y="8" width="13" height="13" rx="2" /&gt;
+    &lt;path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1" /&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;
+&lt;output id="echobird-copy-status"&gt;&lt;/output&gt;
+&lt;script type="module"&gt;
+  const params = new URLSearchParams({
+    name: 'Example Gateway',
+    modelId: 'example/model',
+    baseUrl: 'https://api.example.invalid/v1',
+    anthropicUrl: 'https://api.example.invalid/anthropic',
+    apiKey: 'demo-key',
+  });
+  const link = 'echobird://models/add?' + params.toString();
+
+  const copy = document.querySelector('#copy-echobird');
+  const status = document.querySelector('#echobird-copy-status');
+  copy.addEventListener('click', async () =&gt; {
+    try {
+      await navigator.clipboard.writeText(link);
+      status.textContent = 'Link copied';
+    } catch {
+      status.textContent = 'Copy failed';
+    }
+  });
+&lt;/script&gt;</code></pre><p>The sample fills both API address fields for <code>Example Gateway</code>, with model ID <code>example/model</code>. Use the sample addresses and key to verify the import and save flow.</p><p>A link that includes a key should be treated as a credential. Keep it in the signed-in dashboard and out of public pages, analytics, and logs.</p></section><section aria-labelledby="gateway-integrations"><h2 id="gateway-integrations">New API and Sub2API setup</h2><details id="new-api-integration"><summary>New API</summary><p>Open <code>web/src/features/keys/components/data-table-row-actions.tsx</code> and search for <code>Copy Connection Info</code> in the API key row menu. Paste this code after that item and before the next <code>&lt;DropdownMenuSeparator /&gt;</code>. The file already has the functions for reading the full key, copying text, and showing feedback. <a href="https://github.com/QuantumNous/new-api/blob/04dfcbb7128982d78b63a2ecb15f6d20c7305f44/web/src/features/keys/components/data-table-row-actions.tsx#L237-L255">View the New API source</a></p><pre><code>&lt;DropdownMenuItem
+  title="Import in EchoBird: Settings → General → Import Partner Link"
+  disabled={isRealKeyLoading}
+  onClick={async () =&gt; {
+    const modelId = window.prompt("Enter the model ID to import")?.trim()
+    if (!modelId) return
+
+    const key = await resolveRealKey(apiKey.id)
+    if (!key) return
+
+    const root = getServerAddress().replace(/\/+$/, '').replace(/\/v1$/i, '')
+    const params = new URLSearchParams({
+      name: apiKey.name || modelId,
+      modelId,
+      baseUrl: root + '/v1',
+      anthropicUrl: root,
+      apiKey: key,
+    })
+    const link = 'echobird://models/add?' + params.toString()
+
+    if (await copyToClipboard(link)) toast.success("Link copied")
+    else toast.error("Copy failed")
+  }}
+&gt;
+  Import to EchoBird
+  &lt;DropdownMenuShortcut&gt;
+    &lt;Copy size={16} /&gt;
+  &lt;/DropdownMenuShortcut&gt;
+&lt;/DropdownMenuItem&gt;</code></pre><p>The example includes both OpenAI and Anthropic addresses. Test it with a model ID the current key can call. If your service offers one protocol for that model, remove the other address field.</p><p>For a Docker deployment, build the image from the source root. In your original deployment directory, set the <code>new-api</code> service’s <code>image</code> to <code>new-api:echobird</code> in your existing Compose file, then run <code>docker compose up -d --no-deps new-api</code>. Keep the same <code>-f</code> argument if you used one, along with your existing database, volumes, and environment settings.</p><pre><code>docker build -t new-api:echobird .</code></pre></details><details id="sub2api-integration"><summary>Sub2API</summary><p>Open <code>frontend/src/views/user/KeysView.vue</code> and search for <code>openUseKeyModal(row)</code> to find the Use Key button. Paste this button immediately after it. <a href="https://github.com/Wei-Shaw/sub2api/blob/f53641e53c8da5efd959595c1eac696bdc0a3a57/frontend/src/views/user/KeysView.vue#L402-L411">View the Sub2API source</a></p><pre><code>&lt;button
+  v-if="row.group?.platform === 'openai' || row.group?.platform === 'anthropic'"
+  type="button"
+  title="Import in EchoBird: Settings → General → Import Partner Link"
+  @click="importToEchoBird(row)"
+  class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500"
+&gt;
+  &lt;Icon name="copy" size="sm" /&gt;
+  &lt;span class="text-xs"&gt;Import to EchoBird&lt;/span&gt;
+&lt;/button&gt;</code></pre><p>In the same file, find <code>const copyToClipboard =</code> inside <code>&lt;script setup&gt;</code> and paste this function right after it ends. The button appears on keys in OpenAI and Anthropic groups and includes the API address for that group.</p><pre><code>const importToEchoBird = async (row: ApiKey) =&gt; {
+  const platform = row.group?.platform
+  if (platform !== 'openai' &amp;&amp; platform !== 'anthropic') return
+
+  const modelId = window.prompt("Enter the model ID to import")?.trim()
+  if (!modelId) return
+
+  const root = (publicSettings.value?.api_base_url || window.location.origin)
+    .replace(/\/+$/, '')
+    .replace(/\/v1$/i, '')
+  const params = new URLSearchParams({
+    name: row.name || modelId,
+    modelId,
+    apiKey: row.key,
+  })
+  if (platform === 'openai') params.set('baseUrl', root + '/v1')
+  else params.set('anthropicUrl', root)
+  await clipboardCopy('echobird://models/add?' + params.toString(), "Link copied")
+}</code></pre><p>For a Docker deployment, build the image from the source root. In your original deployment directory, set the <code>sub2api</code> service’s <code>image</code> to <code>sub2api:echobird</code> in your existing Compose file, then run <code>docker compose up -d --no-deps sub2api</code>. Keep the same <code>-f</code> argument if you used one, along with your existing database, volumes, and environment settings.</p><pre><code>docker build -t sub2api:echobird .</code></pre></details></section><!--doc-body-end--></div>
+          <nav class="doc-pagination" aria-label="Adjacent articles">
+            <!--doc-pagination-start--><a class="doc-previous" href="/docs/open-bridge/"><small>Previous</small><strong>Apps reading and calling EchoBird</strong></a><!--doc-pagination-end-->
+          </nav>
+        </article>
+        <footer class="docs-footer">
+          <span>© 2026 EchoBird</span
+          ><a
+            href="https://github.com/edison7009/EchoBird/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Report a docs issue</a
+          >
+        </footer>
+      </main>
+      <aside class="doc-toc" aria-label="On this page">
+        <div>On this page</div>
+        <nav id="doc-outline"><!--doc-outline-start--><a href="/docs/model-import/#import-flow" data-heading="import-flow">How import works</a><a href="/docs/model-import/#link-fields" data-heading="link-fields">Link format and fields</a><a href="/docs/model-import/#button-code" data-heading="button-code">Button example</a><a href="/docs/model-import/#gateway-integrations" data-heading="gateway-integrations">New API and Sub2API setup</a><!--doc-outline-end--></nav>
+      </aside>
+    </div>
+    <div class="visually-hidden" id="doc-announcement" aria-live="polite"></div>
+    <noscript
+      ><p class="no-script">
+        Enable JavaScript for documentation navigation and search, or contact hi@echobird.ai.
+      </p></noscript
+    >
+  </body>
+</html>
