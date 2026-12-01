@@ -58,7 +58,16 @@ nav {
 .navdl {
   border: 1px solid #ffffff35;
   padding: 10px 19px;
-  border-radius: 5px;
+  border-radius: 6px;
+  transition:
+    color 200ms ease,
+    background-color 160ms ease;
+}
+@media (hover: hover) {
+  .navdl:hover {
+    background: #ffffff0d;
+    color: #e3e7db;
+  }
 }
 .hero {
   max-width: 1320px;
@@ -1380,6 +1389,7 @@ html[dir='rtl'] .install-command code {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .navdl,
   .navlinks > a:not(.navdl),
   .site-language-menu > summary {
     transition: none;
