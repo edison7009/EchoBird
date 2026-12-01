@@ -415,6 +415,8 @@ h1 {
   align-self: start;
   max-height: calc(100svh - 150px);
   overflow-y: auto;
+  /* Extra room for the hover background without changing how titles wrap. */
+  margin-right: -8px;
   font-size: 12px;
 }
 .doc-toc > div {
@@ -422,11 +424,31 @@ h1 {
   color: var(--muted);
 }
 .doc-toc a {
+  position: relative;
+  isolation: isolate;
   display: block;
   border-left: 1px solid #ffffff10;
-  padding: 8px 0 8px 14px;
+  padding: 8px 8px 8px 14px;
   color: var(--doc-secondary);
   line-height: 1.6;
+  transition: color 200ms ease;
+}
+/* A separate layer keeps the rounded background clear of the straight guide line. */
+.doc-toc a::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 6px;
+  z-index: -1;
+  border-radius: 6px;
+  transition: background-color 160ms ease;
+}
+@media (hover: hover) {
+  .doc-toc a:hover {
+    color: #e3e7db;
+  }
+  .doc-toc a:hover::before {
+    background: #ffffff0d;
+  }
 }
 .doc-toc a[aria-current='location'] {
   border-left-color: var(--accent);
@@ -791,7 +813,8 @@ h1 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .docs-top-links a {
+  .docs-top-links a,
+  .doc-toc a::before {
     transition: none;
   }
 }
