@@ -461,10 +461,11 @@ h1 {
   margin-top: 58px;
 }
 .doc-pagination a {
-  border-radius: 7px;
+  border-radius: 6px;
   background: #ffffff04;
   padding: 18px 20px;
   min-width: 0;
+  transition: background-color 160ms ease;
 }
 .doc-pagination a.doc-next {
   grid-column: 2;
@@ -480,6 +481,15 @@ h1 {
   color: var(--doc-text);
   font-size: 14px;
   font-weight: 500;
+  transition: color 200ms ease;
+}
+@media (hover: hover) {
+  .doc-pagination a:hover {
+    background: #ffffff0d;
+  }
+  .doc-pagination a:hover strong {
+    color: #e3e7db;
+  }
 }
 .docs-footer {
   display: flex;
