@@ -1154,17 +1154,23 @@ footer {
   position: fixed;
   top: 50%;
   left: 12px;
-  width: 100px;
+  width: max-content;
+  min-width: 100px;
   transform: translateY(-50%);
   z-index: 30;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
+  pointer-events: none;
 }
 .section-navigation a {
   position: relative;
   display: block;
-  padding: 11px 0 11px 14px;
+  min-width: 100px;
+  pointer-events: auto;
+  padding: 11px 14px;
+  border-radius: 6px;
   color: #b2b4aa;
   font-size: 14px;
   font-weight: 500;
@@ -1172,6 +1178,7 @@ footer {
   white-space: nowrap;
   transition:
     color 200ms ease,
+    background-color 160ms ease,
     transform 200ms ease;
 }
 .section-navigation a::before {
@@ -1186,6 +1193,12 @@ footer {
   opacity: 0;
   transform: translateY(-50%);
   transition: opacity 200ms ease;
+}
+@media (hover: hover) {
+  .section-navigation a:hover {
+    background: #ffffff0d;
+    color: #e3e7db;
+  }
 }
 .section-navigation a[aria-current='location'] {
   color: #f0ad8b;
