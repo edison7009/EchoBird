@@ -195,17 +195,19 @@ input:focus-visible {
   display: block;
   padding: 7px 12px;
   margin: 2px 0 2px 12px;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 14px;
   line-height: 1.5;
   color: var(--muted);
   transition:
-    color 160ms,
-    background-color 160ms;
+    color 200ms ease,
+    background-color 160ms ease;
 }
-.doc-nav-group a:hover {
-  background: #ffffff04;
-  color: var(--text);
+@media (hover: hover) {
+  .doc-nav-group a:hover {
+    background: #ffffff0d;
+    color: #e3e7db;
+  }
 }
 .doc-nav-group a[aria-current='page'] {
   background: #df886411;
