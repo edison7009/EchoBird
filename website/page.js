@@ -230,6 +230,20 @@ const sectionJumpLinks = [
 const sectionTargets = sectionLinks.map((link) =>
   link.hash === '#home' ? document.querySelector('.hero') : document.querySelector(link.hash)
 );
+// Label widths differ by language, so compare the rendered text with the content edge.
+const navigationContent = document.querySelector('.download-panel');
+const navigationGap = 8;
+const isSectionNavigationCrowded = () => {
+  if (!navigationContent) return false;
+  const range = document.createRange();
+  const textRight = Math.max(
+    ...sectionLinks.map((link) => {
+      range.selectNodeContents(link);
+      return range.getBoundingClientRect().right;
+    })
+  );
+  return textRight + navigationGap > navigationContent.getBoundingClientRect().left;
+};
 let navigationFrame = 0;
 const updateSectionNavigation = () => {
   navigationFrame = 0;
@@ -246,8 +260,12 @@ const updateSectionNavigation = () => {
   });
   // Visibility follows the hero boundary, independently of which link is active.
   const hero = document.querySelector('.hero');
-  if (sectionNavigation)
+  if (sectionNavigation) {
     sectionNavigation.hidden = !hero || hero.getBoundingClientRect().bottom > 0;
+    // Crowded navigation keeps its layout so it can be measured again after a resize.
+    if (!sectionNavigation.hidden)
+      sectionNavigation.toggleAttribute('data-crowded', isSectionNavigationCrowded());
+  }
   sectionLinks.forEach((link, index) => {
     if (index === nearest) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');

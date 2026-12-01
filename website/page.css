@@ -1222,6 +1222,9 @@ footer {
 .section-navigation[hidden] {
   display: none;
 }
+.section-navigation[data-crowded] {
+  visibility: hidden;
+}
 
 .site-brand-area {
   display: flex;
