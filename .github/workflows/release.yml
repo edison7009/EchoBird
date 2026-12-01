@@ -151,7 +151,7 @@ jobs:
           echo "Building with macOS SDK $SDK_VERSION"
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           # Pinned to 22 to match ci.yml. setup-node@v6 + node-version: lts/*
           # triggers "manifest.filter is not a function" on Node 24 runners
