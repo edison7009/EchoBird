@@ -764,3 +764,32 @@ h1 {
     font-size: 12px;
   }
 }
+
+/* Negative inline margins keep the labels in place around the hover background. */
+@media (min-width: 651px) {
+  .docs-top-links a {
+    margin-inline: -10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition:
+      color 200ms ease,
+      background-color 160ms ease;
+  }
+}
+@media (min-width: 651px) and (max-width: 1000px) {
+  .docs-top-links a {
+    margin-inline: -7px;
+    padding-inline: 7px;
+  }
+}
+@media (min-width: 651px) and (hover: hover) {
+  .docs-top-links a:hover {
+    background: #ffffff0d;
+    color: #e3e7db;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-top-links a {
+    transition: none;
+  }
+}
