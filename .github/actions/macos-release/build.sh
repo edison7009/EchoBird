@@ -17,7 +17,10 @@ name="EchoBird_${version}_macOS_${suffix}"
 scratch=$(mktemp -d)
 mount="$scratch/mount"
 mounted=false
+keychain=""
 cleanup() {
+  # Also takes it off the keychain search list.
+  if [[ -n "$keychain" ]]; then security delete-keychain "$keychain" || true; fi
   if [[ "$mounted" = true ]]; then
     hdiutil detach "$mount" -quiet || return
   fi
@@ -157,7 +160,31 @@ verify_developer_id() {
     -R='anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.13] exists' "$1"
 }
 
+# Tauri keeps the certificate in a keychain of its own and deletes it once the
+# app is built, so signing the DMG needs the certificate imported again.
+import_certificate() {
+  local password existing=() line
+  password=$(openssl rand -hex 24)
+  keychain="$scratch/dmg-signing.keychain-db"
+  security create-keychain -p "$password" "$keychain"
+  security set-keychain-settings -lut 21600 "$keychain"
+  security unlock-keychain -p "$password" "$keychain"
+  (umask 077; printf '%s' "$APPLE_CERTIFICATE" | base64 --decode > "$scratch/certificate.p12")
+  security import "$scratch/certificate.p12" -k "$keychain" -P "$APPLE_CERTIFICATE_PASSWORD" \
+    -T /usr/bin/codesign >/dev/null
+  rm -f "$scratch/certificate.p12"
+  # Lets codesign use the key without a prompt nobody can answer on a runner.
+  security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" >/dev/null
+  while IFS= read -r line; do
+    line=${line#*\"}
+    existing+=("${line%\"*}")
+  done < <(security list-keychains -d user)
+  # macOS's bash 3.2 treats an empty array as unset under `set -u`.
+  security list-keychains -d user -s "$keychain" ${existing[@]+"${existing[@]}"}
+}
+
 if [[ "$signed" = true ]]; then
+  import_certificate
   # The DMG needs its own Developer ID signature: notarized but unsigned, it
   # still fails Gatekeeper's open check once a browser quarantines it.
   codesign --force --sign "$APPLE_SIGNING_IDENTITY" --timestamp "$dmg"
