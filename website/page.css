@@ -1219,6 +1219,13 @@ footer {
   }
 }
 
+/* The rail stays on the left, so right-to-left labels also start beside its marker. */
+html[dir='rtl'] .section-navigation {
+  align-items: flex-end;
+}
+html[dir='rtl'] .section-navigation a {
+  text-align: left;
+}
 .section-navigation[hidden] {
   display: none;
 }
@@ -1351,4 +1358,30 @@ html[dir='rtl'] .install-command code {
 
 .site-language-menu summary::after {
   content: none;
+}
+
+/* Negative inline margins keep the labels in place around the hover background. */
+@media (min-width: 761px) {
+  .navlinks > a:not(.navdl),
+  .site-language-menu > summary {
+    margin-inline: -12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition:
+      color 200ms ease,
+      background-color 160ms ease;
+  }
+}
+@media (min-width: 761px) and (hover: hover) {
+  .navlinks > a:not(.navdl):hover,
+  .site-language-menu > summary:hover {
+    background: #ffffff0d;
+    color: #e3e7db;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navlinks > a:not(.navdl),
+  .site-language-menu > summary {
+    transition: none;
+  }
 }
