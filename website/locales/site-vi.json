@@ -13,7 +13,7 @@
   "hero.intro": "Chuyển đổi mô hình, tuyến và tác nhân...<br />Cài đặt, khởi chạy, sửa chữa công cụ, chạy mô hình cục bộ, quản lý máy chủ, nhập bằng giọng nói, dịch hoặc hỏi về văn bản đã chọn, theo dõi tin AI, khám phá các đảo và nuôi thú cưng...",
   "hero.download": "Tải EchoBird",
   "hero.star": "Tặng sao",
-  "hero.history": "Từ 2026.01 &nbsp; · &nbsp; Viết lại bằng Rust vào 2026.03 &nbsp; · &nbsp; Định tuyến thông minh từ 2026.08",
+  "hero.history": "<span>Từ 2026.01</span><span>Viết lại bằng Rust vào 2026.03</span><span>Định tuyến thông minh từ 2026.08</span>",
   "relay.sidrune": "Truy cập mô hình Claude và GPT, nhận 3 USD dùng thử khi đăng ký. CC Max khoảng 15% giá chính thức, GPT từ 1,5%.",
   "relay.ccvibe": "API cho Claude, GPT và các mô hình lập trình khác",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol và hơn nữa",
@@ -47,7 +47,7 @@
   "aria.pets": "Sáu thú cưng voxel EchoBird xếp thành hai hàng",
   "aria.copyWindows": "Sao chép lệnh cài đặt Windows",
   "aria.copyUnix": "Sao chép lệnh cài đặt macOS và Linux",
-  "seo.title": "EchoBird · Trợ lý AI tất cả trong một",
+  "seo.title": "EchoBird · Tác nhân AI tất cả trong một",
   "seo.description": "Quản lý công cụ, tài khoản và mô hình AI với định tuyến thông minh, trợ lý AI, nhập giọng nói và đảo mức dùng trên màn hình.",
   "copySuccess": "Đã sao chép lệnh cài đặt",
   "copyFailure": "Không thể sao chép. Hãy chọn lệnh và sao chép thủ công."

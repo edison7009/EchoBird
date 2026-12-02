@@ -28,7 +28,7 @@ export const demoTools: LocalTool[] = [
 }));
 
 export const demoModels: ModelConfig[] = [
-  { internalId: 'smart-router-demo', name: '所有 Agent 通吃组', baseUrl: '', apiKey: '' },
+  { internalId: 'smart-router-demo', name: '订阅的所有套餐组', baseUrl: '', apiKey: '' },
   { internalId: 'smart-router-coding', name: 'AI 编程工作组', baseUrl: '', apiKey: '' },
   {
     internalId: 'demo-deepseek',

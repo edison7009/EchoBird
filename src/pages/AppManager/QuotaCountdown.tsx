@@ -1,5 +1,6 @@
 import React, { useSyncExternalStore } from 'react';
 import { useUsageClock } from '../../hooks/useUsageClock';
+import { calendarDaysUntil, countdownElapsed } from '../../utils/modelUsage';
 
 const subscribeMounted = () => () => {};
 const clientMounted = () => true;
@@ -21,20 +22,52 @@ function formatQuotaCountdown(resetAt: number, now: number, compact?: boolean): 
 export const QuotaCountdown: React.FC<{
   resetAt?: number | null;
   compact?: boolean;
+  dateOnly?: boolean;
+  estimated?: boolean;
   small?: boolean;
   parenthesized?: boolean;
+  inheritTypography?: boolean;
+  prefix?: string;
   label?: string;
-}> = ({ resetAt, compact, small, parenthesized, label }) => {
+  expiredLabel?: string;
+}> = ({
+  resetAt,
+  compact,
+  dateOnly,
+  estimated,
+  small,
+  parenthesized,
+  inheritTypography,
+  prefix = '',
+  label,
+  expiredLabel,
+}) => {
   const now = useUsageClock(!!resetAt);
   const mounted = useSyncExternalStore(subscribeMounted, clientMounted, serverMounted);
-  if (compact && (!mounted || !resetAt || resetAt * 1000 <= now)) return null;
-  const countdown = resetAt && mounted ? formatQuotaCountdown(resetAt, now, compact) : '';
+  if (compact && (!mounted || !resetAt)) return null;
+  if (compact && resetAt && countdownElapsed(resetAt, now, dateOnly)) {
+    return expiredLabel ? (
+      <span className="quota-countdown shrink-0 whitespace-nowrap text-[10px] font-semibold text-cyber-text-secondary">
+        {expiredLabel}
+      </span>
+    ) : null;
+  }
+  const countdown =
+    resetAt && mounted
+      ? dateOnly
+        ? `${Math.max(0, calendarDaysUntil(resetAt, now))}d`
+        : formatQuotaCountdown(resetAt, now, compact)
+      : '';
+  const display = estimated && countdown ? `≈${countdown}` : countdown;
+  const typography = inheritTypography
+    ? ''
+    : ` ${small ? 'text-[10px]' : 'text-[12px]'} font-semibold leading-[16px]`;
   return (
     <span
-      aria-label={label && countdown ? `${label} ${countdown}` : undefined}
-      className={`${compact ? '' : 'w-[64px] '}inline-flex flex-shrink-0 items-center justify-center align-middle text-center ${small ? 'text-[10px]' : 'text-[12px]'} font-semibold leading-[16px] text-cyber-text`}
+      aria-label={label && display ? `${label} ${display}` : undefined}
+      className={`quota-countdown ${compact ? '' : 'w-[64px] '}inline-flex flex-shrink-0 items-center justify-center align-middle text-center text-cyber-text${typography}`}
     >
-      {parenthesized && countdown ? `(${countdown})` : countdown}
+      {display ? `${prefix}${parenthesized ? `(${display})` : display}` : ''}
     </span>
   );
 };

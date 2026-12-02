@@ -13,6 +13,32 @@ new ResizeObserver(([entry]) => {
   requestAnimationFrame(() => stage.style.setProperty('--demo-scale', width / 1309));
 }).observe(stage);
 
+// Headline sentences never wrap; long translations shrink to the column instead of overflowing.
+const heroTitle = document.querySelector('.hero-promise');
+const heroCopy = heroTitle?.parentElement;
+if (heroTitle && heroCopy) {
+  const fitHeroTitle = () => {
+    heroTitle.style.fontSize = '';
+    const lines = [...heroTitle.children];
+    if (!lines.length || getComputedStyle(lines[0]).whiteSpace !== 'nowrap') return;
+    const widest = Math.max(...lines.map((line) => line.scrollWidth));
+    const available = heroTitle.clientWidth;
+    if (widest <= available) return;
+    const size = parseFloat(getComputedStyle(heroTitle).fontSize);
+    heroTitle.style.fontSize = `${Math.floor(((size * available) / widest) * 2) / 2}px`;
+  };
+  let lastCopyWidth = 0;
+  const heroObserver = new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === lastCopyWidth) return;
+    lastCopyWidth = entry.contentRect.width;
+    fitHeroTitle();
+  });
+  heroObserver.observe(heroCopy);
+  // Fit once now as well; a background tab may not deliver the first resize callback yet.
+  fitHeroTitle();
+  import.meta.hot?.dispose(() => heroObserver.disconnect());
+}
+
 configureDownload(document.getElementById('heroDownload'), navigator);
 let savedDownloadLocale;
 try {

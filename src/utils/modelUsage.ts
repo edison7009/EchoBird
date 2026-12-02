@@ -39,6 +39,17 @@ export function formatQuotaPercent(quota: UsageQuota): string {
   return percent === null ? '—' : `${Number(percent.toFixed(1))}%`;
 }
 
+const dayMs = 86_400_000;
+
+// Providers sometimes return only a UTC calendar date.
+export function calendarDaysUntil(at: number, now: number): number {
+  return Math.floor((at * 1000) / dayMs) - Math.floor(now / dayMs);
+}
+
+export function countdownElapsed(at: number, now: number, dateOnly?: boolean): boolean {
+  return dateOnly ? calendarDaysUntil(at, now) < 0 : at * 1000 <= now;
+}
+
 export function compactCountdown(resetAt: number, now: number): string {
   if (!Number.isFinite(resetAt) || resetAt <= 0) return '';
   const minutes = Math.max(0, Math.ceil((resetAt - now) / 60_000));

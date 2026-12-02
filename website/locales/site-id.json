@@ -13,7 +13,7 @@
   "hero.intro": "Beralih model, rute, dan agen...<br />Instal, jalankan, dan perbaiki alat, jalankan model lokal, kelola server, gunakan input suara, terjemahkan atau tanyakan teks yang dipilih, ikuti berita AI, jelajahi pulau, dan pelihara hewan virtual...",
   "hero.download": "Unduh EchoBird",
   "hero.star": "Beri bintang",
-  "hero.history": "Sejak 2026.01 &nbsp; · &nbsp; Dibangun ulang dengan Rust pada 2026.03 &nbsp; · &nbsp; Rute cerdas sejak 2026.08",
+  "hero.history": "<span>Sejak 2026.01</span><span>Dibangun ulang dengan Rust pada 2026.03</span><span>Rute cerdas sejak 2026.08</span>",
   "relay.sidrune": "Akses model Claude dan GPT dengan kredit uji coba US$3 saat mendaftar. CC Max sekitar 15% dari harga resmi, GPT mulai dari 1,5%.",
   "relay.ccvibe": "API untuk Claude, GPT, dan model pemrograman lainnya",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol, dan lainnya",
@@ -47,7 +47,7 @@
   "aria.pets": "Enam hewan voxel EchoBird dalam dua baris",
   "aria.copyWindows": "Salin perintah instalasi Windows",
   "aria.copyUnix": "Salin perintah instalasi macOS dan Linux",
-  "seo.title": "EchoBird · Asisten AI serbaguna",
+  "seo.title": "EchoBird · Agen AI serbaguna",
   "seo.description": "Kelola alat, akun, dan model AI dengan Rute cerdas, Asisten AI, input suara, serta pulau penggunaan di desktop.",
   "copySuccess": "Perintah instalasi disalin",
   "copyFailure": "Tidak dapat menyalin. Pilih perintah dan salin secara manual."

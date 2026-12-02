@@ -13,7 +13,7 @@
   "hero.intro": "Wechsle Modelle, Routen und Agenten...<br />Installiere, starte und repariere Tools, führe lokale Modelle aus, verwalte Server, diktiere Texte, übersetze markierten Text oder stelle Fragen dazu, entdecke KI-Neuigkeiten, erkunde Inseln und ziehe Haustiere groß...",
   "hero.download": "EchoBird herunterladen",
   "hero.star": "Stern vergeben",
-  "hero.history": "Seit 2026.01 &nbsp; · &nbsp; In Rust neu entwickelt 2026.03 &nbsp; · &nbsp; Intelligentes Routing seit 2026.08",
+  "hero.history": "<span>Seit 2026.01</span><span>In Rust neu entwickelt 2026.03</span><span>Intelligentes Routing seit 2026.08</span>",
   "relay.sidrune": "Zugriff auf Claude- und GPT-Modelle mit 3 US-Dollar Testguthaben bei der Registrierung. CC Max für etwa 15 % des offiziellen Preises, GPT ab 1,5 %.",
   "relay.ccvibe": "APIs für Claude, GPT und weitere Programmiermodelle",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol und mehr",
@@ -47,7 +47,7 @@
   "aria.pets": "Sechs EchoBird-Voxel-Haustiere in zwei Reihen",
   "aria.copyWindows": "Windows-Installationsbefehl kopieren",
   "aria.copyUnix": "Installationsbefehl für macOS und Linux kopieren",
-  "seo.title": "EchoBird · Dein KI-Allround-Assistent",
+  "seo.title": "EchoBird · Dein All-in-one-KI-Agent",
   "seo.description": "Verwalte KI-Tools, Konten und Modelle mit intelligentem Routing, KI-Assistent, Spracheingabe und Verbrauchsinseln auf dem Desktop.",
   "copySuccess": "Installationsbefehl kopiert",
   "copyFailure": "Kopieren fehlgeschlagen. Markiere den Befehl und kopiere ihn manuell."

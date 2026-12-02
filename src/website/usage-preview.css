@@ -51,7 +51,7 @@ body[data-demo='usage-island'] {
 }
 @media (max-width: 480px) {
   .usage-demo-scene .usage-island-stage {
-    transform: translate(-50%, -50%) scale(0.7);
+    transform: translate(-50%, -50%) scale(0.66);
   }
 }
 @media (prefers-reduced-motion: reduce) {

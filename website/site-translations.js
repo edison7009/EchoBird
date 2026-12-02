@@ -29,7 +29,7 @@ export const homeEnglish = {
   'hero.download': 'Download EchoBird',
   'hero.star': 'Star',
   'hero.history':
-    'Since 2026.01 &nbsp; · &nbsp; Rust rebuild 2026.03 &nbsp; · &nbsp; Smart Routes 2026.08',
+    '<span>Since 2026.01</span><span>Rust rebuild 2026.03</span><span>Smart Routes 2026.08</span>',
   'relay.sidrune':
     'Claude / GPT model access with $3 trial credit on signup. CC Max at about 15% of official pricing, GPT from 1.5%.',
   'relay.ccvibe': 'APIs for Claude, GPT and other coding models',

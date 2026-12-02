@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-button-design="a">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href="assets/icon.png" />
@@ -7,9 +7,8 @@
     <meta name="robots" content="noindex" />
     <title>EchoBird · 编辑分栏</title>
     <link rel="stylesheet" href="page.css" />
-    <link rel="stylesheet" href="button-options.css" />
   </head>
-  <body class="b">
+  <body>
     <nav id="home">
       <div class="site-brand-area">
         <a class="brand" href="./"><img src="/brand/bird.png" alt="" />EchoBird</a>
@@ -45,7 +44,6 @@
     <main>
       <section class="hero">
         <div class="herocopy">
-          <div class="eyebrow" id="hero-eyebrow">EchoBird · All-in-one AI Assistant</div>
           <h1 class="hero-promise">
             <span data-i18n="hero.line1">所有 AI 工具</span
             ><span data-i18n="hero.line2">一个桌面就够</span>
@@ -88,9 +86,6 @@
               ></a
             >
           </div>
-          <div class="platforms" data-i18n="hero.history">
-            始于2026年1月 &nbsp; · &nbsp; Rust 重构于 2026.03 &nbsp; · &nbsp; 智能接入 2026.08
-          </div>
         </div>
         <figure class="visual live-demo">
           <div class="live-demo-stage">
@@ -102,6 +97,12 @@
               height="839"
             ></iframe>
           </div>
+          <figcaption class="live-demo-caption">
+            <div class="demo-name" id="hero-eyebrow">EchoBird · All-in-one AI Agent</div>
+            <p class="hero-history" data-i18n="hero.history">
+              <span>始于 2026.01</span><span>2026.03 Rust 重构</span><span>2026.08 智能接入</span>
+            </p>
+          </figcaption>
         </figure>
       </section>
       <section

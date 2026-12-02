@@ -178,7 +178,7 @@ test('all website languages have complete translated homes and only two document
 test('Turkish homepage links to Turkish interactive previews', async () => {
   const source = await readFile(new URL('./index.html', import.meta.url), 'utf8');
   const html = renderHome(source, 'tr');
-  assert.match(html, /id="hero-eyebrow">EchoBird · Hepsi bir arada yapay zekâ asistanı<\/div>/);
+  assert.match(html, /id="hero-eyebrow">EchoBird · Hepsi bir arada yapay zekâ ajanı<\/div>/);
   assert.match(html, /data-site-language="tr" href="\/tr\/"[^>]*aria-current="true">Türkçe<\/a>/);
   assert.match(html, /\/demo\.html\?lang=tr/);
   assert.match(html, /\/usage\.html\?lang=tr/);

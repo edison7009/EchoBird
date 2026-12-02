@@ -13,7 +13,7 @@
   "hero.intro": "モデル、経路、エージェントを切り替え...<br />ツールのインストール・起動・修復、ローカルモデルの実行、サーバー管理、音声入力、選択した文章の翻訳や質問、AI ニュース、アイランド、ペットの育成まで...",
   "hero.download": "EchoBird をダウンロード",
   "hero.star": "スターを付ける",
-  "hero.history": "2026.01 開始 &nbsp; · &nbsp; 2026.03 Rust で再構築 &nbsp; · &nbsp; 2026.08 スマートルーティング",
+  "hero.history": "<span>2026.01 開始</span><span>2026.03 Rust で再構築</span><span>2026.08 スマートルーティング</span>",
   "relay.sidrune": "Claude・GPT モデルに接続。登録時に 3 ドルのお試しクレジットを付与。CC Max は公式価格の約 15%、GPT は 1.5% から。",
   "relay.ccvibe": "Claude、GPT などのコーディングモデル向け API",
   "relay.88api": "Claude Opus 5.5、GPT-6.1 Sol など",
@@ -47,7 +47,7 @@
   "aria.pets": "2 列に並ぶ 6 匹の EchoBird ボクセルペット",
   "aria.copyWindows": "Windows のインストールコマンドをコピー",
   "aria.copyUnix": "macOS・Linux のインストールコマンドをコピー",
-  "seo.title": "EchoBird · オールインワン AI アシスタント",
+  "seo.title": "EchoBird · オールインワン AI エージェント",
   "seo.description": "AI ツール、アカウント、モデルを一元管理。スマートルーティング、AI アシスタント、音声入力、デスクトップの使用量アイランドが使えます。",
   "copySuccess": "インストールコマンドをコピーしました",
   "copyFailure": "コピーできませんでした。コマンドを選択して手動でコピーしてください。"

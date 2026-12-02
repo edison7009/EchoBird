@@ -12,6 +12,11 @@ export function accountPlanLabel(plan: string): string {
   return isFreePlan(plan) ? 'Free' : plan.replace(/^[a-z]/, (letter) => letter.toUpperCase());
 }
 
+/** The plan as account cards show it; MiniMax plans are already display names. */
+export function accountCardPlanLabel(providerId: string | undefined, plan: string): string {
+  return providerId === 'minimax' ? plan : accountPlanLabel(plan);
+}
+
 export function minimaxPlanLabel(plan?: string | null): string {
   return plan?.replace(/^M Plan (Free|Go|Explore|Build)$/, '$1') ?? '';
 }

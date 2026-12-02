@@ -51,7 +51,7 @@ export const desktopCopy = {
     remove: '删除',
     quota: '示例 5 小时剩余额度',
     quotaReset: '额度重置倒计时',
-    group: '所有 Agent 通吃组',
+    group: '订阅的所有套餐组',
     coding: 'AI 编程工作组',
   },
   en: {
@@ -88,7 +88,7 @@ export const desktopCopy = {
     remove: 'Delete',
     quota: 'Sample remaining 5-hour quota',
     quotaReset: 'Quota reset countdown',
-    group: 'All-agent group',
+    group: 'All your plans',
     coding: 'AI coding group',
   },
   tr: {
@@ -125,7 +125,7 @@ export const desktopCopy = {
     remove: 'Sil',
     quota: 'Kalan 5 saatlik örnek kota',
     quotaReset: 'Kotanın sıfırlanmasına kalan süre',
-    group: 'Tüm ajanlar grubu',
+    group: 'Tüm paketlerin',
     coding: 'Yapay zekâ ile kodlama grubu',
   },
 };

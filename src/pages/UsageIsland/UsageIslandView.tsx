@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { Box, Gift, RefreshCw, Zap } from 'lucide-react';
 import { useI18n } from '../../hooks/useI18n';
 import { useSystemDark } from '../../hooks/useSystemDark';
 import { useThemeStore } from '../../stores/themeStore';
@@ -17,33 +16,41 @@ import {
   UsageTooltipOverlay,
   type UsageTooltipRequest,
 } from './UsageIslandTooltip';
-import { compactValue, type UsageIslandAction, type UsageIslandItem } from './usageIslandData';
+import { SourceIcon, UsageSourceRow } from './UsageSourceRow';
+import { compactValue, type UsageIslandItem } from './usageIslandData';
 
 const LOGO_SIZE = 48;
 const COLUMN_ITEM_HEIGHT = 54;
-const LIST_ITEM_HEIGHT = 52;
-const LIST_ITEM_GAP = 6;
-// Compact header; keep in sync with the detailed list's CSS inset.
-const LIST_HEADER_HEIGHT = 42;
+// List rows: a title above one box per quota. Mirrors the list CSS, and the
+// tray window sizes the same rows in tray_usage.rs.
+const LIST_ROW_HEIGHT = 36;
+const LIST_QUOTA_HEIGHT = 24;
+const LIST_QUOTA_GAP = 4;
+const LIST_ITEM_GAP = 2;
+const LIST_INSET = 6;
 const LIST_WIDTH = 280;
-// Logo slot plus the end padding, and the gap between sources; both mirror the CSS.
+// Logo slot plus the end padding; mirrors the CSS.
 const TOOLS_INSET = 60;
-// Line style: the Smart Access band bleeds 10px past its column, so the tools
-// start 64px in and end 20px from the edge, leaving the band 10px clear of the
-// 44px logo button and of the island edge.
-const LINE_TOOLS_INSET = 84;
-// Line-style column gap; keep in sync with UsageIsland.css.
-const TOOLS_GAP = 28;
-// Per-source widths below which a line source drops its countdown, then its second quota.
-const LINE_FULL_WIDTH = 180;
-const LINE_MIN_WIDTH = 118;
+// Line columns touch; the two outer ones are wider, to clear the rounded ends.
+const LINE_ITEM_WIDTH = 270;
+const LINE_END_PADDING = 12;
+// Per-source widths below which a line source drops its countdowns, then its second quota.
+const LINE_FULL_WIDTH = 262;
+const LINE_MIN_WIDTH = 190;
 const DIAL_SIZE = 216;
 const DIAL_CENTER = DIAL_SIZE / 2;
 const DIAL_ITEM_RADIUS = 70;
 
+function listHeight(items: UsageIslandItem[], compact: boolean) {
+  const rows = items.reduce((height, item) => {
+    const boxes = compact ? 1 : item.lines.length;
+    return height + LIST_ROW_HEIGHT + boxes * (LIST_QUOTA_HEIGHT + LIST_QUOTA_GAP) - LIST_QUOTA_GAP;
+  }, 0);
+  return rows + Math.max(0, items.length - 1) * LIST_ITEM_GAP + 2 * LIST_INSET;
+}
+
 interface ItemDisplay {
   label: string;
-  name: string;
   tone: string;
 }
 
@@ -92,17 +99,9 @@ function useIslandFit(layout: string) {
 
 function lineDensity(available: number, count: number) {
   if (!available) return undefined;
-  const share = (available - LINE_TOOLS_INSET - TOOLS_GAP * (count - 1)) / count;
+  const share = (available - 2 * LINE_END_PADDING) / count;
   if (share < LINE_MIN_WIDTH) return 'tight';
   return share < LINE_FULL_WIDTH ? 'compact' : undefined;
-}
-
-function SourceIcon({ icon }: { icon: string | null }) {
-  return icon ? (
-    <img src={icon} alt="" className="usage-island-icon" draggable={false} />
-  ) : (
-    <Box aria-hidden="true" className="usage-island-icon" />
-  );
 }
 
 function Gauge({
@@ -151,65 +150,6 @@ function UsageRows({ item }: { item: UsageIslandItem }) {
         </span>
       ))}
     </span>
-  );
-}
-
-function UsageLines({
-  item,
-  name,
-  icon = true,
-}: {
-  item: UsageIslandItem;
-  name: string;
-  icon?: boolean;
-}) {
-  return (
-    <span className="usage-island-lines">
-      <span className="usage-island-line-title">
-        {icon && <SourceIcon icon={item.icon} />}
-        <span className="usage-island-line-name">{name}</span>
-      </span>
-      <span className="usage-island-line-quotas">
-        {item.lines.map((line, index) => (
-          <span
-            key={index}
-            className="usage-island-line"
-            data-tone={quotaTone(line.percent)}
-            data-bare={line.percent === null || undefined}
-          >
-            <span className="usage-island-line-head">
-              {line.label && line.percent !== null && (
-                <span className="usage-island-line-label">{line.label}</span>
-              )}
-              {line.resetAt != null && (
-                <span className="usage-island-reset">
-                  <QuotaCountdown resetAt={line.resetAt} compact small />
-                </span>
-              )}
-              <span className="usage-island-line-value">{line.value}</span>
-            </span>
-            {line.percent !== null && (
-              <span className="usage-island-line-track">
-                <span style={{ width: `${line.percent}%` }} />
-              </span>
-            )}
-          </span>
-        ))}
-      </span>
-    </span>
-  );
-}
-
-export function UsageIslandListRow({ item }: { item: UsageIslandItem }) {
-  return (
-    <>
-      <SourceIcon icon={item.icon} />
-      <UsageLines
-        item={item}
-        name={item.kind === 'account' ? item.detail || item.name : item.name}
-        icon={false}
-      />
-    </>
   );
 }
 
@@ -297,61 +237,6 @@ function Dial({
   });
 }
 
-export interface UsageIslandActions {
-  warmUp: boolean;
-  claim: boolean;
-  refresh: boolean;
-  blocked: boolean;
-  running: UsageIslandAction | null;
-}
-
-function ListActions({
-  actions,
-  onAction,
-}: {
-  actions?: UsageIslandActions;
-  onAction?: (action: UsageIslandAction) => void;
-}) {
-  const { t } = useI18n();
-  return (
-    <div className="usage-island-list-actions">
-      {(
-        [
-          ['warmUp', Zap, 'agent.warmUpAccount'],
-          ['claim', Gift, 'accountCenter.claimAll'],
-          ['refresh', RefreshCw, 'btn.refresh'],
-        ] as const
-      ).map(
-        ([action, Icon, label]) =>
-          (action === 'refresh' || actions?.[action]) && (
-            <button
-              key={action}
-              type="button"
-              aria-label={t(label)}
-              disabled={!actions?.[action] || actions.blocked || !onAction}
-              onClick={(event) => {
-                event.stopPropagation();
-                onAction?.(action);
-              }}
-            >
-              <Icon
-                size={18}
-                aria-hidden="true"
-                className={
-                  actions?.running === action
-                    ? action === 'refresh'
-                      ? 'animate-spin'
-                      : 'animate-pulse'
-                    : undefined
-                }
-              />
-            </button>
-          )
-      )}
-    </div>
-  );
-}
-
 export function UsageIslandView({
   items,
   settings,
@@ -360,9 +245,8 @@ export function UsageIslandView({
   hover = null,
   masked = false,
   available,
+  availableHeight,
   onLayout,
-  onAction,
-  actions,
   onTooltipChange,
   tooltipResetKey,
 }: {
@@ -376,9 +260,9 @@ export function UsageIslandView({
   masked?: boolean;
   /** Fixed width for hosts that follow the island instead of containing it. */
   available?: number;
+  /** Where the full list would be taller, its quotas sit side by side. */
+  availableHeight?: number;
   onLayout?: (layout: IslandLayout) => void;
-  onAction?: (action: UsageIslandAction) => void;
-  actions?: UsageIslandActions;
   onTooltipChange?: (tooltip: UsageTooltipRequest | null) => void;
   tooltipResetKey?: number;
 }) {
@@ -392,7 +276,17 @@ export function UsageIslandView({
   const { surface, className } = useUsageIslandAppearance(theme);
   const reversed = settings.reversed.includes(style);
   const layout = islandLayout(style);
-  const toolsInset = style === 'line' ? LINE_TOOLS_INSET : TOOLS_INSET;
+  // These open into their content alone; the logo only stands in while collapsed.
+  const contentOnly = style === 'list' || style === 'line';
+  // A pick only shows in the collapsed logo, which these never return to when always open.
+  const pickable = !contentOnly || expandMode !== 'always';
+  // Without a logo to click again, leaving closes an island opened by a click.
+  const over = hover ?? hovered;
+  const [wasOver, setWasOver] = useState(over);
+  if (over !== wasOver) {
+    setWasOver(over);
+    if (!over && contentOnly) setPinned(false);
+  }
   const { root, tools, fit } = useIslandFit(layout);
   const width = available ?? fit.available;
   const picked = items.find((item) => item.key === pick);
@@ -400,8 +294,12 @@ export function UsageIslandView({
     items.length > 0 &&
     (expandMode === 'always' ||
       (expandMode === 'click' && pinned) ||
-      (expandMode === 'hover' && (hover ?? hovered)));
+      (expandMode === 'hover' && over));
   const vertical = layout === 'column' || layout === 'list';
+  const Source = pickable ? 'button' : 'div';
+  const compactList =
+    layout === 'list' && availableHeight != null && listHeight(items, false) > availableHeight;
+  const lineWidth = items.length * LINE_ITEM_WIDTH + 2 * LINE_END_PADDING;
   const fullSize = {
     width:
       layout === 'dial'
@@ -410,22 +308,23 @@ export function UsageIslandView({
           ? Math.min(LIST_WIDTH, width || LIST_WIDTH)
           : layout === 'column'
             ? LOGO_SIZE
-            : fit.content + toolsInset,
+            : style === 'line'
+              ? Math.max(LOGO_SIZE, Math.min(lineWidth, width || lineWidth))
+              : fit.content + TOOLS_INSET,
     height:
       layout === 'dial'
         ? DIAL_SIZE
-        : vertical
-          ? (layout === 'list' ? LIST_HEADER_HEIGHT : LOGO_SIZE) +
-            items.length * (layout === 'list' ? LIST_ITEM_HEIGHT : COLUMN_ITEM_HEIGHT) +
-            (layout === 'list' ? Math.max(0, items.length - 1) * LIST_ITEM_GAP + 12 : 8)
-          : LOGO_SIZE,
+        : layout === 'list'
+          ? Math.max(LOGO_SIZE, listHeight(items, compactList))
+          : layout === 'column'
+            ? LOGO_SIZE + items.length * COLUMN_ITEM_HEIGHT + 8
+            : LOGO_SIZE,
   };
   const displays = items.map((item): ItemDisplay => {
     const account = item.kind === 'account';
     const label = account && hidden && !masked ? ACCOUNT_NAME_MASK : item.detail;
     return {
       label,
-      name: account ? label || item.name : item.name,
       tone: quotaTone(item.percent),
     };
   });
@@ -458,7 +357,7 @@ export function UsageIslandView({
           {
             '--usage-island-width': `${fullSize.width}px`,
             '--usage-island-height': `${fullSize.height}px`,
-            '--usage-island-tools-max': width ? `${width - toolsInset}px` : 'none',
+            '--usage-island-tools-max': width ? `${width - TOOLS_INSET}px` : 'none',
             '--usage-island-surface-opacity': `${settings.opacity ?? 100}%`,
           } as CSSProperties
         }
@@ -472,6 +371,7 @@ export function UsageIslandView({
           data-expanded={expanded}
           data-style={style}
           data-density={style === 'line' ? lineDensity(width, items.length) : undefined}
+          data-compact={compactList || undefined}
           onPointerEnter={(event) => {
             if (event.pointerType === 'mouse') setHovered(true);
           }}
@@ -480,7 +380,6 @@ export function UsageIslandView({
           }}
         >
           <UsageIslandTexture theme={theme} background={background} />
-          {layout === 'list' && expanded && <ListActions actions={actions} onAction={onAction} />}
           {layout === 'dial' ? (
             <div className="usage-island-dial" role="list" aria-hidden={!expanded}>
               <Dial
@@ -495,41 +394,41 @@ export function UsageIslandView({
             <div ref={tools} className="usage-island-tools" role="list" aria-hidden={!expanded}>
               {items.map((item, index) => {
                 const display = displays[index];
-                const content =
-                  style === 'list' ? (
-                    <UsageIslandListRow item={{ ...item, detail: display.label }} />
-                  ) : style === 'line' ? (
-                    <UsageLines item={item} name={display.name} />
-                  ) : (
-                    <>
-                      <Gauge
-                        percent={item.percent}
-                        icon={item.icon}
-                        smartActive={item.smartActive}
-                      />
-                      {layout === 'column' ? (
-                        <span className="usage-island-amount">{item.value}</span>
-                      ) : (
-                        <UsageRows item={item} />
-                      )}
-                    </>
-                  );
+                const content = contentOnly ? (
+                  <UsageSourceRow
+                    item={{ ...item, detail: display.label }}
+                    compact={compactList || style === 'line'}
+                  />
+                ) : (
+                  <>
+                    <Gauge percent={item.percent} icon={item.icon} smartActive={item.smartActive} />
+                    {layout === 'column' ? (
+                      <span className="usage-island-amount">{item.value}</span>
+                    ) : (
+                      <UsageRows item={item} />
+                    )}
+                  </>
+                );
                 const label = `${item.name} ${display.label} ${item.value}`;
                 return (
                   <div key={item.key} role="listitem" className="usage-island-item">
-                    <button
-                      type="button"
+                    <Source
+                      {...(pickable
+                        ? {
+                            type: 'button' as const,
+                            'aria-label': label,
+                            'aria-pressed': item.key === pick,
+                            onClick: () => onPick?.(item.key === pick ? null : item.key),
+                          }
+                        : {})}
                       className="usage-island-tool"
                       {...tooltip.handlers(item.key)}
                       data-tone={display.tone}
                       data-usage-source={item.key}
                       data-smart-active={item.smartActive || undefined}
-                      aria-label={label}
-                      aria-pressed={item.key === pick}
-                      onClick={() => onPick?.(item.key === pick ? null : item.key)}
                     >
                       {content}
-                    </button>
+                    </Source>
                   </div>
                 );
               })}
@@ -540,15 +439,18 @@ export function UsageIslandView({
             className="usage-island-toggle"
             {...(picked ? tooltip.handlers(picked.key, true) : {})}
             aria-label={
-              picked ? picked.name : t(expanded ? 'usageIsland.collapse' : 'usageIsland.expand')
+              picked && !contentOnly
+                ? picked.name
+                : t(expanded ? 'usageIsland.collapse' : 'usageIsland.expand')
             }
-            aria-pressed={picked ? true : undefined}
+            aria-pressed={picked && !contentOnly ? true : undefined}
             aria-expanded={expanded}
-            disabled={!items.length || (expandMode === 'always' && !picked)}
+            disabled={!items.length || (expandMode === 'always' && (contentOnly || !picked))}
             onClick={() => {
-              // A picked source shown in the logo slot is cleared first; the
-              // next click goes back to expanding or collapsing.
-              if (picked) onPick?.(null);
+              // A picked source shown in the logo slot is cleared first; the next
+              // click goes back to expanding or collapsing. Where the logo hides
+              // once open, it always opens, and a source's own row clears the pick.
+              if (picked && !contentOnly) onPick?.(null);
               else setPinned(!expanded);
             }}
           >
@@ -613,13 +515,31 @@ export function UsageIslandThumbnail({
     return (
       <svg viewBox="0 0 120 64" aria-hidden="true">
         <rect x="30" y="1" width="60" height="62" rx="10" fill="currentColor" opacity="0.14" />
-        <circle cx="40" cy={reversed ? 54 : 10} r="5" fill="currentColor" />
-        <RefreshCw x={74} y={reversed ? 49 : 5} size={10} style={{ width: 10, height: 10 }} />
-        {(reversed ? [10, 27] : [27, 44]).map((y) => (
+        {[10, 39].map((y) => (
           <g key={y}>
-            <circle cx="40" cy={y} r="3" fill="currentColor" opacity="0.7" />
-            <rect x="47" y={y - 2} width="32" height="3" rx="1.5" fill="currentColor" />
-            <rect x="37" y={y + 6} width="42" height="2" rx="1" fill="currentColor" />
+            <circle cx="39" cy={y} r="2.5" fill="currentColor" opacity="0.7" />
+            <rect x="44" y={y - 1.5} width="26" height="3" rx="1.5" fill="currentColor" />
+            {[34, 22].map((fill, index) => (
+              <g key={fill}>
+                <rect
+                  x="36"
+                  y={y + 5 + index * 8}
+                  width="48"
+                  height="6"
+                  rx="2"
+                  fill="currentColor"
+                  opacity="0.3"
+                />
+                <rect
+                  x="36"
+                  y={y + 5 + index * 8}
+                  width={fill}
+                  height="6"
+                  rx="2"
+                  fill="currentColor"
+                />
+              </g>
+            ))}
           </g>
         ))}
       </svg>
@@ -640,13 +560,22 @@ export function UsageIslandThumbnail({
   return (
     <svg viewBox="0 0 120 64" aria-hidden="true">
       <rect x="2" y="18" width="116" height="28" rx="14" fill="currentColor" opacity="0.14" />
-      <circle cx={reversed ? 104 : 16} cy="32" r="9" fill="currentColor" />
+      {style !== 'line' && <circle cx={reversed ? 104 : 16} cy="32" r="9" fill="currentColor" />}
       {style === 'line'
-        ? (reversed ? [10, 38, 66] : [32, 60, 88]).map((x) => (
+        ? [12, 45, 78].map((x) => (
             <g key={x}>
-              <circle cx={x + 2} cy="27.5" r="2.5" fill="currentColor" opacity="0.7" />
-              <rect x={x + 6} y="26" width="16" height="3" rx="1.5" fill="currentColor" />
-              <rect x={x} y="35" width="22" height="3" rx="1.5" fill="currentColor" />
+              <circle cx={x + 2} cy="26.5" r="2.5" fill="currentColor" opacity="0.7" />
+              <rect x={x + 6} y="25" width="18" height="3" rx="1.5" fill="currentColor" />
+              <rect x={x} y="32" width="14" height="6" rx="2" fill="currentColor" />
+              <rect
+                x={x + 16}
+                y="32"
+                width="14"
+                height="6"
+                rx="2"
+                fill="currentColor"
+                opacity="0.5"
+              />
             </g>
           ))
         : (reversed ? [15, 43, 71] : [37, 65, 93]).map((x) => (

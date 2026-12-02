@@ -45,6 +45,8 @@ test('obsolete pages are retired, while CC Vibe and download service resources r
     'legal/privacy/index.html',
     'legal/terms/index.html',
     'legal/refund/index.html',
+    'docs/plugins/index.html',
+    'zh/docs/plugins/index.html',
   ]) {
     await assert.rejects(fs.access(new URL(file, output)), { code: 'ENOENT' });
   }

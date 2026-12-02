@@ -37,7 +37,7 @@ function setSeo(html, locale, page, id, title, description) {
   html = html
     .replace(
       /<html[^>]*>/,
-      `<html lang="${language.tag}" dir="${language.dir || 'ltr'}" data-site-locale="${locale}"${page === 'home' ? ' data-button-design="a"' : ''}>`
+      `<html lang="${language.tag}" dir="${language.dir || 'ltr'}" data-site-locale="${locale}">`
     )
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
   html = html
@@ -149,7 +149,7 @@ export function renderHome(html, locale = 'zh') {
       open.includes('hidden') ? open + end : open + ' hidden' + end
     );
   const title =
-    locale === 'zh' ? 'EchoBird · 一站式 AI 桌面' : 'EchoBird · All-in-one AI Assistant';
+    locale === 'zh' ? 'EchoBird · 一站式 AI 桌面' : 'EchoBird · All-in-one AI Agent';
   const description =
     locale === 'zh'
       ? '集中管理 AI 工具、账号与模型，使用智能接入、AI 助手、语音输入和桌面用量岛。'

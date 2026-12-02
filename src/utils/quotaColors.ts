@@ -3,7 +3,7 @@ export const quotaColorClasses = {
     track: 'border-green-500/20',
     fill: 'border-green-500',
     gradient: 'from-green-500 to-green-500/70',
-    text: 'text-green-500 [[data-theme=light]_&]:text-green-800',
+    text: 'quota-text-healthy text-green-500 [[data-theme=light]_&]:text-green-800',
   },
   low: {
     track: 'border-cyber-warning/20',

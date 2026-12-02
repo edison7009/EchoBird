@@ -13,7 +13,7 @@
   "hero.intro": "Changez de modèles, de routes et d’agents...<br />Installez, lancez et réparez vos outils, exécutez des modèles locaux, gérez des serveurs, dictez du texte, traduisez une sélection ou posez des questions à son sujet, suivez l’actualité de l’IA, explorez les îlots et élevez des compagnons...",
   "hero.download": "Télécharger EchoBird",
   "hero.star": "Ajouter une étoile",
-  "hero.history": "Depuis 2026.01 &nbsp; · &nbsp; Réécriture en Rust en 2026.03 &nbsp; · &nbsp; Routage intelligent depuis 2026.08",
+  "hero.history": "<span>Depuis 2026.01</span><span>Réécriture en Rust en 2026.03</span><span>Routage intelligent depuis 2026.08</span>",
   "relay.sidrune": "Accès aux modèles Claude et GPT avec 3 $ de crédit d’essai à l’inscription. CC Max à environ 15 % du tarif officiel , GPT à partir de 1,5 %.",
   "relay.ccvibe": "API pour Claude, GPT et d’autres modèles de programmation",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol et bien plus",
@@ -47,7 +47,7 @@
   "aria.pets": "Six compagnons EchoBird en voxels sur deux rangées",
   "aria.copyWindows": "Copier la commande d’installation Windows",
   "aria.copyUnix": "Copier la commande d’installation macOS et Linux",
-  "seo.title": "EchoBird · Assistant IA tout-en-un",
+  "seo.title": "EchoBird · Agent IA tout-en-un",
   "seo.description": "Gérez vos outils, comptes et modèles d’IA avec le routage intelligent, un assistant IA, la dictée et les îlots de consommation sur le bureau.",
   "copySuccess": "Commande d’installation copiée",
   "copyFailure": "Échec de la copie. Sélectionnez la commande et copiez-la manuellement."

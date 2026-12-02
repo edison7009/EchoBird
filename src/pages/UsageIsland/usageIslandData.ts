@@ -33,6 +33,9 @@ export interface UsageIslandItem {
   key: string;
   name: string;
   detail: string;
+  /** Account plan, as saved for the account page. */
+  plan?: string | null;
+  providerId?: string;
   icon: string | null;
   percent: number | null;
   value: string;
@@ -146,6 +149,7 @@ const demoSources: (Omit<UsageIslandItem, 'percent' | 'value' | 'lines'> & {
     key: 'demo:chatgpt',
     name: 'ChatGPT',
     detail: 'alex@example.com',
+    plan: 'Plus',
     icon: '/icons/tools/codex.svg',
     quotas: [
       ['5h', 82, 2.4],
@@ -157,6 +161,7 @@ const demoSources: (Omit<UsageIslandItem, 'percent' | 'value' | 'lines'> & {
     key: 'demo:claude',
     name: 'Claude Code',
     detail: 'sam@example.com',
+    plan: 'Max',
     icon: '/icons/tools/claudecode.svg',
     quotas: [
       ['5h', 46, 1.2],

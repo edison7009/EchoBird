@@ -13,7 +13,7 @@
   "hero.intro": "모델, 경로, 에이전트를 전환하고...<br />도구 설치·실행·복구, 로컬 모델 실행, 서버 관리, 음성 입력, 선택한 텍스트 번역과 질문, AI 소식 확인, 아일랜드 탐색, 펫 키우기까지...",
   "hero.download": "EchoBird 다운로드",
   "hero.star": "스타 누르기",
-  "hero.history": "2026.01 시작 &nbsp; · &nbsp; 2026.03 Rust로 재구축 &nbsp; · &nbsp; 2026.08 스마트 라우팅 도입",
+  "hero.history": "<span>2026.01 시작</span><span>2026.03 Rust로 재구축</span><span>2026.08 스마트 라우팅 도입</span>",
   "relay.sidrune": "Claude와 GPT 모델을 이용하고 가입 시 3달러 체험 크레딧을 받으세요. CC Max는 공식 가격의 약 15%, GPT는 1.5%부터 제공됩니다.",
   "relay.ccvibe": "Claude, GPT 및 기타 코딩 모델용 API",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol 등",
@@ -47,7 +47,7 @@
   "aria.pets": "두 줄로 배치된 EchoBird 복셀 펫 여섯 마리",
   "aria.copyWindows": "Windows 설치 명령 복사",
   "aria.copyUnix": "macOS 및 Linux 설치 명령 복사",
-  "seo.title": "EchoBird · 올인원 AI 어시스턴트",
+  "seo.title": "EchoBird · 올인원 AI 에이전트",
   "seo.description": "스마트 라우팅, AI 어시스턴트, 음성 입력, 데스크톱 사용량 아일랜드로 AI 도구와 계정, 모델을 관리하세요.",
   "copySuccess": "설치 명령을 복사했습니다",
   "copyFailure": "복사하지 못했습니다. 명령을 선택해 직접 복사해 주세요."

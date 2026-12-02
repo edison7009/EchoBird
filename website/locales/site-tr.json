@@ -13,7 +13,7 @@
   "hero.intro": "Model, rota ve ajan değiştir...<br />Araçları yükle, başlat ve onar, yerel modelleri çalıştır, sunucuları yönet, sesle yaz, seçili metni çevir veya hakkında soru sor, yapay zekâ haberlerini izle, adaları keşfet ve dostlarını büyüt...",
   "hero.download": "EchoBird’ü indir",
   "hero.star": "Yıldız ver",
-  "hero.history": "2026.01’den beri &nbsp; · &nbsp; 2026.03’te Rust ile yeniden yazıldı &nbsp; · &nbsp; 2026.08’de akıllı yönlendirme",
+  "hero.history": "<span>2026.01’den beri</span><span>2026.03’te Rust ile yeniden yazıldı</span><span>2026.08’de akıllı yönlendirme</span>",
   "relay.sidrune": "Kayıtta 3 ABD doları deneme kredisiyle Claude ve GPT modellerine eriş. CC Max resmî fiyatın yaklaşık %15’i, GPT ise %1,5’inden başlayan fiyatlarla.",
   "relay.ccvibe": "Claude, GPT ve diğer kodlama modelleri için API’ler",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol ve daha fazlası",
@@ -47,7 +47,7 @@
   "aria.pets": "İki sıra hâlinde altı EchoBird voksel dostu",
   "aria.copyWindows": "Windows kurulum komutunu kopyala",
   "aria.copyUnix": "macOS ve Linux kurulum komutunu kopyala",
-  "seo.title": "EchoBird · Hepsi bir arada yapay zekâ asistanı",
+  "seo.title": "EchoBird · Hepsi bir arada yapay zekâ ajanı",
   "seo.description": "Akıllı yönlendirme, yapay zekâ asistanı, sesli giriş ve masaüstü kullanım adalarıyla yapay zekâ araçlarını, hesaplarını ve modellerini yönet.",
   "copySuccess": "Kurulum komutu kopyalandı",
   "copyFailure": "Kopyalanamadı. Komutu seçip elle kopyala."
