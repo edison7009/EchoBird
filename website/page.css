@@ -195,6 +195,14 @@ nav {
 .herocopy {
   min-width: 0;
 }
+/* A plain sentence about ease of use, in the body face and sentence case. */
+.hero-simple {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-lede);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-accent-soft);
+}
 /* Each headline sentence stays on one line; page.js shrinks it when a language runs long. */
 h1.hero-promise {
   margin: 0 0 var(--space-5);

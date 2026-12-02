@@ -22,6 +22,7 @@ export const homeEnglish = {
   'section.assistant': 'Ask AI',
   'section.pets': 'Pets',
   'section.download': 'Install',
+  'hero.simple': 'So simple, even your grandma can use it.',
   'hero.line1': 'Every AI tool.',
   'hero.line2': 'One desktop.',
   'hero.intro':
