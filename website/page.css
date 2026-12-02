@@ -1005,9 +1005,23 @@ footer a {
   padding: 8px 10px;
   font-size: 12px;
 }
-.installer-links a:hover,
-.cloud-downloads a:hover {
+.installer-links a:hover {
   background: #ffffff16;
+}
+.cloud-downloads a {
+  background: #ffffff04;
+  border-radius: 6px;
+  transition: background-color 160ms ease;
+}
+@media (hover: hover) {
+  .cloud-downloads a:hover {
+    background: #ffffff0d;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-downloads a {
+    transition: none;
+  }
 }
 .command-downloads {
   text-align: left;
