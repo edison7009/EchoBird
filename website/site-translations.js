@@ -58,7 +58,6 @@ export const homeEnglish = {
   'download.mirrors': 'Mirror downloads',
   'download.baidu': 'Baidu Drive',
   'download.quark': 'Quark Drive',
-  'download.123': '123pan',
   'footer.privacy': 'Privacy policy',
   'aria.language': 'Choose language',
   'aria.sections': 'Page navigation',
