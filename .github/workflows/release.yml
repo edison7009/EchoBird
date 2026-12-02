@@ -220,9 +220,6 @@ jobs:
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
           APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
           APPLE_API_PRIVATE_KEY: ${{ secrets.APPLE_API_PRIVATE_KEY }}
-          ECHOBIRD_UPDATER_PUBLIC_KEY: ${{ vars.ECHOBIRD_UPDATER_PUBLIC_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
 
       - name: Set up Python for installer validation
         if: runner.os != 'macOS' && inputs.platforms != 'macos-arm'
@@ -278,7 +275,7 @@ jobs:
 
   rename-assets:
     # Tauri's bundler uses inconsistent filenames (no platform label, RPM "-1"
-    # release counter, version-less updater bundle). Rename every asset on the
+    # release counter). Rename every asset on the
     # release in place via the GitHub API — non-destructive, no re-upload.
     needs: release
     if: ${{ !inputs.check_only }}

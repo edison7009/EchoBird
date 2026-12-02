@@ -1,5 +1,5 @@
 name: Package and upload EchoBird for macOS
-description: Build and verify a Finder installer and, for signed builds, a native update
+description: Build and verify a signed or ad-hoc Finder installer
 inputs:
   target:
     description: Rust macOS target

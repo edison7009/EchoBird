@@ -43,21 +43,17 @@ if [[ "$signed" = true ]]; then
   : "${APPLE_API_ISSUER:?Missing Apple API issuer ID}"
   : "${APPLE_API_KEY:?Missing Apple API key ID}"
   : "${APPLE_API_PRIVATE_KEY:?Missing Apple API private key contents}"
-  : "${TAURI_SIGNING_PRIVATE_KEY:?Missing updater signing key}"
-  : "${ECHOBIRD_UPDATER_PUBLIC_KEY:?Missing updater public key}"
   [[ "$APPLE_SIGNING_IDENTITY" = "Developer ID Application: "* ]]
   export APPLE_API_KEY_PATH="$scratch/auth.p8"
   (umask 077; printf '%s\n' "$APPLE_API_PRIVATE_KEY" > "$APPLE_API_KEY_PATH")
   unset APPLE_API_PRIVATE_KEY
 
+  # Signed builds update themselves from the verified DMG, so no separate
+  # update archive is built or published.
   node -e 'process.stdout.write(JSON.stringify({
-    bundle: { createUpdaterArtifacts: true, macOS: { entitlements: process.env.ECHOBIRD_BUILD_ENTITLEMENTS } },
-    plugins: { updater: {
-      pubkey: process.env.ECHOBIRD_UPDATER_PUBLIC_KEY.trim(),
-      requireSignedVersion: true
-    } }
-  }))' > "$scratch/updater.json"
-  args=(--target "$target" --bundles app --config "$scratch/updater.json")
+    bundle: { macOS: { entitlements: process.env.ECHOBIRD_BUILD_ENTITLEMENTS } }
+  }))' > "$scratch/signed.json"
+  args=(--target "$target" --bundles app --config "$scratch/signed.json")
 elif [[ "$signed" = false ]]; then
   # Unset empty GitHub secret variables so Tauri does not try importing a
   # certificate or submitting a notarization request for an ad-hoc build.
@@ -211,38 +207,5 @@ if [[ "$signed" = true ]]; then
   xcrun stapler validate "$mount/EchoBird.app"
   spctl --assess --type execute "$mount/EchoBird.app"
 
-  archive="$bundle/macos/EchoBird.app.tar.gz"
-  test -s "$archive"
-  test -s "$archive.sig"
-  mkdir "$scratch/archive"
-  tar -xzf "$archive" -C "$scratch/archive"
-  verify_app "$scratch/archive/EchoBird.app"
-  verify_developer_id "$scratch/archive/EchoBird.app"
-  spctl --assess --type execute "$scratch/archive/EchoBird.app"
-
-  # Tauri warns on a key mismatch but still writes the signature. Check the
-  # minisign key ID and signed version before exposing the feed to clients.
-  python3 - "$archive.sig" "$output/$name.json" "$name" "$version" <<'PY'
-import base64
-import json
-import os
-import sys
-from pathlib import Path
-
-signature_path, output, name, version = sys.argv[1:]
-signature = Path(signature_path).read_text().strip()
-public_key = os.environ["ECHOBIRD_UPDATER_PUBLIC_KEY"].strip()
-key_record = base64.b64decode(base64.b64decode(public_key).splitlines()[1])
-signature_lines = base64.b64decode(signature).splitlines()
-signature_record = base64.b64decode(signature_lines[1])
-if key_record[2:10] != signature_record[2:10]:
-    raise SystemExit("The updater public and private keys do not match")
-if f"version:{version}".encode() not in signature_lines[2].split(b"\t"):
-    raise SystemExit("The updater signature does not contain the release version")
-repo = os.environ.get("GITHUB_REPOSITORY", "edison7009/EchoBird")
-url = f"https://github.com/{repo}/releases/download/v{version}/{name}.app.tar.gz"
-Path(output).write_text(json.dumps({"version": version, "url": url, "signature": signature}) + "\n")
-PY
-  cp "$archive" "$output/$name.app.tar.gz"
 fi
 cp "$dmg" "$output/$name.dmg"
