@@ -98,9 +98,8 @@ jobs:
             args: ''
 
           # Use SDK 26+ on both architectures so AppKit gives the native
-          # traffic lights the same size/alignment as Coffee CLI. Keep the
-          # Intel fallback on this image too; SDK 15 changes these metrics.
-          - platform: 'macos-26'
+          # traffic lights the same size/alignment as Coffee CLI.
+          - platform: 'macos-15'
             rust-target: 'aarch64-apple-darwin'
 
           - platform: 'macos-26-intel'
@@ -135,6 +134,10 @@ jobs:
           deploy-key: ${{ secrets.ECHOBIRD_CORE_DEPLOY_KEY }}
           commit: ${{ needs.create-release.outputs.source_commit }}
           check-only: ${{ inputs.check_only && 'true' || 'false' }}
+
+      - name: Select Xcode 26 on macOS 15
+        if: matrix.platform == 'macos-15'
+        run: sudo xcode-select --switch /Applications/Xcode_26.3.app/Contents/Developer
 
       # AppKit chooses traffic-light metrics from the linked SDK. SDK 15
       # produces smaller buttons centered at y=24 with our inset; SDK 26+
