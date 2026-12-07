@@ -16,24 +16,22 @@ permissions:
 jobs:
   verify:
     if: github.repository == 'edison7009/EchoBird' && github.ref == 'refs/heads/main'
-    runs-on: ${{ matrix.runner }}
+    runs-on: macos-26-intel
     timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-15
-            asset_arch: arm64
-            native_arch: arm64
-          - runner: macos-26-intel
-            asset_arch: x64
-            native_arch: x86_64
+          - asset_arch: arm64
+            binary_arch: arm64
+          - asset_arch: x64
+            binary_arch: x86_64
     env:
       GH_TOKEN: ${{ github.token }}
       RELEASE_TAG: ${{ inputs.tag }}
       RELEASE_ID: ${{ inputs.release_id }}
       ASSET_ARCH: ${{ matrix.asset_arch }}
-      NATIVE_ARCH: ${{ matrix.native_arch }}
+      BINARY_ARCH: ${{ matrix.binary_arch }}
     steps:
       - name: Download and verify the exact draft DMG
         shell: bash
@@ -45,7 +43,6 @@ jobs:
           [[ "$release_id" =~ ^[1-9][0-9]*$ && "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           version="${tag#v}"
           name="EchoBird_${version}_macOS_${ASSET_ARCH}.dmg"
-          [[ "$(uname -s)" == Darwin && "$(uname -m)" == "$NATIVE_ARCH" ]]
           d=$(mktemp -d)
           mkdir "$d/mnt"
           mounted=0
@@ -85,6 +82,6 @@ jobs:
           [[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$plist")" == com.echobird.ai ]]
           [[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$plist")" == "$version" ]]
           exe=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$plist")
-          lipo "$app/Contents/MacOS/$exe" -verify_arch "$NATIVE_ARCH"
+          lipo "$app/Contents/MacOS/$exe" -verify_arch "$BINARY_ARCH"
           gh api "repos/$repo/releases/$release_id" | jq -e --arg tag "$tag" --arg name "$name" --argjson asset_id "$asset_id" --arg digest "$digest" '.draft and .tag_name == $tag and ([.assets[] | select(.id == $asset_id and .name == $name and .digest == $digest)] | length) == 1' >/dev/null
           printf 'ACCEPTED release=%s asset=%s name=%s %s\n' "$release_id" "$asset_id" "$name" "$digest"
