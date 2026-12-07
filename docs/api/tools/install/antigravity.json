@@ -6,14 +6,16 @@
   "kind": "cli",
   "platforms": ["windows", "macos", "linux"],
   "install": {
-    "windows": "Use the official PowerShell or CMD installer linked at https://antigravity.google/download. The native command is agy and the default executable is %LOCALAPPDATA%\\agy\\bin\\agy.exe.",
-    "macos_linux": "Use the official install.sh linked at https://antigravity.google/download. The default executable is ~/.local/bin/agy."
+    "windows": "In PowerShell, run `irm https://antigravity.google/cli/install.ps1 | iex`. The installer selects x64 or ARM64 and installs agy.exe in %LOCALAPPDATA%\\agy\\bin by default. In CMD, download https://antigravity.google/cli/install.cmd into a temporary directory and run it there.",
+    "macos_linux": "Run `curl -fsSL https://antigravity.google/cli/install.sh | bash`. The installer selects the OS and architecture, including glibc or musl on Linux, and installs agy in ~/.local/bin by default.",
+    "update": "For an existing Antigravity CLI installation, run `agy update` and verify the version of that same executable."
   },
   "install_flow": {
     "agent_steps": [
       "Detect the OS and architecture, then check for the official agy executable.",
-      "Use only the matching Antigravity CLI installer from the official download page; Antigravity 2.0 and Antigravity IDE are separate downloads.",
-      "After installation verify agy --version and the executable path. The user signs into a Google account in the native CLI."
+      "Use the official Antigravity CLI installer for a fresh install. Choose the CLI section on the download page. Antigravity App and Antigravity IDE are separate products.",
+      "After installation, check the installed executable and its `agy --version` output. Reopen the terminal if its PATH still points at an older copy.",
+      "For Google account use, sign in when requested in the native CLI or through the existing EchoBird account flow."
     ]
   },
   "identity_guard": {

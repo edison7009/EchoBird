@@ -2,7 +2,7 @@
     "id": "grokbot",
     "displayName": "Grok Bot",
     "homepage": "https://x.ai/bot",
-    "docs": "https://docs.x.ai/grok-bot/get-started",
+    "docs": "https://docs.grok.com/grok-bot/get-started",
     "kind": "desktop",
     "platforms": [
         "windows",
@@ -10,16 +10,18 @@
         "linux"
     ],
     "install": {
-        "windows_download": "Open https://x.ai/bot and choose More downloads, then Windows x64 or Arm64 matching the machine. Download the official installer and run it.",
-        "macos_download": "Open https://x.ai/bot and choose the Apple silicon or Intel DMG. Open the DMG and drag Grok Bot to Applications.",
-        "linux_download": "Open More downloads at https://x.ai/bot and choose the x64 or Arm64 deb, rpm or AppImage for this machine. Install with the distribution package manager, or save the AppImage under ~/Applications and make it executable.",
+        "version_manifest": "https://api2.cursor.sh/updates/api/download/stable/{platform}/sand",
+        "windows_download": "Use win32-x64-user or win32-arm64-user for {platform}. Download the matching Setup EXE from downloadUrl and run it.",
+        "macos_download": "Use darwin-arm64 for Apple Silicon or darwin-x64 for Intel. Download the DMG from downloadUrl, then drag Grok Bot to Applications.",
+        "linux_download": "Use linux-x64 or linux-arm64 for {platform}. Choose debUrl or rpmUrl for the distribution's package manager, or use downloadUrl for the AppImage. Save an AppImage under ~/Applications and make it executable.",
+        "download_help": "https://docs.grok.com/grok-bot/deployment",
         "note": "Grok Bot is the cloud-computer agent desktop app, separate from Grok Build (the grok CLI). It uses Cursor browser sign-in. EchoBird does not configure its models. Account management uses the default user-data directory on Windows, macOS and Linux. Launch Grok Bot once to initialize its secure storage. The system keychain/keyring must be accessible; Linux basic-text storage is supported only when existing native credentials confirm that format."
     },
     "install_flow": {
         "summary": "Detect existing installation first; otherwise download and open the official installer, then refresh detection.",
         "agent_steps": [
             "Detect OS and architecture. Check for an existing Grok Bot installation before downloading; do not reinstall a working client.",
-            "Use https://x.ai/bot to resolve the current official download for the detected OS and architecture. Do not install the grok CLI or third-party npm packages.",
+            "Query install.version_manifest with the detected platform key. Read the current version and use its HTTPS download URL on downloads.cursor.com. If the feed is unavailable, choose the matching Grok Bot installer from https://cursor.com/download/bot or https://x.ai/bot.",
             "Save the installer to Downloads, report its exact path, and open it. Let the user complete any installer wizard.",
             "Linux AppImage: save it under ~/Applications and make it executable. Register a per-user ~/.local/share/applications/grok-bot.desktop entry with Type=Application, Name=Grok Bot and Exec pointing to the absolute AppImage path (quote and escape paths containing spaces). Preserve an existing valid entry. EchoBird detects this desktop entry; downloading the AppImage alone is not a complete installation.",
             "Refresh EchoBird tool detection and launch Grok Bot. On Windows the default executable is %LOCALAPPDATA%\\Programs\\Grok Bot\\Grok Bot.exe.",
@@ -29,9 +31,10 @@
     },
     "network_requirements": {
         "test_urls": [
-            "https://x.ai/bot",
-            "https://cursor.com",
-            "https://api2.cursor.sh"
+            "https://cursor.com/download/bot",
+            "https://api2.cursor.sh/updates/api/download/stable/win32-x64-user/sand",
+            "https://api2.cursor.sh/updates/api/download/stable/darwin-arm64/sand",
+            "https://api2.cursor.sh/updates/api/download/stable/linux-x64/sand"
         ],
         "mirrors": {}
     }

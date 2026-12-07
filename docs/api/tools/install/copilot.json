@@ -8,9 +8,9 @@
     "install": {
         "winget (Windows)": "winget install --id GitHub.Copilot --exact",
         "curl (macOS / Linux)": "curl -fsSL https://gh.io/copilot-install | bash",
-        "brew (macOS)": "brew install --cask copilot-cli",
+        "brew (macOS / Linux)": "brew install --cask copilot-cli",
         "npm (all platforms)": "npm install -g @github/copilot",
-        "note": "Detect the actual copilot executable first. gh.exe is GitHub CLI, and GitHub Copilot Desktop is a separate installation; neither proves copilot CLI is installed. Prefer the official native installer where available. For npm, verify the current package engines before installing Node. Verify copilot --version. CLI login uses copilot login; BYOK can run without GitHub sign-in. EchoBird changes only its own provider and model entries in providers.json and the explicitly selected default model. Respect COPILOT_HOME and COPILOT_PROVIDERS_CONFIG."
+        "note": "Detect the copilot executable itself. GitHub CLI (gh.exe) and GitHub Copilot Desktop are separate products. The npm installer requires Node.js 22 or later and enabled package scripts. Verify installation with copilot --version. CLI login uses copilot login. BYOK can run without GitHub sign-in. EchoBird writes its own provider and model entries in providers.json for OpenAI Chat Completions, OpenAI Responses, or Anthropic Messages. Respect COPILOT_HOME and COPILOT_PROVIDERS_CONFIG."
     },
     "network_requirements": {
         "test_urls": ["https://github.com/github/copilot-cli", "https://registry.npmjs.org/@github/copilot", "https://api.github.com"],

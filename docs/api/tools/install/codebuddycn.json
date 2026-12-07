@@ -1,0 +1,17 @@
+{
+    "id": "codebuddycn",
+    "displayName": "CodeBuddy CN",
+    "homepage": "https://www.codebuddy.cn/downloads/",
+    "docs": "https://www.codebuddy.cn/docs/ide/Getting-Started/Installation",
+    "kind": "desktop_app",
+    "platforms": ["windows", "macos", "linux"],
+    "install": {
+        "windows": "Select CodeBuddy IDE at https://www.codebuddy.cn/downloads/, download the Windows x64 user installer, and follow the setup wizard.",
+        "macos": "For macOS 11 or later, select the Apple Silicon or Intel CodeBuddy IDE DMG at https://www.codebuddy.cn/downloads/ and move CodeBuddy CN.app to Applications.",
+        "linux": "Choose the x64 or ARM64 DEB from the CodeBuddy IDE download page or the official release notes at https://www.codebuddy.cn/docs/ide/release-notes/release-notes. Install it with the system package installer and launch CodeBuddy CN from the desktop menu.",
+        "note": "In an existing IDE installation, open the Account menu and choose Check for Updates. Review the official 5.0 upgrade guide at https://www.codebuddy.cn/docs/ide/Getting-Started/Upgrade-5.0 when the IDE offers that version."
+    },
+    "identity_guard": {
+        "description": "CodeBuddy CN is Tencent's China-region desktop IDE. The current installation guide calls it WorkBuddy Code IDE. Select the CodeBuddy IDE option on codebuddy.cn. CodeBuddy Code CLI, the international IDE, and WorkBuddy are separate products."
+    }
+}

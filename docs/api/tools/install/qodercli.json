@@ -1,0 +1,30 @@
+{
+  "id": "qodercli",
+  "displayName": "Qoder CLI",
+  "homepage": "https://qoder.com/zh/cli",
+  "docs": "https://docs.qoder.com/cli/installation",
+  "kind": "cli",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "install": {
+    "windows": "irm https://qoder.com/install.ps1 | iex",
+        "macos_linux": "curl -fsSL https://qoder.com/install | bash",
+        "release_manifest": "https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/channels/manifest.json",
+        "legacy_npm": "npm install -g @qoder-ai/qodercli"
+    },
+    "update": {
+        "native": "qoder update",
+        "legacy_npm": "npm install -g @qoder-ai/qodercli@latest"
+  },
+  "install_flow": {
+    "agent_steps": [
+            "For a new installation, use the official native script for the target OS. It uses the current release manifest to choose the architecture and compatible variant. On Windows, check the manifest for x64 or ARM64 and the minimum build of the chosen variant. Node.js is required only for the legacy npm package.",
+            "If asked to upgrade, identify the installed CLI and its installation channel. Use the native update command from the matching CLI or the matching npm upgrade command for a legacy npm installation.",
+            "Confirm the terminal CLI by running qoder --version from the selected installation. If a Qoder desktop or IDE launcher shadows it on PATH, verify the qodercli runtime under ~/.qoder/bin/qodercli instead. The international CLI uses ~/.qoder/settings.json unless QODER_CONFIG_DIR overrides its directory.",
+      "Leave interactive login, model configuration, and project launch to separate user actions. Run /login in the CLI before using a custom API model or a Smart Router route selected in EchoBird."
+    ]
+  }
+}

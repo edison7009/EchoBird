@@ -2,29 +2,27 @@
     "id": "zcode",
     "displayName": "ZCode",
     "homepage": "https://zcode.z.ai",
-    "docs": "https://zcode.z.ai/en/docs/welcome",
+    "docs": "https://zcode.z.ai/en/docs/install",
     "kind": "desktop_app",
     "platforms": ["windows", "macos", "linux"],
     "install": {
-        "windows_download": "Open https://zcode.z.ai/cn#all-downloads in the browser, click the Windows download. Saves to %USERPROFILE%\\Downloads by default; installs to %LOCALAPPDATA%\\Programs\\ZCode.",
-        "macos_download": "Open https://zcode.z.ai/cn#all-downloads in the browser, click the macOS download (.dmg). Saves to ~/Downloads by default.",
-        "linux_download": "Open https://zcode.z.ai/cn#all-downloads in the browser, download the Linux build (.deb / .rpm / AppImage) and install it.",
-        "note": "GUI desktop application (Electron) — an open-source coding workbench by Z.AI (Zhipu). Current source uses ~/.zcode/v2/provider_config.json for personal providers and imports the legacy ~/.zcode/v2/config.json only when the new file is first created; EchoBird supports both generations. Always tell the user the download location and ask them to run the installer themselves."
+        "windows_download": "Select the Windows x64 or ARM64 installer at https://zcode.z.ai/en/docs/install and follow the setup wizard.",
+        "macos_download": "For macOS 13 or later, choose the Apple Silicon or Intel DMG at https://zcode.z.ai/en/docs/install and move ZCode.app to Applications.",
+        "linux_download": "Choose the x64 or ARM64 build at https://zcode.z.ai/en/docs/install. Install the DEB or RPM with the system package manager, or make the AppImage executable and open it.",
+        "note": "Use the ZCode website for the current desktop installer. The version published there can differ from the GitHub source release. ZCode stores personal providers in ~/.zcode/v2/provider_config.json and supports migration from the legacy config.json."
     },
     "install_flow": {
-        "summary": "Download installer from zcode.z.ai -> user double-clicks -> follow the install wizard",
+        "summary": "Choose the official installer for the operating system and architecture, then verify the desktop app opens.",
         "agent_steps": [
-            "Detect OS first.",
-            "Open https://zcode.z.ai/cn#all-downloads and download the installer for the detected OS to the Downloads folder.",
-            "After the download finishes, tell the user the EXACT file path.",
-            "Open the installer (Start-Process on Windows, open on macOS).",
-            "Tell the user to follow the install wizard to finish.",
-            "Do NOT try to automate the GUI wizard."
+            "Detect the operating system and architecture. Use the matching installer from https://zcode.z.ai/en/docs/install.",
+            "Save the selected package to Downloads and report its full path. Open the Windows installer or macOS DMG so the user can finish the native setup.",
+            "On Linux, choose a DEB, RPM, or AppImage for the current distribution. Install the DEB or RPM with the system package manager, or make the AppImage executable.",
+            "Open ZCode once after installation so it can initialize its provider configuration before EchoBird applies an API model or Smart Router endpoint."
         ],
         "tell_user": [
             "Download location (full path)",
-            "That the installer was opened",
-            "That they should click through the wizard themselves"
+            "Any remaining installation step",
+            "Whether the installed app was detected and launched"
         ]
     },
     "identity_guard": {

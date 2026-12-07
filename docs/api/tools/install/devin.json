@@ -10,9 +10,9 @@
         "linux"
     ],
     "install": {
-        "windows_download": "Download the Windows x64 or arm64 user installer from https://devin.ai/download . Run the installer and verify the installed Devin desktop executable. The desktop includes Devin CLI; detect its bundled executable rather than installing CLI twice.",
+        "windows_download": "Download the Windows x64 or ARM64 user installer from https://devin.ai/download . Run the installer and verify the installed Devin desktop executable.",
         "macos_download": "Download the Intel or Apple Silicon Devin disk image from https://devin.ai/download and install Devin.app in Applications.",
-        "linux_download": "Use https://devin.ai/download and its official Linux package instructions for the matching distribution and architecture. Verify the installed desktop executable."
+        "linux_download": "On x86_64 Debian/Ubuntu or RPM-based systems, follow https://docs.devin.ai/desktop/getting-started#set-up to configure the official signed repository, then install `devin-desktop` with apt or dnf. The vendor repository still uses the Windsurf name. Verify the packaged desktop executable at /usr/share/devin-desktop/devin-desktop. The tarball at https://devin.ai/download is also available and must be updated manually."
     },
     "install_flow": {
         "summary": "Detect existing installations first, install the requested application using the official platform/architecture package, then refresh detection.",
@@ -20,14 +20,13 @@
             "Check the requested application and existing desktop/CLI executable paths. A CLI-only installation does not provide Devin desktop.",
             "Use the official download or installer for the detected OS and architecture. Preserve existing settings and account credentials.",
             "Complete the installer or interactive setup, then verify the requested executable and version. Do not treat download completion as installation completion.",
-            "Refresh both application cards. The desktop installation also supplies a usable CLI."
+            "Refresh both application cards. Official Desktop provisioning of Devin CLI requires Devin Enterprise or Legacy Windsurf Enterprise with Install Devin CLI enabled by an administrator. Verify the CLI independently when the user requests it."
         ]
     },
     "network_requirements": {
         "test_urls": [
-            "https://devin.ai",
-            "https://static.devin.ai",
-            "https://server.codeium.com"
+            "https://devin.ai/download",
+            "https://windsurf-stable.codeiumdata.com/wVxQEIWkwPUEAGf3/apt/dists/stable/InRelease"
         ],
         "mirrors": {}
     }

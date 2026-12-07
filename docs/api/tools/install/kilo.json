@@ -7,7 +7,7 @@
     "install": {
         "curl (macOS / Linux — recommended)": "curl -fsSL https://kilo.ai/cli/install | bash",
         "npm (all platforms)": "npm install -g @kilocode/cli",
-        "note": "CLI coding agent by Kilo, forked from OpenCode. The binary is `kilo` (curl installs to ~/.kilo/bin and updates PATH; restart the shell or source the rc file before verifying). Windows: use npm or the GitHub Releases binary. Do NOT install OpenCode's `@opencode/cli` — Kilo Code is a separate product with its own npm package `@kilocode/cli`. For standalone CLI updates, use `kilo upgrade` or `npm update -g @kilocode/cli`; Kilo Desktop updates its bundled CLI through the Desktop update lifecycle."
+        "note": "CLI coding agent by Kilo, forked from OpenCode. The binary is `kilo` (curl installs to ~/.kilo/bin and updates PATH; restart the shell or source the rc file before verifying). On Windows, use npm or the GitHub Releases archive matching the CPU architecture. If the regular x64 binary fails because AVX2 is unavailable, use the release's x64 baseline build. Use Kilo's own npm package `@kilocode/cli`. For standalone CLI updates, use `kilo upgrade` or `npm update -g @kilocode/cli`; Kilo Desktop updates its bundled CLI through the Desktop update lifecycle."
     },
     "network_requirements": {
         "test_urls": [
@@ -22,8 +22,8 @@
         }
     },
     "first_run": {
-        "description": "Run `kilo auth login` and select Kilo for browser account login, or run /connect in the TUI. Use `kilo auth list` to verify connected providers. Kilo Desktop uses the same Gateway credential store, with separate Desktop model preferences. Custom OpenAI-compatible providers remain supported.",
-        "config_global": "~/.config/kilo/kilo.json",
+        "description": "On stable releases, run `kilo auth login` and select Kilo for browser account login, or run /connect in the TUI. Use `kilo auth list` to verify connected providers. Kilo Desktop uses the same Gateway credential store, with separate Desktop model preferences. The 7.8.43 CLI preview uses Kilo's managed personal sign-in, which must be completed in Kilo for that preview. EchoBird's saved-account switching uses the stable Gateway credential store. Custom OpenAI-compatible providers remain supported.",
+        "config_global": "Use $XDG_CONFIG_HOME/kilo when set, otherwise ~/.config/kilo. Kilo reads config.json, kilo.json, kilo.jsonc, opencode.json and opencode.jsonc in that order. EchoBird updates the highest-precedence existing model config in this directory and preserves unrelated settings.",
         "config_project": "kilo.json",
         "verify": "kilo --version"
     }

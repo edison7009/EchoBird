@@ -13,23 +13,23 @@
         "windows_download": "https://coffeecli.com/download/windows",
         "macos_download": "https://coffeecli.com/download/macos-arm",
         "linux_download": "https://coffeecli.com/download/linux-deb",
-        "other_releases": "Other variants (Intel Mac, ARM Linux, AppImage): https://github.com/edison7009/Coffee-CLI/releases/latest",
-        "from_source": "git clone https://github.com/edison7009/Coffee-CLI",
-        "note": "Coffee CLI ships as a Tauri desktop app. The one-line `irm | iex` (Windows) or `curl | sh` (macOS / Linux) install scripts live in the official repo (raw.githubusercontent.com/edison7009/Coffee-CLI/main/install/) — that is where the official README documents them. They handle download, install, and PATH setup automatically — prefer them over the manual download links."
+        "other_releases": "https://github.com/edison7009/Coffee-CLI/releases/latest",
+        "note": "The official release lists Windows x64 setup and MSI packages, Intel and Apple Silicon macOS DMGs, and x64 and ARM64 Linux DEB and RPM packages. Use the current release to check which packages are available."
     },
     "install_flow": {
-        "summary": "Run the one-line install script for the user's OS — it does everything.",
+        "summary": "Use the official installer or a matching release package, then verify the installed desktop executable.",
         "agent_steps": [
-            "Detect OS first.",
-            "Windows: run `irm https://raw.githubusercontent.com/edison7009/Coffee-CLI/main/install/install.ps1 | iex` via `shell_exec` — the script downloads to %LOCALAPPDATA%\\Coffee CLI and registers a shortcut.",
-            "macOS / Linux: run `curl -fsSL https://raw.githubusercontent.com/edison7009/Coffee-CLI/main/install/install.sh | sh` — the script downloads and places the binary on PATH.",
-            "If the install script fails (network, region block), fall back to the direct download URLs above and tell the user to double-click the installer.",
-            "After install, tell the user where Coffee CLI is installed (Windows: `%LOCALAPPDATA%\\Coffee CLI\\coffee-cli.exe`; macOS: `/Applications/Coffee CLI.app`; Linux: depends on the .deb)."
+            "Detect the OS and architecture, then check the current release asset list. On Linux, also detect the package format supported by the distribution. Select an AppImage only when the selected official release publishes one for that architecture.",
+            "Windows: the official PowerShell script downloads and opens the x64 setup program. The release also provides a per-machine MSI with a default install directory of %ProgramFiles%\\Coffee CLI. Let setup complete, then confirm the installed coffee-cli.exe and its version.",
+            "macOS: the official shell script selects the Intel or Apple Silicon DMG. The installed app bundle is /Applications/Coffee CLI.app and its executable is Contents/MacOS/coffee-cli.",
+            "Linux: the official shell script selects DEB or RPM for supported distributions. The DEB installs /usr/bin/coffee-cli and registers a Coffee CLI desktop entry.",
+            "If the script fails, download the matching package from the official release and verify its SHA-256 where provided. Install it with the platform installer or matching Linux package manager.",
+            "After installation, refresh EchoBird detection and report the verified application path. An installer window or completed download alone does not establish the installed application."
         ],
         "tell_user": [
             "Which install method was used",
             "Final install location",
-            "How to launch (Start menu / Applications / `coffee` CLI)"
+            "How to launch Coffee CLI from the Start menu, Applications folder, or Linux desktop entry"
         ]
     },
     "network_requirements": {

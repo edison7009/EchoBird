@@ -6,18 +6,21 @@
     "github": "https://github.com/openclaw/openclaw",
     "install": {
         "curl (macOS / Linux / WSL2 — recommended, no onboarding)": "curl -fsSL https://openclaw.ai/install.sh | bash -s -- --no-onboard",
+        "user directory (macOS / Linux / WSL2, no onboarding)": "curl -fsSL https://openclaw.ai/install-cli.sh | bash -s -- --no-onboard",
         "powershell (Windows — recommended, no onboarding)": "& ([scriptblock]::Create((iwr -useb https://openclaw.ai/install.ps1))) -NoOnboard",
         "npm (npm 11.16+ / 12)": "npm install -g openclaw@latest --allow-scripts=openclaw",
         "npm (npm 11.15 and earlier)": "npm install -g openclaw@latest",
         "from source": "git clone https://github.com/openclaw/openclaw.git && cd openclaw && pnpm install && pnpm ui:build && pnpm build",
-        "note": "Prefer the official installer, which handles Node provisioning and package-manager compatibility. Current install docs require Node 24.16+ (24.x) or 26.1+ and recommend Node 26. For a manual npm install, check `node --version`, `npm --version`, and `npm view openclaw@latest engines --json`: the published package can differ from the docs. npm 12 blocks lifecycle scripts by default; npm 11.16+ accepts --allow-scripts=openclaw, while older npm must omit it. Do not run interactive onboarding inside shell_exec."
+        "note": "This entry installs the OpenClaw CLI. Prefer the official installer for Node provisioning and package-manager compatibility. The current package requires Node 24.16+ on 24.x or 26.1+. Upstream recommends Node 24.22.1+ or 26.12.1+. For manual installs, check `node --version`, `npm --version`, and `npm view openclaw@latest engines --json`. npm 12 blocks unapproved lifecycle scripts, and npm 11.16+ accepts --allow-scripts=openclaw. Run interactive onboarding in the user's terminal."
     },
     "install_flow": {
         "summary": "Install without onboarding, verify the CLI, then hand first-run onboarding to the user’s terminal.",
         "agent_steps": [
             "Detect OS and architecture. Use the matching official installer with --no-onboard / -NoOnboard in a non-interactive shell.",
+            "For a user-directory install on macOS or Linux, use the official install-cli.sh command. It installs OpenClaw and its Node runtime under ~/.openclaw by default. Verify ~/.openclaw/bin/openclaw --version and refresh EchoBird. For a custom --prefix, make its bin directory visible on PATH in the shell that starts EchoBird.",
             "For manual npm installation, check the Node engine range of the package being installed and the npm version before choosing the command. With an approved registry mirror, append --registry=https://registry.npmmirror.com to that same version-appropriate command.",
-            "Run `openclaw --version` after installation. A successful package install does not confirm Gateway setup.",
+            "Run `openclaw --version` to verify CLI installation. Verify Gateway setup after onboarding.",
+            "Run `openclaw config file` to identify the active configuration. If you use a custom home, state directory, file, or profile, start EchoBird with the same OpenClaw environment as the client.",
             "For a fresh install, tell the user to run `openclaw onboard --install-daemon` in their own terminal. Do not start this interactive wizard through shell_exec. Preserve an existing installation’s configuration; an upgrade does not automatically require onboarding again."
         ]
     },

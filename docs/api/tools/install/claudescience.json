@@ -1,38 +1,25 @@
 {
     "id": "claudescience",
     "displayName": "Claude Science",
-    "homepage": "https://claude.com/product/claude-science",
-    "docs": "https://claude.com/product/claude-science",
+    "homepage": "https://claude.com/docs/claude-science/migration-faq",
+    "docs": "https://claude.com/docs/claude-science/overview",
     "kind": "cli",
     "platforms": ["windows", "macos", "linux"],
     "install": {
-        "windows_download": "https://downloads.claude.ai/claude-science/latest/windows-x64.exe",
-        "macos_download_arm": "https://downloads.claude.ai/claude-science/latest/mac-arm64.dmg",
-        "macos_download_x64": "https://downloads.claude.ai/claude-science/latest/mac-x64.dmg",
-        "linux_curl": "mkdir -p ~/.local/bin && curl -fL https://downloads.claude.ai/claude-science/latest/linux-x64 -o ~/.local/bin/claude-science && chmod +x ~/.local/bin/claude-science",
-        "linux_download": "https://downloads.claude.ai/claude-science/latest/linux-x64",
-        "note": "Claude Science supports Windows x64, macOS and Linux x64. EchoBird starts its local daemon in the background and opens the UI in the default browser. EchoBird can apply an Anthropic-compatible model or restore official Claude login from App Desktop."
+        "note": "Anthropic has ended downloads and reinstalls for the standalone Claude Science app. Claude Science is rolling out in Claude on the web and desktop. Follow the official migration FAQ."
     },
     "install_flow": {
-        "summary": "Download the platform build, complete first-run installation on Windows, place the binary on PATH (Linux) or /Applications (macOS), then launch it from EchoBird.",
+        "summary": "Use the official migration guide and preserve any existing standalone installation and local work.",
         "agent_steps": [
-            "Detect OS and architecture first. The official Windows build is x64; do not offer it on Windows ARM64.",
-            "Windows x64: download https://downloads.claude.ai/claude-science/latest/windows-x64.exe to the user's Downloads folder as ClaudeScienceSetup.exe, then open it and let the user finish the first-run installation. Do not invent silent flags. The default installed binary is `%LOCALAPPDATA%\\Programs\\ClaudeScience\\claude-science.exe`.",
-            "macOS (Apple Silicon): download https://downloads.claude.ai/claude-science/latest/mac-arm64.dmg, mount it, drag Claude Science.app to /Applications.",
-            "macOS (Intel): download https://downloads.claude.ai/claude-science/latest/mac-x64.dmg, same steps.",
-            "Linux x64: run `mkdir -p ~/.local/bin && curl -fL https://downloads.claude.ai/claude-science/latest/linux-x64 -o ~/.local/bin/claude-science && chmod +x ~/.local/bin/claude-science` (ensure ~/.local/bin is on PATH; create it if missing).",
-            "After install, launch Claude Science from EchoBird; its local daemon starts in the background and the UI opens in the default browser. First launch requires Claude account login.",
-            "EchoBird can apply an Anthropic-compatible model for Claude Science from App Desktop. Choose Anthropic Official to return to the native Claude login."
+            "Open https://claude.com/docs/claude-science/migration-faq for current eligibility, access dates and instructions for bringing local work into Claude.",
+            "For an existing standalone installation, EchoBird still provides launch, Anthropic-compatible model configuration and restoration of the original sign-in. Preserve local projects, chats and artifacts."
         ],
         "tell_user": [
-            "Which build was installed (Windows x64, macOS arm64/x64, or Linux x64)",
-            "Install location (%LOCALAPPDATA%\\Programs\\ClaudeScience on Windows; /Applications/Claude Science.app on macOS; ~/.local/bin/claude-science on Linux)",
-            "How to launch: select Claude Science in EchoBird and click Start App",
-            "Whether the app opened and first sign-in remains for the user"
+            "The standalone app is available on existing installations until December 16, 2026, or January 8, 2027 for Enterprise plans. Claude keeps the original local work in place."
         ]
     },
     "network_requirements": {
-        "test_urls": ["https://downloads.claude.ai", "https://claude.com"],
+        "test_urls": ["https://claude.com/docs/claude-science/migration-faq"],
         "mirrors": {}
     }
 }

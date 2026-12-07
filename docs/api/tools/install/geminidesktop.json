@@ -9,7 +9,7 @@
         "windows_download": "Download https://gemini.google/download/windows/ (follow redirects) to the user's Downloads folder as GeminiSetup.exe. This is the official Windows download linked from https://gemini.google/desktop/.",
         "macos_download": "Download https://gemini.google/download/mac/ (follow redirects) to ~/Downloads/Gemini.dmg, or use the macOS download at https://gemini.google/desktop/.",
         "linux": "NOT SUPPORTED. Use the web version at https://gemini.google.com/ on Linux.",
-        "note": "Windows requires Windows 10 or later (x64 or ARM64), at least 8 GB RAM and 200 MB free disk space. macOS requires Apple Silicon and macOS 15.0 (Sequoia) or later; Intel Macs are unsupported. A stable internet connection and a Google account with access to Gemini are required. Windows installation and update guidance: https://support.google.com/gemini/answer/18263854."
+        "note": "Windows requires Windows 10 or later (x64 or ARM64). macOS requires Apple Silicon and macOS 15.0 (Sequoia) or later. Both require at least 8 GB RAM, 200 MB free disk space, a stable internet connection, and a Google account with access to Gemini. Official help: Windows at https://support.google.com/gemini/answer/18263854 and macOS at https://support.google.com/gemini/answer/17011627."
     },
     "install_flow": {
         "summary": "Check OS and architecture → download the official installer → open it and hand off to the user → verify after the user finishes.",
@@ -27,7 +27,8 @@
         ]
     },
     "update": {
-        "windows": "Open Gemini. When an update notification appears, let the user choose Restart to update. Do not invent CLI update commands or overwrite Gemini CLI configuration."
+        "windows": "Open Gemini. When an update notification appears, choose Restart to update.",
+        "macos": "Open Gemini and choose Gemini > Check for Updates from the menu bar. If an update is available, choose Install update."
     },
     "identity_guard": {
         "description": "Gemini Desktop is Google's official GUI app from gemini.google/desktop/. It is not Gemini CLI (@google/gemini-cli), a third-party desktop wrapper, or a browser shortcut. Sign in inside the app; do not configure it through ~/.gemini/settings.json."

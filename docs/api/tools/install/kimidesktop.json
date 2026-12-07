@@ -5,38 +5,42 @@
     "docs": "https://www.kimi.com/code/docs/",
     "github": "https://github.com/MoonshotAI/kimi-code",
     "kind": "desktop_app",
-    "platforms": ["windows", "macos"],
+    "platforms": ["windows", "macos", "linux"],
     "install": {
         "windows_x64_download": "https://code.kimi.com/kimi-code/desktop/download/KimiCode-win-x64.exe",
         "macos_arm64_download": "https://code.kimi.com/kimi-code/desktop/download/KimiCode-mac-arm64.dmg",
         "macos_x64_download": "https://code.kimi.com/kimi-code/desktop/download/KimiCode-mac-x64.dmg",
-        "note": "Official Kimi Code Desktop application. Windows currently provides an x64 installer; macOS provides separate Apple Silicon and Intel installers. Linux is not listed as a supported desktop platform. This is the desktop client, not the `kimi` CLI package."
+        "linux_deb_download": "https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-amd64.deb",
+        "linux_rpm_download": "https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-x86_64.rpm",
+        "linux_appimage_download": "https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-x86_64.AppImage",
+        "note": "Official Kimi Code Desktop application. Windows provides an x64 installer, macOS has separate Apple Silicon and Intel installers, and Linux provides x86_64 DEB, RPM and AppImage packages."
     },
     "install_flow": {
         "summary": "Detect OS and architecture -> download the matching official installer -> install -> verify the desktop executable",
         "agent_steps": [
             "Detect OS, CPU architecture and an existing installation first. On Windows, match registry Uninstall DisplayName prefix 'Kimi Code' and resolve DisplayIcon or the uninstaller's sibling Kimi Code.exe so custom install locations work. Do not reinstall a working copy.",
-            "Use only the matching official download URL. Windows ARM64 and Linux are not currently listed; report the unsupported platform instead of substituting Kimi CLI or a third-party build.",
+            "Use only the matching official download URL. Windows and Linux have no native ARM64 desktop package.",
             "Download the installer to the user's Downloads directory and report its full path.",
             "Windows x64: launch the official installer and wait for it to finish. If it requires interactive confirmation, open it and explain the remaining step. Verify Kimi Code.exe through the uninstall registry before reporting completion.",
             "macOS: select the ARM64 DMG for Apple Silicon or x64 DMG for Intel, mount it read-only, copy Kimi Code.app into /Applications or ~/Applications, detach the image, then verify and launch the copied app.",
-            "Refresh EchoBird's tool detection. First launch may require Kimi sign-in. Kimi CLI and Desktop share ~/.kimi-code/config.toml, so applying a model from either EchoBird entry changes the shared default model."
+            "Linux x86_64: install the official DEB with apt on Debian or Ubuntu, or the RPM with dnf on Fedora or RHEL. Verify the app at /opt/Kimi Code/kimi-code or through kimi-code.desktop. For a portable install, save the AppImage as ~/Applications/KimiCode-linux-x86_64.AppImage, make it executable, and launch it.",
+            "Refresh EchoBird's tool detection. Kimi CLI and Desktop share ~/.kimi-code/config.toml or $KIMI_CODE_HOME/config.toml when set. Applying a model from either EchoBird entry changes the shared default model."
         ],
         "tell_user": [
             "The exact installer and installed application paths",
             "Whether installation was verified, or the precise remaining step",
-            "EchoBird's Apply & Launch restarts Kimi Desktop to load the shared model; Modify Only requires a manual restart."
+            "EchoBird's Apply & Launch restarts Kimi Desktop. Start a new session to use the new default, or choose a model in the composer. After Modify Only, restart the app manually."
         ]
     },
     "identity_guard": {
-        "description": "Kimi Desktop is Moonshot AI's Windows/macOS desktop application, installed as Kimi Code.exe / Kimi Code.app. It is separate from Kimi CLI (npm package @moonshot-ai/kimi-code, command kimi), although both clients share ~/.kimi-code/config.toml. Do not install the CLI when the user requests the desktop app."
+        "description": "Kimi Desktop is Moonshot AI's Windows, macOS and Linux desktop application. Use the desktop packages for Kimi Desktop. Kimi CLI is distributed separately as @moonshot-ai/kimi-code with command kimi. Both clients share ~/.kimi-code/config.toml."
     },
     "network_requirements": {
         "test_urls": ["https://www.kimi.com/code/", "https://code.kimi.com"],
         "mirrors": {}
     },
     "first_run": {
-        "description": "Launch Kimi Desktop and sign in. EchoBird can then configure an OpenAI- or Anthropic-compatible provider in the shared ~/.kimi-code/config.toml.",
+        "description": "Use Kimi sign-in for a Kimi account, or skip sign-in to use an OpenAI- or Anthropic-compatible provider configured in EchoBird.",
         "config_global": "~/.kimi-code/config.toml"
     }
 }

@@ -700,17 +700,22 @@
             try {
                 let result = '';
 
-                                if (MODEL.protocol === 'anthropic') {
-                    let apiUrl = (MODEL.anthropicUrl || '').trim().replace(/\/+$/, '');
-                    if (!apiUrl) apiUrl = (MODEL.baseUrl || '').trim().replace(/\/+$/, '');
-                    const messagesPath = apiUrl.includes('/v1') ? '/messages' : '/v1/messages';
+                if (MODEL.protocol === 'anthropic') {
+                    const endpoint = new URL((MODEL.anthropicUrl || '').trim() || MODEL.baseUrl);
+                    const path = endpoint.pathname.replace(/\/+$/, '');
+                    endpoint.pathname = path.endsWith('/messages')
+                        ? path
+                        : path + (path.endsWith('/v1') ? '/messages' : '/v1/messages');
                     try {
-                        const resp = await fetch(apiUrl + messagesPath, {
+                        const resp = await fetch(endpoint.href, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
                                 'x-api-key': MODEL.apiKey,
                                 'anthropic-version': '2023-06-01',
+                                ...(endpoint.hostname === 'api.anthropic.com'
+                                    ? { 'anthropic-dangerous-direct-browser-access': 'true' }
+                                    : {}),
                                 // OpenRouter app attribution — aggregate this tool's
                                 // traffic under the main EchoBird entry. See the
                                 // matching headers in EchoBird-secret/llm_client.rs.
@@ -730,8 +735,9 @@
                         const textBlock = (data.content || []).find(b => b && b.type === 'text');
                         result = (textBlock && textBlock.text) || '';
                     } catch (anthropicErr) {
-                        console.warn('[Translator] Anthropic failed, falling back to OpenAI:', anthropicErr);
                         let fbUrl = (MODEL.baseUrl || '').trim().replace(/\/+$/, '');
+                        if (!fbUrl) throw anthropicErr;
+                        console.warn('[Translator] Anthropic failed, falling back to OpenAI:', anthropicErr);
                         if (!fbUrl.endsWith('/v1')) fbUrl += '/v1';
                         const resp = await fetch(fbUrl + '/chat/completions', {
                             method: 'POST',

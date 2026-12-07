@@ -1,0 +1,90 @@
+name: Verify draft macOS release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Draft release tag
+        required: true
+        type: string
+      release_id:
+        description: Numeric draft release ID
+        required: true
+        type: string
+permissions:
+  # Draft releases require access to unpublished contents. The script only reads.
+  contents: write
+jobs:
+  verify:
+    if: github.repository == 'edison7009/EchoBird' && github.ref == 'refs/heads/main'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26
+            asset_arch: arm64
+            native_arch: arm64
+          - runner: macos-26-intel
+            asset_arch: x64
+            native_arch: x86_64
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      RELEASE_ID: ${{ inputs.release_id }}
+      ASSET_ARCH: ${{ matrix.asset_arch }}
+      NATIVE_ARCH: ${{ matrix.native_arch }}
+    steps:
+      - name: Download and verify the exact draft DMG
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=edison7009/EchoBird
+          release_id="$RELEASE_ID"
+          tag="$RELEASE_TAG"
+          [[ "$release_id" =~ ^[1-9][0-9]*$ && "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version="${tag#v}"
+          name="EchoBird_${version}_macOS_${ASSET_ARCH}.dmg"
+          [[ "$(uname -s)" == Darwin && "$(uname -m)" == "$NATIVE_ARCH" ]]
+          d=$(mktemp -d)
+          mkdir "$d/mnt"
+          mounted=0
+          cleanup() {
+            if [[ "$mounted" == 1 ]]; then hdiutil detach "$d/mnt" >/dev/null || true; fi
+            rm -rf "$d"
+          }
+          trap cleanup EXIT
+          gh api "repos/$repo/releases/$release_id" > "$d/release.json"
+          jq -e --arg tag "$tag" --argjson id "$release_id" '.id == $id and .tag_name == $tag and .draft and ([.assets[] | select(.state == "uploaded")] | length) == 8' "$d/release.json" >/dev/null
+          match=$(jq -ce --arg name "$name" '[.assets[] | select(.name == $name and .state == "uploaded")] | select(length == 1) | .[0]' "$d/release.json")
+          asset_id=$(jq -r .id <<<"$match")
+          size=$(jq -r .size <<<"$match")
+          digest=$(jq -r .digest <<<"$match")
+          [[ "$asset_id" =~ ^[0-9]+$ && "$size" =~ ^[1-9][0-9]*$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          dmg="$d/$name"
+          gh api -H 'Accept: application/octet-stream' "repos/$repo/releases/assets/$asset_id" > "$dmg"
+          [[ "$(stat -f %z "$dmg")" == "$size" ]]
+          hash=$(shasum -a 256 "$dmg" | awk '{print $1}')
+          [[ "$digest" == "sha256:$hash" ]]
+          codesign --verify --verbose=2 "$dmg"
+          xcrun stapler validate "$dmg"
+          spctl --assess --type open --context context:primary-signature -vv "$dmg" 2>&1 | tee "$d/spctl-dmg"
+          grep -Fq 'source=Notarized Developer ID' "$d/spctl-dmg"
+          hdiutil attach "$dmg" -readonly -noautoopen -nobrowse -mountpoint "$d/mnt"
+          mounted=1
+          app="$d/mnt/EchoBird.app"
+          [[ -d "$app" ]]
+          codesign --verify --deep --strict "$app"
+          xcrun stapler validate "$app"
+          spctl --assess --type execute -vv "$app" 2>&1 | tee "$d/spctl-app"
+          grep -Fq 'source=Notarized Developer ID' "$d/spctl-app"
+          codesign -dv --verbose=4 "$app" 2>&1 | tee "$d/codesign-app"
+          grep -Fxq 'TeamIdentifier=GD8C4UPA85' "$d/codesign-app"
+          grep -Eq 'flags=.*[(,]runtime([,)]|$)' "$d/codesign-app"
+          plist="$app/Contents/Info.plist"
+          [[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$plist")" == com.echobird.ai ]]
+          [[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$plist")" == "$version" ]]
+          exe=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$plist")
+          lipo "$app/Contents/MacOS/$exe" -verify_arch "$NATIVE_ARCH"
+          gh api "repos/$repo/releases/$release_id" | jq -e --arg tag "$tag" --arg name "$name" --argjson asset_id "$asset_id" --arg digest "$digest" '.draft and .tag_name == $tag and ([.assets[] | select(.id == $asset_id and .name == $name and .digest == $digest)] | length) == 1' >/dev/null
+          printf 'ACCEPTED release=%s asset=%s name=%s %s\n' "$release_id" "$asset_id" "$name" "$digest"

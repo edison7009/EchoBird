@@ -10,6 +10,7 @@
         "linux"
     ],
     "install": {
+        "windows_store": "Open the official Claude listing in Microsoft Store: https://apps.microsoft.com/detail/9P6K58THS811. Use this distribution channel for existing Store installs.",
         "windows_winget": "winget install --id Anthropic.Claude --accept-package-agreements --accept-source-agreements",
         "windows_download": "Open the official latest installer in the default browser: x64 https://claude.ai/api/desktop/win32/x64/setup/latest/redirect, arm64 https://claude.ai/api/desktop/win32/arm64/setup/latest/redirect. The browser saves it under Downloads.",
         "macos_download": "Open the official latest universal DMG in the default browser: `open \"https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect\"`. The browser saves it under ~/Downloads.",
@@ -20,10 +21,12 @@
         "summary": "Detect OS and architecture → install the official package → verify the desktop app launches.",
         "agent_steps": [
             "Check OS and architecture. Linux requires Ubuntu 22.04+ or Debian 12+ on x86_64/arm64 and a desktop session.",
-            "Windows: use winget Anthropic.Claude when available; otherwise open the official latest installer in the default browser (https://claude.ai/api/desktop/win32/x64/setup/latest/redirect for x64, https://claude.ai/api/desktop/win32/arm64/setup/latest/redirect for arm64). macOS: run `open \"https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect\"` to download the latest universal DMG in the default browser. Do not fetch these links with curl or wget (claude.ai answers them with 403), and do not use older claude.ai/downloads links.",
+            "Windows: keep the existing installation channel for updates. For a new installation, use the official Microsoft Store listing, winget Anthropic.Claude, or open the architecture-specific installer in the default browser as listed above.",
+            "macOS: open the official universal DMG from the install section in the default browser. The claude.ai browser download redirects for macOS and Windows can return 403 to command-line clients.",
             "Linux: read https://code.claude.com/docs/en/desktop-linux for the signed apt repository commands and key fingerprint; verify the signing key, add the repository, then install claude-desktop. The docs also provide a direct .deb fallback. Let the user run sudo commands if elevation is unavailable.",
             "For browser downloads, wait for the installer to appear in Downloads, report its full path and open it for the user to finish. For package-manager installs, inspect the exit result.",
             "Verify Claude appears in the application menu and opens. First sign-in remains in Claude. On Linux, verify the installed package and `claude-desktop` launcher.",
+            "A first Linux Code or third-party gateway session can download the Claude Code runtime from downloads.claude.ai. Check that host if the desktop app opens but the first session cannot initialize.",
             "If an official download is unreachable, diagnose that host and use the user’s configured proxy; do not assume WinGet bypasses the blocked host."
         ],
         "tell_user": [

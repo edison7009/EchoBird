@@ -7,24 +7,24 @@
     "kind": "cli",
     "platforms": ["windows", "macos", "linux"],
     "install": {
-        "pip (all platforms — official)": "pip install vibe-trading-ai",
-        "uv tool (all platforms — official)": "uv tool install vibe-trading-ai",
+        "pip (all platforms — official)": "python -m pip install vibe-trading-ai",
+        "uv tool (all platforms — official)": "uv tool install --python 3.12 vibe-trading-ai",
         "from source": "git clone https://github.com/HKUDS/Vibe-Trading && cd Vibe-Trading && pip install -e .",
-        "WARNING": "Vibe-Trading requires Python 3.11 or newer. If `python` is missing or older, install it first (winget Python.Python.3.12 / brew install python@3.12 / apt install python3 python3-pip).",
+        "WARNING": "Vibe-Trading declares Python 3.11 or newer. Use Python 3.12 for packaged dependencies such as pandas 2.x. uv can select or download it automatically.",
         "note": "After install, verify with `vibe-trading --help`. The model (provider / base URL / API key / model name) is written by Echobird's 'Update model config' flow into ~/.vibe-trading/.env - do NOT run the interactive `vibe-trading init` wizard when the user is configuring through Echobird, since the wizard would overwrite that file."
     },
     "install_flow": {
-        "summary": "Detect Python 3.11+ -> pip install vibe-trading-ai (or uv tool install vibe-trading-ai) -> verify the command exists on disk",
+        "summary": "Install the official CLI with Python 3.12, then verify the installed command.",
         "agent_steps": [
-            "Detect the OS, then verify Python >= 3.11 with `python --version` / `python3 --version`. If missing or older, install Python first via the platform package manager (winget Python.Python.3.12, brew install python@3.12, apt install python3 python3-pip).",
-            "Prefer uv or plain pip: `uv tool install vibe-trading-ai` or `pip install vibe-trading-ai` (both are the official documented methods).",
+            "Detect the OS and check for an existing working `vibe-trading` command before installing.",
+            "Prefer `uv tool install --python 3.12 vibe-trading-ai`, or run `python -m pip install vibe-trading-ai` with Python 3.12 selected in the user's environment.",
             "Verify by checking the binary on disk rather than trusting the current shell's PATH (a freshly added PATH entry is not visible to the shell Echobird launched): Windows `%USERPROFILE%\\.local\\bin\\vibe-trading.exe` or the active Python `Scripts\\vibe-trading.exe`; macOS/Linux `~/.local/bin/vibe-trading` or `/opt/homebrew/bin/vibe-trading`. As a secondary check run `vibe-trading --help`.",
-            "Tell the user the model is configured from Echobird's App Manager - applying a model writes ~/.vibe-trading/.env with `LANGCHAIN_PROVIDER=openai` plus the chosen base URL / API key / model name. They do not need to run `vibe-trading init`.",
+            "Apply an OpenAI Chat Completions model from EchoBird's App Manager. EchoBird writes the selected model, base URL and API key to ~/.vibe-trading/.env. Provide an API key for external endpoints. EchoBird uses a placeholder for keyless loopback services because the OpenAI SDK requires a credential field. The CLI picks this file up on its next launch.",
             "Tell the user that market data needs no extra key for A-shares (AKShare / mootdx), HK & US equities (yfinance), and crypto (OKX / CCXT); only A-share fundamentals need an optional `TUSHARE_TOKEN` line added to ~/.vibe-trading/.env.",
-            "Finally, tell the user to run `vibe-trading` in a terminal - that IS the interactive chat experience. Do NOT build the frontend, clone the repo, or start `vibe-trading serve` yourself: `serve` only exposes the raw API (`/docs`), not a chat UI, so pointing the user there would just confuse them."
+            "Launch the installed `vibe-trading` command through EchoBird's normal terminal action for its interactive CLI."
         ],
         "tell_user": [
-            "Python 3.11+ prerequisite (and how to install it if missing)",
+            "The Python 3.12 installation environment",
             "That `vibe-trading` is now installed, and its location on disk (a shell restart may be needed before the command resolves on PATH)",
             "That ~/.vibe-trading/.env is the config file Echobird writes when you apply a model",
             "That free data sources cover A-share / HK / US / crypto out of the box; only fundamentals need an optional Tushare token",

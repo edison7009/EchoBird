@@ -9,7 +9,7 @@
         "windows_download": "https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktop/XiaomiMiMo-latest-x64-setup.exe",
         "macos_download": "https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktop/XiaomiMiMo-latest-arm64.dmg",
         "linux_download": "https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktop/XiaomiMiMo-latest-x64.AppImage",
-        "note": "Beta desktop application. Windows download is x64; macOS download is Apple Silicon ARM64 only; Linux download is x64. Do not use the ARM DMG on an Intel Mac or assume an unavailable architecture has an installer. The homepage lists Windows and macOS downloads; the Linux AppImage on the official CDN was verified available on 2026-09-30. Check availability before each install and report an unavailable release instead of claiming success."
+        "note": "Beta desktop application. The domestic download links point to Windows x64, Apple Silicon macOS and Linux x64 packages. Verify the matching architecture is available on the official CDN. Xiaomi also lists a global edition at https://mimo-ai.xiaomimimo.com/desktop/. Follow the availability shown for the chosen edition."
     },
     "install_flow": {
         "summary": "Detect OS and architecture -> check official download -> install -> verify the desktop executable",

@@ -1,0 +1,17 @@
+{
+    "id": "codebuddy",
+    "displayName": "CodeBuddy",
+    "homepage": "https://www.codebuddy.ai/ide/",
+    "docs": "https://www.codebuddy.ai/docs/ide/Getting-Started/Installation",
+    "kind": "desktop_app",
+    "platforms": ["windows", "macos", "linux"],
+    "install": {
+        "windows": "Select the Windows x64 user installer at https://www.codebuddy.ai/ide/ and follow the setup wizard.",
+        "macos": "For macOS 11 or later, select the Apple Silicon or Intel DMG at https://www.codebuddy.ai/ide/ and move CodeBuddy.app to Applications.",
+        "linux": "Install the international Linux desktop package for your architecture when it is listed at https://www.codebuddy.ai/ide/.",
+        "note": "In an existing IDE installation, open the Account menu and choose Check for Updates. Review the official 5.0 upgrade guide at https://www.codebuddy.ai/docs/ide/Getting-Started/Upgrade-5.0 when the IDE offers that version."
+    },
+    "identity_guard": {
+        "description": "CodeBuddy is Tencent's international desktop IDE. The current installation guide calls it WorkBuddy Code IDE. Select the IDE installer from codebuddy.ai. CodeBuddy Code CLI, CodeBuddy CN, and WorkBuddy AI are separate products."
+    }
+}

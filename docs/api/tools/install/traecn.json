@@ -2,7 +2,7 @@
     "id": "traecn",
     "displayName": "TRAE CN",
     "homepage": "https://www.trae.cn/",
-    "docs": "https://docs.trae.cn/ide_models",
+    "docs": "https://docs.trae.cn/ide_custom-models?lang=zh",
     "kind": "desktop_app",
     "platforms": ["windows", "macos", "linux"],
     "install": {
@@ -17,7 +17,7 @@
         "summary": "Detect installation and platform -> resolve the latest official CN package -> download -> install -> verify the regional desktop executable.",
         "agent_steps": [
             "Detect existing TRAE CN, OS, architecture and OS version first. Do not reinstall a working desktop client. Windows: registry DisplayName Trae CN or Trae-CN, including their (User) suffix; resolve DisplayIcon or InstallLocation for custom install directories. Default: %LOCALAPPDATA%\\Programs\\Trae CN\\Trae CN.exe. macOS: /Applications/Trae CN.app or ~/Applications/Trae CN.app. Linux: /usr/share/trae-cn/trae-cn, /usr/bin/trae-cn and trae-cn.desktop.",
-            "Fetch install.version_manifest as JSON over HTTPS; if unavailable, use install.version_manifest_fallback, which serves the same CN product. Require success=true and data.manifest; use only its win32, darwin or linux download array. Windows supports x64; macOS supports apple (arm64) and intel (x64); Linux supports x64 and arm64. If the current manifest has no matching architecture, report that limitation. macOS requires 12.0 or later; Windows requires Windows 10 or later.",
+            "Fetch install.version_manifest with an HTTPS GET and parse the JSON response. If unavailable, use install.version_manifest_fallback, which serves the same CN product. Require success=true and data.manifest; use only its win32, darwin or linux download array. Windows supports x64; macOS supports apple (arm64) and intel (x64); Linux supports x64 and arm64. If the current manifest has no matching architecture, report that limitation. macOS requires 12.0 or later; Windows requires Windows 10 or later.",
             "Select a nonempty architecture URL in the CN product's download array. Prefer region=cn for mainland China, va for the Americas and sg elsewhere, then another available official region for the same CN edition. Require HTTPS and an official trae.ai, trae.com.cn or traecdn.us download host. Download to the user's Downloads directory using a native download command. Do not use data.solo or data.tob. If both manifests fail, recheck https://www.trae.cn/download for the current official manifest; do not guess a versioned package URL.",
             "Windows x64: verify the downloaded installer's Authenticode signature. Install automatically with Start-Process -FilePath <installer> -ArgumentList '/VERYSILENT', '/NORESTART', '/MERGETASKS=!runcode' -WindowStyle Hidden -Wait -PassThru. Check the exit code and resolve Trae CN.exe through the registry. If interactive setup is required, report the remaining step and do not claim installation succeeded.",
             "macOS: mount the downloaded DMG read-only with hdiutil attach -readonly -nobrowse. Locate Trae CN.app in the mounted volume, copy it to ~/Applications using ditto, then detach the volume. Verify its code signature, Gatekeeper assessment and Contents/Info.plist executable before launching. Preserve an existing installation's location when updating.",

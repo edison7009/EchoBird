@@ -11,20 +11,20 @@
         "powershell (Windows — official standalone installer)": "irm https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.ps1 | iex",
         "npm (all platforms — alternative)": "npm install -g @qwen-code/qwen-code@latest",
         "WARNING": "The npm package name is EXACTLY '@qwen-code/qwen-code'. Do NOT install 'qwen-code' or 'qwen' alone (wrong packages). The CLI binary that lands on PATH is `qwen` (not `qwen-code`).",
-        "note": "Prefer the official standalone installer for the target platform. The standalone archive does not require a separate Node installation; if the Unix script falls back to npm because the archive is unavailable, that branch requires Node.js 22+ and npm. Manual npm installation has the same requirement. After install, refresh PATH and run `qwen --version`. Config remains ~/.qwen/settings.json."
+        "note": "Prefer the official standalone installer for the target platform. The standalone archive includes its Node runtime. The npm fallback requires Node.js 22+ and npm. If the Windows install reports a staging error on a custom drive, use the npm alternative. Refresh PATH and run `qwen --version`. User settings are in ~/.qwen/settings.json, or in settings.json inside QWEN_HOME when that variable is set."
     },
     "install_flow": {
         "summary": "Official standalone installer or Node 22+ with npm → refresh PATH → verify",
         "agent_steps": [
             "Detect OS and architecture, then run the matching official standalone installer. Only check/provision Node.js 22+ and npm when using the npm alternative or its fallback branch.",
             "npm alternative: run `npm install -g @qwen-code/qwen-code@latest`. On Windows, the standalone installer creates %LOCALAPPDATA%\\qwen-code\\bin\\qwen.cmd; use that full path if the current shell has stale PATH.",
-            "After install, run `qwen --version` to confirm. The CLI binary is `qwen`, not `qwen-code` — point this out to avoid confusion.",
-            "Tell the user that model selection happens via Echobird's App Manager — clicking 'Update model config' writes ~/.qwen/settings.json with the chosen base URL / API key / model."
+            "After install, report the result of `qwen --version`. The standalone script can lag behind the latest CLI release. If the newly published version is required, use the npm alternative or the matching standalone archive and SHA256SUMS from the tagged CLI release.",
+            "In EchoBird's App Manager, apply a model to save the chosen endpoint, credential and model to the Qwen Code user settings. Restart Qwen Code to load the selection."
         ],
         "tell_user": [
-            "Node.js prerequisite (and how to install if missing)",
-            "That the CLI binary is `qwen`, not `qwen-code`",
-            "That ~/.qwen/settings.json is the config file Echobird writes when applying a model"
+            "The installed CLI version and the `qwen` command",
+            "Node.js 22+ requirement when using npm",
+            "The Qwen Code user settings path used when applying a model"
         ]
     },
     "network_requirements": {

@@ -18,16 +18,16 @@
         "summary": "macOS/Linux: official v2 shell installer or package manager; native Windows: scoped npm package → verify",
         "agent_steps": [
             "Detect OS and architecture first.",
+            "If `opencode` is already installed, check its resolved path and version. For a requested v1-to-v2 migration, follow https://opencode.ai/docs/migrate-v1: back up the existing configuration, identify how v1 was installed, and remove its package with the same package manager before installing v2. The official v2 shell installer replaces a v1 binary installed by the shell installer. Both versions use the same command and configuration locations.",
             "macOS / Linux: prefer `curl -fsSL https://opencode.ai/v2/install | bash` (installs the v2 prebuilt binary to ~/.opencode/bin, no Node needed). On network failure, fall back to `brew install anomalyco/tap/opencode-v2` then npm.",
             "Windows: use `npm install -g @opencode/cli` with an installed Node/npm. The official v2 shell installer is an alternative only under Git Bash / MSYS2 / Cygwin; do not pipe it into PowerShell `iex`. Do not substitute the legacy Scoop or Chocolatey recipes for a v2 request.",
             "npm path (all platforms): check Node/npm, then run `npm install -g @opencode/cli`. If a registry download fails, diagnose it and, with the user's mirror fallback selected, use `npm install -g @opencode/cli --registry=https://registry.npmmirror.com --fetch-timeout=600000`.",
-            "Verify with `opencode --version`. On Windows if the command isn't found after an npm install, the shim is at %APPDATA%\\npm\\opencode.cmd — restart the shell so PATH picks it up.",
+            "Verify that `opencode --version` reports 2.x in a fresh shell. If it still reports 1.x, inspect which binary PATH selects. On Windows, if the command is missing after an npm install, check the npm global bin path (usually %APPDATA%\\npm) for opencode.cmd.",
             "If an earlier npm install timed out, DO NOT immediately retry: a still-running node/postinstall may be writing to the same node_modules and a concurrent retry corrupts it. Let the runner kill the process tree first (handled automatically on timeout), or manually confirm no node/npm process is running before retrying."
         ],
         "tell_user": [
-            "Which install method was used (curl / scoop / choco / release binary / npm)",
-            "On Windows the npm global shim is %APPDATA%\\npm\\opencode.cmd — restart the shell if `opencode` isn't found",
-            "Verify command: `opencode --version`"
+            "Which v2 install method was used",
+            "Resolved executable path and version reported by `opencode --version`"
         ]
     },
     "network_requirements": {

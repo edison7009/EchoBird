@@ -620,9 +620,9 @@
   "relays": [
     {
       "name": "88API",
-      "url": "https://88api.ai/sign-up?aff=knFS",
-      "baseUrl": "https://api.88api.ai/v1",
-      "anthropicUrl": "https://api.88api.ai",
+      "url": "https://88api.net/sign-up?aff=knFS",
+      "baseUrl": "https://api.88api.net/v1",
+      "anthropicUrl": "https://api.88api.net",
       "region": "cn"
     },
     {

@@ -7,27 +7,26 @@
     "platforms": ["windows", "macos", "linux"],
     "install": {
         "windows_winget": "winget install --id Microsoft.VisualStudioCode --accept-package-agreements --accept-source-agreements",
-        "windows_download": "Open https://code.visualstudio.com/Download in the browser, click 'Windows x64 User Installer'. Saves to %USERPROFILE%\\Downloads by default.",
+        "windows_download": "Download the Windows User Installer for the detected x64 or ARM64 architecture from https://code.visualstudio.com/Download.",
         "macos_brew": "brew install --cask visual-studio-code",
-        "macos_download": "Open https://code.visualstudio.com/Download in the browser, click 'macOS Universal'. Saves to ~/Downloads by default.",
+        "macos_download": "Download the macOS ZIP for the detected architecture or Universal from https://code.visualstudio.com/Download. Extract Visual Studio Code.app and move it to Applications.",
         "linux_apt": "sudo apt install code (after adding the Microsoft apt repo per https://code.visualstudio.com/docs/setup/linux)",
         "linux_snap": "sudo snap install --classic code",
         "linux_download": "Open https://code.visualstudio.com/Download in the browser and download the .deb / .rpm matching the user's distro.",
-        "note": "GUI IDE — installation completes through a graphical wizard on Windows / macOS. Always tell the user the download location and ask them to follow the installer."
+        "note": "The Windows User Installer has a setup wizard. The macOS download is a ZIP containing the app. Install the Linux download with the distro's package manager."
     },
-    "model_configuration": "VS Code 1.127 or newer is required. EchoBird configures VS Code's built-in Chat and Agent with a custom endpoint model and sets the default model for new built-in Chat conversations. For native Agent Sessions, select the EchoBird model in VS Code's model picker. The selected provider is contacted directly; no EchoBird gateway is required. Existing conversations retain their model. This does not configure independent AI extensions. Native user configuration is resolved on Windows, macOS and Linux; keep unrelated settings and existing models. Known native models use documented context limits; unknown endpoints use conservative limits and their Agent capacity is unverified. The default uses the raw model ID: configured ID conflicts are rejected; matching IDs from built-in providers may require selecting the EchoBird provider group in VS Code.",
+    "model_configuration": "VS Code 1.127 or newer is required. EchoBird writes a Custom Endpoint model and the default model ID for built-in Chat. To use your own endpoint with the Copilot harness, enable chat.agentHost.byokModels.enabled in VS Code. This is an experimental VS Code setting. In a native Agent session, choose the model under EchoBird in the VS Code model picker. Direct models contact the selected endpoint. For Smart Router, pick the automatic route or a fixed candidate in that same picker. Existing sessions retain their model. Independent AI extensions keep their own settings. The native configuration preserves unrelated settings and other providers. Known models use documented context limits. Unknown endpoints use conservative limits and their Agent capacity is unverified. EchoBird rejects duplicate model IDs in other custom provider groups. If a built-in provider uses the same model ID, choose the EchoBird provider group explicitly.",
     "install_flow": {
-        "summary": "winget / brew / snap if available → otherwise download installer → user runs the wizard",
+        "summary": "Use the platform package manager or download the matching official package.",
         "agent_steps": [
-            "Detect OS first.",
+            "Detect the OS, architecture, and existing installation first.",
             "Windows: prefer `winget install --id Microsoft.VisualStudioCode` if winget is available — silent install.",
             "macOS: prefer `brew install --cask visual-studio-code` if Homebrew is available.",
-            "Linux: prefer `snap install --classic code` if snap is available, otherwise the apt/dnf package per the official docs.",
+            "Linux: prefer snap install --classic code when Snap is available, otherwise use the official apt or dnf repository when already configured. For a downloaded Debian package use sudo apt install ./code-package.deb. For an RPM use the distro package manager with the downloaded file.",
             "Manual fallback: download the installer to the user's Downloads folder using `Invoke-WebRequest` (Windows) or `curl -L -o` (macOS/Linux).",
             "After download finishes, tell the user the EXACT file path.",
-            "Open the installer (`Start-Process` on Windows, `open` on macOS).",
-            "Tell the user: 'VS Code 安装向导已打开,请按向导点击下一步完成安装。' / 'The VS Code installer is open — follow the wizard to finish.'",
-            "Do NOT try to automate the GUI wizard."
+            "On Windows, open the downloaded installer with Start-Process and have the user complete the wizard. On macOS, extract the ZIP and move Visual Studio Code.app to Applications.",
+            "After installation, verify code --version or the native app version and refresh detection. The official VS Code 1.149 Debian package registers com.microsoft.VSCode.desktop."
         ],
         "tell_user": [
             "Download location (full path) when manual",

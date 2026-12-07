@@ -16,7 +16,7 @@
     "windows_download": "Read version from release_feed, resolve the matching desktop-v<version> release assets, and download Cline_<version>_x64-setup.exe. The desktop currently publishes Windows x64, not a native Windows ARM64 installer.",
     "macos_download": "Read version from release_feed, resolve the matching desktop-v<version> release assets, and download Cline_<version>_universal.dmg for Intel or Apple Silicon.",
     "linux_download": "Read version from release_feed, resolve the matching desktop-v<version> release assets. For Debian/Ubuntu choose amd64.deb or arm64.deb; for Fedora/RHEL choose x86_64.rpm or aarch64.rpm. Install with apt install ./<file>.deb or dnf install ./<file>.rpm so WebKitGTK 4.1, GTK and other dependencies resolve. Do not select the .sig files or macOS updater archive.",
-    "note": "Desktop is currently beta. The landing page may advertise only macOS/Windows even when the official release includes Linux deb/rpm. Verify the actual desktop release assets and architecture. Do not use the repository's latest release API without a desktop tag: CLI and desktop have different release streams."
+    "note": "Cline Desktop is in beta and the official landing page lists macOS, Windows, and Linux. Verify the installers and architectures in the desktop-specific release. Do not use the repository's latest release API without a desktop tag: CLI and desktop have different release streams."
   },
   "install_flow": {
     "agent_steps": [
@@ -31,5 +31,5 @@
   "identity_guard": {
     "description": "Cline Desktop is the official native Tauri application, executable cline-app with bundled code-sidecar. npm install -g cline installs only the standalone CLI. Do not install VS Code or a Cline extension in response to a desktop request."
   },
-  "model_configuration": "Desktop and CLI share providers.json. EchoBird switches their default local API models together through the native OpenAI-compatible or Anthropic provider and synchronizes Desktop's local model selection. Desktop cloud execution has a separate model selection. Existing sessions retain their own model. Open Desktop once after installation. Applying closes a running Desktop to release its model storage, and the existing launch checkbox controls relaunch. No Cline account login or quota management is provided by EchoBird."
+  "model_configuration": "Desktop and CLI share providers.json. EchoBird applies their default local API models through the existing OpenAI Chat Completions, OpenAI Responses or Anthropic provider and updates Desktop's local model selection. Desktop cloud execution has a separate model selection. Existing sessions retain their own model. Open Desktop once after installation. Applying closes a running Desktop to release its model storage, and the existing launch checkbox controls relaunch. To use a saved Cline account, select it in EchoBird and apply the selection. Refresh balance from its account row when that action is available."
 }

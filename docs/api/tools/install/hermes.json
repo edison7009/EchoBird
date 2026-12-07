@@ -7,9 +7,10 @@
     "kind": "desktop_app",
     "platforms": ["windows", "macos", "linux"],
     "install": {
-        "summary": "For Hermes Desktop, distinguish complete signed desktop bundles from source bootstrap installers. Windows 11 22H2+ supports the MSIX/App Installer bundle; macOS stable bundles target Apple Silicon. Plain install.ps1 / install.sh installs the CLI; include the desktop flag when building the GUI from source.",
-        "windows_download": "On Windows 11 22H2 or later, download https://hermes-assets.nousresearch.com/releases/win32/stable/stable.appinstaller and open it with Windows App Installer. It installs the signed universal MSIX bundle with its runtime and records its update source. The Microsoft Store variant has separate Store update ownership.",
-        "macos_download": "For Apple Silicon on macOS 12+, read https://hermes-assets.nousresearch.com/releases/darwin/stable/stable-mac.yml and download its current arm64 .dmg, resolving a relative artifact URL against https://hermes-assets.nousresearch.com. Copy the included Hermes Agent.app to Applications. Use the feed's actual version; the GitHub latest source tag can be newer than the published desktop bundle.",
+        "summary": "For a new desktop install, prefer Microsoft Store on Windows 11 22H2+ (x64 or ARM64) and the stable DMG on Apple Silicon with macOS 13+. Linux uses the official source installer by default. Include the desktop flag when building the GUI from source.",
+        "windows_winget": "winget install --id 9PMXK8CZC7KR --exact --source msstore --accept-package-agreements --accept-source-agreements",
+        "windows_download": "If the Store install is unavailable on Windows 11 22H2 or later, download https://hermes-assets.nousresearch.com/releases/win32/stable/stable.appinstaller and open it with Windows App Installer. It installs the signed universal MSIX bundle with its runtime and registers its update source. The Store and direct-download channels can have different versions.",
+        "macos_download": "For Apple Silicon on macOS 13 Ventura or later, read https://hermes-assets.nousresearch.com/releases/darwin/stable/stable-mac.yml and download its current arm64 .dmg, resolving a relative artifact URL against https://hermes-assets.nousresearch.com. Copy the included Hermes Agent.app to Applications. Use the feed's actual version; the GitHub latest source tag can be newer than the published desktop bundle.",
         "bootstrap_download": "The product page at https://hermes-agent.nousresearch.com/desktop may still link Hermes-Setup.exe or Hermes-Setup.dmg. These bootstrap a source checkout and build Desktop; they are not the complete MSIX/DMG bundle. Do not describe bootstrap first launch as an offline prebuilt installation.",
         "windows_script_with_desktop": "& ([scriptblock]::Create((irm https://hermes-agent.nousresearch.com/install.ps1))) -IncludeDesktop",
         "unix_script_with_desktop": "curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --include-desktop",
@@ -22,19 +23,28 @@
         "detect_command": "hermes --version",
         "note": "The CLI and Desktop are separate verification targets. A CLI command or data directory does not prove Desktop is installed. `hermes desktop` builds and launches the GUI from a source installation, or launches the containing app from a complete bundled installation. Windows MSIX exposes hermes, hermes-agent and hermes-acp execution aliases."
     },
+    "update": {
+        "docs": "https://hermes-agent.nousresearch.com/docs/getting-started/updating",
+        "note": "Identify the current installation and its update channel before upgrading. Use Microsoft Store updates for the Store package, Windows App Installer for sideloaded MSIX, the Desktop updater for bundled macOS and Linux apps, or `hermes update` for a managed source checkout. Compare the installed version with its actual channel; the latest GitHub release may have no new desktop bundle. Use the user's current stable channel unless they ask for a prerelease."
+    },
+    "model_configuration": {
+        "docs": "https://hermes-agent.nousresearch.com/docs/user-guide/configuring-models",
+        "note": "EchoBird sets the selected model and its OpenAI Chat Completions or Responses endpoint as the default for new local chats. Hermes Desktop can keep a model you picked manually in the composer, including Auto after leaving Smart Router. In a new chat, open the model menu and choose Use Settings default to follow the EchoBird selection. For an existing chat, use its model menu or `/model`. When Desktop connects to a remote backend, change the model on that backend."
+    },
     "install_flow": {
         "summary": "Choose the platform's supported desktop bundle or a source script with the desktop flag, then verify CLI and Desktop separately.",
         "agent_steps": [
-            "Detect the target OS, architecture and Windows version. Install a GUI on a machine with a desktop session; a requested headless server install uses the CLI-only path. Stable macOS desktop bundles are Apple Silicon only. Intel macOS is outside the official support matrix; its CLI/source desktop path is best-effort and must not be presented as a supported stable bundle.",
-            "Windows 11 22H2+: prefer the official stable .appinstaller descriptor. Windows 10: use the source script with -IncludeDesktop instead; MSIX does not support Windows 10. For script arguments, use the scriptblock command, because appending a flag to iex does not pass it to the downloaded script. Source installation has separate -HermesHome and -InstallDir options.",
-            "macOS Apple Silicon: read the official stable-mac.yml feed, download its matching DMG, tell the user its download path and open it for them. Copy the bundled app to Applications. A Hermes-Setup.dmg from the product page is the separate source bootstrap method.",
-            "Linux: no stable desktop package is currently published by the release workflow. Check the POSIX source and desktop compiler prerequisites, then use install.sh with --include-desktop. For an existing source CLI install, `hermes desktop` builds and launches the GUI. --dir selects the source checkout independently of HERMES_HOME.",
+            "Detect the target OS version, architecture and any existing Hermes installation. For an upgrade, follow the update reference for the current installation. For a new install, use the GUI on a machine with a desktop session; a requested headless server install uses the CLI-only path.",
+            "Windows 11 22H2+ on x64 or ARM64: use windows_winget when the Microsoft Store source and Hermes Agent are available; otherwise use windows_download. On Windows 10 or Windows 11 before 22H2, use the official source script with -IncludeDesktop. For script arguments, use the scriptblock command, because appending a flag to iex does not pass it to the downloaded script. Source installation has separate -HermesHome and -InstallDir options.",
+            "macOS: on Apple Silicon with macOS 13+, read the official stable-mac.yml feed, download its matching DMG, tell the user its download path and open it for them. Copy the bundled app to Applications. On Intel Macs or macOS 12 and earlier, use the official source installer; a GUI build is best effort. A Hermes-Setup.dmg from the product page is the separate source bootstrap method.",
+            "Linux: default to the official source installer. Check the POSIX source and desktop compiler prerequisites, then use install.sh with --include-desktop. AppImages are built for canary and selected stable releases; keep using the source installer while the official download page has no stable Linux package. If the CLI is ready and desktop packaging fails, fix the reported cause and retry the same installer with --stage products --include-desktop and the original channel and paths. For an existing source CLI install, `hermes desktop` builds and launches the GUI. --dir selects the source checkout independently of HERMES_HOME.",
             "Inspect the installer result. If it fails, report the failing host or stage and use the user’s proxy or an approved package mirror for that dependency. Keep the official bootstrapper and its managed dependency layout. Do not replace repository URLs globally or choose an arbitrary GitHub proxy.",
-            "Verify `hermes --version` in a fresh shell so the source launcher or MSIX aliases are visible. If Desktop was requested, separately verify the registered MSIX application, installed macOS app or built desktop artifact exists and opens; a CLI version alone does not confirm Desktop installation.",
+            "Verify `hermes --version` in a fresh shell. If several launchers exist, use the one belonging to the installation you just installed or updated. For Desktop, separately verify that the registered MSIX application, installed macOS app or built desktop artifact exists and opens. For a source build under a custom HERMES_HOME, start EchoBird with the same environment so it can find the GUI in HERMES_HOME/hermes-agent and apply models to the same data directory.",
             "Report the actual installation method, installed location and desktop launch entry. Preserve its update owner: MSIX uses App Installer, Store uses Microsoft Store, macOS bundles use the app updater, and source checkouts use hermes update. Do not run Git updates or rebuild files inside a bundled app."
         ],
         "tell_user": [
             "Install method and actual location",
+            "Installed version and update channel",
             "Whether both CLI and Desktop were verified",
             "Any unfinished interactive installer step or failed dependency download"
         ]
@@ -42,7 +52,8 @@
     "network_requirements": {
         "test_urls": [
             "https://hermes-agent.nousresearch.com",
-            "https://hermes-assets.nousresearch.com",
+            "https://hermes-assets.nousresearch.com/releases/win32/stable/stable.appinstaller",
+            "https://hermes-assets.nousresearch.com/releases/darwin/stable/stable-mac.yml",
             "https://github.com/NousResearch/hermes-agent",
             "https://astral.sh",
             "https://nodejs.org"

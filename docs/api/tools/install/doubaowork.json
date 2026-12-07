@@ -6,7 +6,9 @@
     "kind": "desktop_app",
     "platforms": ["windows", "macos"],
     "install": {
-        "note": "Resolve the current official Doubao Work installer from https://www.doubao.com/work. The official page offers Windows and macOS x64/ARM64 variants. No official Linux release is verified. Do not substitute Doubao chat or infer support for another platform."
+        "windows_download": "Select the x64 or ARM64 online installer at https://www.doubao.com/work. The installer version can differ from the desktop version delivered by the installer.",
+        "macos_download": "Select the Apple Silicon, Intel, or universal DMG at https://www.doubao.com/work.",
+        "note": "Use the Doubao Work desktop download. EchoBird detects Doubao Work separately from the Doubao chat client."
     },
     "install_flow": {
         "summary": "Download and verify the official package for the user's operating system and architecture, install, then refresh EchoBird detection.",

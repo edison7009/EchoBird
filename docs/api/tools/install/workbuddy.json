@@ -1,32 +1,29 @@
 {
     "id": "workbuddy",
     "displayName": "WorkBuddy",
-    "homepage": "https://www.codebuddy.cn/work/",
+    "homepage": "https://www.workbuddy.cn/",
     "docs": "https://www.codebuddy.cn/docs/workbuddy/Overview",
     "kind": "desktop_app",
-    "platforms": ["windows", "macos"],
+    "platforms": ["windows", "macos", "linux"],
     "install": {
         "windows_winget": "winget install --id Tencent.WorkBuddy --accept-package-agreements --accept-source-agreements",
-        "windows_download": "Open https://www.codebuddy.cn/work/ in the browser, click the Windows download. Saves to %USERPROFILE%\\Downloads by default.",
-        "macos_download": "Open https://www.codebuddy.cn/work/ in the browser, click the macOS download (.dmg). Saves to ~/Downloads by default.",
-        "linux": "Not supported. WorkBuddy is Windows / macOS only.",
-        "note": "WorkBuddy (腾讯 CodeBuddy 办公版) is a GUI desktop application. Prefer winget on Windows; otherwise tell the user the download location and ask them to follow the install wizard themselves."
+        "windows_download": "Download the current Windows installer at https://www.workbuddy.cn/. WinGet is an alternative when its Tencent.WorkBuddy package is on the desired version.",
+        "macos_download": "At https://www.workbuddy.cn/ select Apple Silicon or Intel. Extract the ZIP if offered, then move WorkBuddy.app to Applications.",
+        "linux": "Select the x64 or ARM64 DEB at https://www.workbuddy.cn/. On UnionTech UOS or Kylin V10, WorkBuddy can also be installed and updated through the system app store. Open WorkBuddy once before applying an API model in EchoBird. Sign in and switch desktop accounts in WorkBuddy on Linux.",
+        "note": "Use the domestic WorkBuddy release channel. The website carries the current Windows release and may update before WinGet."
     },
     "install_flow": {
-        "summary": "Download installer → user double-clicks → user clicks through the install wizard",
+        "summary": "Select the official package for the operating system and architecture, install WorkBuddy, and verify the app opens.",
         "agent_steps": [
-            "Detect OS first. WorkBuddy supports Windows and macOS only.",
-            "Windows: prefer `winget install --id Tencent.WorkBuddy --accept-package-agreements --accept-source-agreements` if winget is available.",
-            "macOS / Windows manual: download the installer to ~/Downloads (or %USERPROFILE%\\Downloads). There is no stable direct-download URL, so open https://www.codebuddy.cn/work/ and let the user click the download.",
-            "After download finishes, tell the user the EXACT file path.",
-            "Open the installer (`Start-Process` on Windows, `open` on macOS).",
-            "Tell the user: 'WorkBuddy 安装向导已打开,请按向导点击下一步完成安装。' / 'WorkBuddy installer opened — follow the wizard to finish.'",
-            "Do NOT try to automate the GUI wizard."
+            "Detect the operating system and architecture first. Use https://www.workbuddy.cn/ for the current domestic download.",
+            "Windows: download the installer or use WinGet after checking its version. For a downloaded installer, report the full path and open it for the user to complete.",
+            "macOS: report the downloaded package path, then extract the archive and move WorkBuddy.app to Applications.",
+            "Linux: install the selected DEB with the system package installer, or use the UOS or Kylin V10 system app store. The official DEB installs /opt/WorkBuddy/workbuddy. Verify the installed desktop entry can launch before reporting success."
         ],
         "tell_user": [
-            "Download location (full path)",
-            "That the installer was opened",
-            "That they should click through the wizard themselves"
+            "Full download path for a manual download",
+            "Any installation action the current platform still requires",
+            "Whether WorkBuddy installation and launch were verified"
         ]
     },
     "identity_guard": {

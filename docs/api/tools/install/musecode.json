@@ -16,7 +16,7 @@
             "Detect OS and architecture. Check the existing muse command and the native launcher path before installing, and reuse a working Muse Code installation. Check the current official installation requirements when the host or shell is incompatible.",
             "Run the matching official dev.meta.ai installer. Windows uses PowerShell; macOS and Linux use bash. Keep installer errors visible and do not report success after a failed installation.",
             "After installation, refresh PATH or use the native launcher path and run muse --version. Refresh EchoBird tool detection and require Muse Code to be detected before reporting success.",
-            "Model selection uses EchoBird's existing App Manager. Applying a selected OpenAI-compatible API model writes Muse Code's settings.json under the default ~/.config/muse directory. Installation and passive navigation must not apply a model, start login, fetch quota, or modify account settings.",
+            "Model selection uses EchoBird's App Manager. Applying an OpenAI Responses model writes its endpoint and model to Muse Code's settings.json under $XDG_CONFIG_HOME/muse or the default ~/.config/muse, and registers the selected model for direct connections. Smart Access continues to discover its candidates from EchoBird. Installation and passive navigation must not apply a model, start login, fetch quota, or modify account settings.",
             "Use EchoBird's normal launch action for a launch test. It asks for a working directory and starts the detected muse command in that directory. Cancelling the directory picker aborts launch."
         ]
     },

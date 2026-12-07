@@ -10,9 +10,9 @@
         "linux"
     ],
     "install": {
-        "windows": "Use the official Windows installer linked at https://docs.devin.ai/cli or the official PowerShell installer https://static.devin.ai/cli/setup.ps1 . The script verifies the bundle hash and ends with interactive devin setup; run the interactive stage in a user-visible terminal. Detect an existing desktop-bundled CLI before downloading.",
-        "macos": "Use brew install --cask devin-cli or the official https://cli.devin.ai/install.sh installer in a visible terminal. Reuse a working desktop-bundled CLI.",
-        "linux": "Run the official https://cli.devin.ai/install.sh installer in a visible terminal. Reuse a working desktop-bundled CLI."
+        "windows": "Use the official x64 or ARM64 installer linked at https://docs.devin.ai/cli or the official PowerShell installer https://static.devin.ai/cli/setup.ps1 . The script verifies the bundle hash and ends with interactive devin setup; run the interactive stage in a user-visible terminal.",
+        "macos": "Use `brew install --cask devin-cli` or the official https://cli.devin.ai/install.sh installer in a visible terminal. Update a Homebrew installation with `brew upgrade --cask devin-cli`.",
+        "linux": "Run the official https://cli.devin.ai/install.sh installer in a visible terminal. For x86_64 Debian/Ubuntu or RPM-based systems with the official repository from https://docs.devin.ai/desktop/getting-started#set-up, use `apt install devin-cli` or `dnf install devin-cli`."
     },
     "install_flow": {
         "summary": "Detect existing installations first, install the requested application using the official platform/architecture package, then refresh detection.",
@@ -20,14 +20,15 @@
             "Check the requested application and existing desktop/CLI executable paths. A CLI-only installation does not provide Devin desktop.",
             "Use the official download or installer for the detected OS and architecture. Preserve existing settings and account credentials.",
             "Complete the installer or interactive setup, then verify the requested executable and version. Do not treat download completion as installation completion.",
-            "Refresh both application cards. The desktop installation also supplies a usable CLI."
+            "Reuse a working desktop-bundled CLI when available. Desktop provisioning requires Devin Enterprise or Legacy Windsurf Enterprise, with Install Devin CLI enabled by an administrator. Otherwise use the standalone CLI installer for the current platform.",
+            "After installation, verify `devin --version` and refresh the CLI card."
         ]
     },
     "network_requirements": {
         "test_urls": [
-            "https://devin.ai",
-            "https://static.devin.ai",
-            "https://server.codeium.com"
+            "https://docs.devin.ai/cli/quickstart",
+            "https://static.devin.ai/cli/setup.ps1",
+            "https://cli.devin.ai/install.sh"
         ],
         "mirrors": {}
     }

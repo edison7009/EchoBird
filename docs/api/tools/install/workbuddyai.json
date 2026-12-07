@@ -3,8 +3,8 @@
     "displayName": "WorkBuddy AI",
     "docs": "https://www.workbuddy.ai/",
     "install": {
-        "windows": "Download the Windows installer from https://www.workbuddy.ai/ and follow the install wizard.",
-        "macos": "Download the macOS installer from https://www.workbuddy.ai/ and move WorkBuddy AI.app to Applications.",
+        "windows": "Select Windows x64 (ARM64 compatible) at https://www.workbuddy.ai/ and follow the install wizard.",
+        "macos": "Select Apple Silicon or Intel at https://www.workbuddy.ai/. Extract the ZIP if offered, then move WorkBuddy AI.app to Applications.",
         "note": "International edition, separate from WorkBuddy (China). Do not install Tencent.WorkBuddy as a substitute."
     },
     "homepage": "https://www.workbuddy.ai/",

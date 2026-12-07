@@ -8,7 +8,7 @@
         "curl (macOS / Linux — recommended)": "curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash",
         "npm (all platforms)": "npm install -g @moonshot-ai/kimi-code",
         "PowerShell (Windows)": "irm https://code.kimi.com/kimi-code/install.ps1 | iex",
-        "note": "Kimi CLI by Moonshot AI. The binary is `kimi` (curl installs to ~/.kimi-code/bin and prepends it to PATH; restart the shell or source the rc file before verifying). This is the command-line client, not Kimi Desktop. Built on Pi's pi-tui TUI library but a SEPARATE product — do NOT install `pi` or `@earendil-works/pi-coding-agent`. On Windows, Git for Windows is required (Kimi CLI uses bundled Git Bash); set KIMI_SHELL_PATH if bash.exe is in a custom location. Native installers do not require Node.js; the npm alternative requires Node.js 22.19.0+. Verify with `kimi --version`."
+        "note": "The official installer puts the `kimi` executable in ~/.kimi-code/bin by default. Open a new terminal after installation and verify with `kimi --version`. On Windows, install Git for Windows for Git Bash. Set KIMI_SHELL_PATH if bash.exe is in a custom location. The native build bundles its runtime. The npm alternative requires Node.js 22.19.0 or later. Upgrade an official native installation with `kimi upgrade` and an npm installation with `npm update -g @moonshot-ai/kimi-code`."
     },
     "network_requirements": {
         "test_urls": [
@@ -21,9 +21,8 @@
         "mirrors": {}
     },
     "first_run": {
-        "description": "On first launch run `/login` inside Kimi CLI and choose Kimi Code OAuth or a Moonshot AI Open Platform API key. Any OpenAI/Anthropic-compatible provider can also be added via the [providers.<name>] table in config.toml. Kimi CLI and Desktop share this global configuration.",
+        "description": "On first launch run `/login` inside Kimi CLI and choose Kimi Code OAuth or a Moonshot AI Open Platform API key. Add compatible providers via the [providers.<name>] table in config.toml. Kimi CLI and Desktop share their global configuration. When KIMI_CODE_HOME is set, the file is $KIMI_CODE_HOME/config.toml.",
         "config_global": "~/.kimi-code/config.toml",
-        "config_project": ".kimi-code/local.toml",
         "verify": "kimi --version"
     },
     "identity_guard": {

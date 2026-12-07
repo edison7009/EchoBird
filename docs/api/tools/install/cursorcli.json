@@ -2,7 +2,7 @@
     "id": "cursorcli",
     "displayName": "Cursor CLI",
     "homepage": "https://cursor.com/cli",
-    "docs": "https://cursor.com/docs/cli/installation",
+    "docs": "https://docs.grok.com/build/whats-new",
     "kind": "cli",
     "platforms": ["windows", "macos", "linux"],
     "install": {
@@ -11,7 +11,7 @@
         "note": "Cursor CLI is separate from the Cursor desktop editor. Install it only when the user requests the CLI. EchoBird does not switch its models. It shares Cursor accounts, but applies login only to the selected client."
     },
     "identity_guard": {
-        "description": "Cursor CLI and Grok Build both install an agent command. Never identify or update Cursor with an unverified bare agent command.",
+        "description": "After migration, either agent or cursor-agent can launch Grok Build. Confirm the launcher version before inspecting or updating a legacy Cursor CLI installation.",
         "windows": "Use %LOCALAPPDATA%\\cursor-agent\\cursor-agent.cmd. Inspect Get-Command cursor-agent -All and the resolved launcher before invoking it. Do not use %USERPROFILE%\\.grok\\bin\\agent.exe.",
         "macos_linux": "Use ~/.local/bin/cursor-agent or the verified absolute Cursor CLI launcher. Inspect command -v cursor-agent and the resolved file first.",
         "verify": "Run the verified Cursor CLI launcher with --version; its version uses a date and commit identifier. A successful grok --version or agent --version does not verify Cursor CLI.",

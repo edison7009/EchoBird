@@ -15,7 +15,7 @@
         "summary": "Use the current official installer on Windows/macOS; use the official source workflow on Linux.",
         "agent_steps": [
             "Detect OS and CPU architecture; check whether Open Design is already installed before installing anything.",
-            "On Windows/macOS download the current matching official installer to Downloads, tell the user the exact path, and open it. Let the user complete any installer wizard.",
+            "On Windows/macOS download the current matching official installer to Downloads. Verify it against the SHA-256 published next to that asset, then report the path and open the installer. The user completes any installation wizard.",
             "On Linux explain that the vendor has no prebuilt desktop release, then follow the official source quickstart without substituting an unrelated npm package or a web-only launch.",
             "Refresh EchoBird tool detection and report success only when Open Design is detected. Do not access or change account credentials during installation."
         ]

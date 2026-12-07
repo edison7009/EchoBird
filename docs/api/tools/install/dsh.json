@@ -32,7 +32,7 @@
         ]
     },
     "identity_guard": {
-        "description": "DeepSeek Harness in EchoBird means only the official desktop app (DeepSeek Harness.exe / DeepSeek Harness.app). DSH Desktop.exe belongs to independent community wrappers, such as dataelement/dsh-desktop, with separate data directories and profiles; it must not satisfy this official desktop installation request. Earlier @deepseek-ai/dsh npm and dsh web instructions were a temporary distribution path, not an installation option in EchoBird. Do not offer or run them, including as a fallback when a desktop download fails or the target platform has no official desktop package."
+        "description": "This EchoBird entry installs the official DeepSeek Harness desktop app (DeepSeek Harness.exe / DeepSeek Harness.app). The official @deepseek-ai/dsh npm package provides a separate Web UI distribution. DSH Desktop.exe identifies independent community wrappers with their own data directories and profiles. If the official desktop package is unavailable, report the install status for this desktop entry."
     },
     "network_requirements": {
         "test_urls": [

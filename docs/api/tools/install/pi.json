@@ -2,30 +2,30 @@
     "id": "pi",
     "displayName": "Pi (CLI)",
     "homepage": "https://pi.dev/",
-    "docs": "https://pi.dev/docs",
+    "docs": "https://docs.pi.dev/latest/quickstart",
     "github": "https://github.com/earendil-works/pi",
     "kind": "cli",
     "platforms": ["windows", "macos", "linux"],
     "install": {
         "curl (macOS / Linux — recommended)": "curl -fsSL https://pi.dev/install.sh | sh",
+        "powershell (Windows — recommended)": "irm https://pi.dev/install.ps1 | iex",
         "npm (all platforms)": "npm install -g --ignore-scripts @earendil-works/pi-coding-agent",
         "WARNING": "The npm package name is EXACTLY '@earendil-works/pi-coding-agent'. Do NOT install 'pi' alone (wrong package — that's a Python utility). The CLI binary that lands on PATH is `pi`.",
-        "note": "Pi is an open-source CLI coding agent by Earendil Works (MIT, 46k+ GitHub stars). It is multi-provider — supports OpenAI, Anthropic, Google, Azure, Bedrock, Mistral, Groq, and OpenAI-compatible custom endpoints. Verify with `pi --version` after install. Config lives under ~/.pi/agent/ (auth.json + settings.json + models.json) — Echobird's 'Update model config' flow writes models.json + settings.json for you."
+        "note": "Pi is an open-source CLI coding agent by Earendil Works. Its official installers pin dependencies. EchoBird applies OpenAI Chat Completions models and Smart Access through Pi's models.json and settings.json. Pi's own account login uses auth.json."
     },
     "install_flow": {
-        "summary": "curl install or npm global → verify → Echobird writes ~/.pi/agent/models.json + settings.json on apply",
+        "summary": "Use the official installer for the target OS, then verify Pi in a fresh shell. npm remains an alternative.",
         "agent_steps": [
-            "Detect OS first.",
-            "macOS / Linux: prefer `curl -fsSL https://pi.dev/install.sh | sh` — performs a managed package installation and PATH setup. It requires Node.js ≥ 22.19.0 and npm; in a non-interactive shell it cannot prompt to install missing prerequisites. NOTE: the running Echobird process won't see PATH from a not-yet-reloaded shell, so always tell the user to click REFRESH in App Manager (or restart Echobird) after install.",
-            "Windows: use `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` (verify Node.js ≥ 22.19.0 first; install via winget OpenJS.NodeJS / nvm if missing).",
-            "After install, run `pi --version` to confirm. If the command isn't found, instruct the user to restart their shell.",
-            "Tell the user that model selection happens via Echobird's App Manager — clicking 'Update model config' writes ~/.pi/agent/models.json (registers an 'echobird' provider) and ~/.pi/agent/settings.json (sets defaultProvider/defaultModel). Pi auto-reloads models.json on next /model command — no restart needed."
+            "Detect the target OS and check for an existing Pi installation first. Preserve its installation method on updates unless the user requests migration.",
+            "For a fresh managed install, use the official shell installer on macOS/Linux or the official PowerShell installer on Windows. In a non-interactive shell, make Node.js ≥ 22.19.0 and npm available first so the installer does not need a prerequisite prompt. Update an installer-managed copy with `pi update`.",
+            "For an npm install, check Node.js ≥ 22.19.0 and use the scoped package with --ignore-scripts.",
+            "Run `pi --version` in a fresh shell, then refresh EchoBird detection. A managed install may expose its launcher under ~/.pi/agent/bin (pi.cmd on Windows) or another directory the installer adds to PATH.",
+            "EchoBird applies the echobird provider to models.json and the startup selection to settings.json in Pi's agent directory. The directory defaults to ~/.pi/agent and can be set by PI_CODING_AGENT_DIR in EchoBird's environment. Pi reloads the model catalog when /model opens. Start a new Pi process to load the updated startup selection."
         ],
         "tell_user": [
-            "Install method used (curl vs npm)",
-            "Node.js prerequisite if Windows / npm path",
-            "After install: click REFRESH in App Manager so Echobird picks up the new binary (or restart Echobird if REFRESH doesn't surface it)",
-            "That `~/.pi/agent/{models,settings}.json` is what Echobird writes when applying a model"
+            "Install method and version verified",
+            "After install, refresh App Manager so EchoBird detects the new binary",
+            "The agent directory where EchoBird applies model settings"
         ]
     },
     "network_requirements": {

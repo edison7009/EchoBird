@@ -30,10 +30,10 @@
 <table>
   <tr>
     <td width="150" align="center">
-      <a href="https://88api.ai/sign-up?aff=knFS"><img src="docs/sponsors/88api.png" width="92" alt="88API Token聚合平台" /></a>
+      <a href="https://88api.net/sign-up?aff=knFS"><img src="docs/sponsors/88api.png" width="92" alt="88API Token聚合平台" /></a>
     </td>
     <td>
-      <a href="https://88api.ai/sign-up?aff=knFS"><strong>88API Token聚合平台</strong></a><br/>
+      <a href="https://88api.net/sign-up?aff=knFS"><strong>88API Token聚合平台</strong></a><br/>
       感谢 <strong>88API</strong> 赞助了本项目!88API 是一站式 Token 聚合平台:一个 API Key 即可稳定接入 Claude Opus 5.5、Claude Sonnet 5.5、Claude Fable 5.1、GPT-6.1 Sol、GPT-6 Astra、DeepSeek V4.1 Flash、Gemini 3.8 Flash、Grok 4.7、GLM 5.3、Kimi K3 等语言与编程模型,以及 GPT-Image、Gemini、Grok 等图片模型,Seedance、Veo、MiniMax Hailuo H3、Kling 等视频模型和 Whisper、TTS 等语音能力,从文案、出图、改图到视频生成与配音全覆盖。新用户注册送体验额度,可先检测模型能力;站内有人工客服值守。海外企业资质运营、稳定不跑路,支持正规发票,充值比例 1:1。
     </td>
   </tr>
@@ -115,17 +115,17 @@ EchoBird 提供 **4 大场景**,共享一个 **模型数据中枢** —— **一
 
 **开始使用：**打开「应用管理」→ 选择 ChatGPT、Codex CLI 或 Claude Code → 添加并授权账号 → 选中账号 → 启动。账号选择在启动时生效；需要使用第三方 API 时，改选对应的模型即可。
 
-## 多模型智能路由 —— 按优先级调用，故障自动切换
+## 智能接入 —— 按优先级调用，故障自动切换
 
-EchoBird 的**智能路由（Smart Router）**用一个本地 API 汇总多个模型服务。把模型中心已配置的免费、付费或私有模型加入路由，拖动卡片设置优先级。模型限流、额度耗尽或临时不可用时，路由自动尝试下一个；冷却结束后，重新按优先级尝试。
+EchoBird 的**智能接入（Smart Router）**用一个本地 API 汇总多个模型服务。把模型中心已配置的免费、付费或私有模型加入路由，拖动卡片设置优先级。模型限流、额度耗尽或临时不可用时，路由自动尝试下一个；冷却结束后，重新按优先级尝试。
 
-- **最多接入 20 个模型** —— 复用已有模型配置，无需重复填写 API Key。
-- **兼容工具共用一个入口** —— 支持 OpenAI Chat Completions 和 Anthropic Messages，可供 Claude Code 等兼容客户端使用。
+- **复用已有模型** —— 添加时无需重复填写 API Key。
+- **兼容工具共用一个本地 API** —— 支持 OpenAI Chat Completions、OpenAI Responses 和 Anthropic Messages。Codex CLI 和 ChatGPT 桌面版可以通过 Responses 接入第三方模型。
 - **优先级由你决定** —— 按你设定的顺序调用，不按任务内容或价格自动选模型。
 
-**开始使用：**打开「智能路由」→ 从「我的模型」或免费模型目录添加模型 → 拖动排序 → 在「应用管理」中为兼容工具选择 **Auto Router**。工具通过本地 API 调用期间，请保持 EchoBird 运行。
+打开「智能接入」，从「我的模型」或免费模型目录添加模型并排序，再在「应用桌面」为兼容工具选择自动路由。工具通过本地 API 调用期间，请保持 EchoBird 运行。
 
-智能路由切换的是已配置的模型 API，不会自动轮换已保存的登录账号。ChatGPT / Codex CLI 接入第三方模型需要 **Responses API**，当前智能路由尚未提供此接口；这两个工具请使用账号切换，或直接接入支持 Responses 的服务商。
+智能接入可使用已配置的 API，以及受支持的已保存账号所提供的模型。在应用面板应用账号会切换客户端登录。将账号添加为路由来源后，EchoBird 可以用该账号处理路由请求。
 
 [在官网了解多账号切换与智能路由](https://echobird.ai/zh/#smart-access)。
 
@@ -145,7 +145,8 @@ Kimi CLI(月之暗面) · Qwen Code · Aider · OpenCode · MiMo Code(小米) ·
 ZCode(Z.AI) · OpenClaw · Pi · Vibe-Trading
 
 **桌面应用** —— Claude Desktop(第三方 profile) · ChatGPT 桌面版 ·
-Kimi 桌面端 · OpenCode Desktop · OpenScience · WorkBuddy(腾讯 CodeBuddy 办公版)
+Kimi 桌面端 · OpenCode Desktop · OpenScience · WorkBuddy(腾讯 CodeBuddy 办公版) ·
+Hermes 桌面端 · VS Code（Custom Endpoint）
 
 > 在 GitHub 上搜「给 Grok Build 切换模型」「给 Kimi CLI / 桌面端切换模型」?
 > 这两个在这里都是一等公民 —— 在模型中心选好模型,按下切换,EchoBird
@@ -153,11 +154,10 @@ Kimi 桌面端 · OpenCode Desktop · OpenScience · WorkBuddy(腾讯 CodeBuddy 
 
 ### 一键安装与启动
 
-这些工具由 EchoBird 检测、安装、管理,但模型切换由应用自身负责
-(厂商锁定或无模型配置):
+Grok Build 桌面版和 Gemini Desktop 在原厂应用里选择模型。
+EchoBird 为 Coffee CLI 提供安装、检测和启动。
 
-Hermes Desktop · Claude Science · Cursor · VS Code ·
-Gemini Desktop · Coffee CLI
+已安装的 Claude Science 独立版仍可通过 EchoBird 启动和切换 Anthropic API 模型。新用户可在 Claude 中使用该功能，详见[官方迁移指南](https://claude.com/docs/claude-science/migration-faq)。
 
 ## 界面截图
 

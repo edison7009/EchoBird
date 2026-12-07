@@ -11,16 +11,16 @@
         "powershell (Windows)": "irm https://omp.sh/install.ps1 | iex",
         "brew (macOS / Linux)": "brew install can1357/tap/omp",
         "bun (all platforms)": "bun install -g @oh-my-pi/pi-coding-agent",
-        "note": "Official scripts prefer Bun when available, otherwise a standalone binary. The Bun path requires Bun >= 1.3.14; a standalone binary needs neither Node nor Bun. Use --binary / -Binary to explicitly select the binary. Alpine / musl requires libstdc++ and libgcc. The binary is omp, distinct from pi."
+        "note": "Official scripts install the standalone omp binary by default, which includes its runtime. Use --source / -Source for a Bun package installation. The current package requires Bun ≥ 1.4.4. Alpine / musl requires libstdc++ and libgcc."
     },
     "install_flow": {
         "summary": "Official installer or Bun / Homebrew → refresh PATH → verify omp.",
         "agent_steps": [
             "Detect OS and architecture. Use the matching official installer; do not impose Pi's Node requirement on OMP.",
-            "To force standalone installation, use `curl -fsSL https://omp.sh/install | sh -s -- --binary` or `& ([scriptblock]::Create((irm https://omp.sh/install.ps1))) -Binary`. If using Bun, verify `bun --version` meets the current package engine requirement first.",
-            "If omp.sh rejects automated downloads or is unreachable, the same official source scripts are at https://raw.githubusercontent.com/can1357/oh-my-pi/main/scripts/install.sh and https://raw.githubusercontent.com/can1357/oh-my-pi/main/scripts/install.ps1. Keep the same arguments. Both standalone paths download from the official GitHub Releases.",
+            "The default installer resolves the current stable build through build.stencil.so and verifies its SHA-256. To pin a published binary version, use `--binary --ref v<version>` (macOS/Linux) or `-Binary -Ref v<version>` (Windows). If using Bun, first check that `bun --version` meets the package engine requirement.",
+            "If omp.sh is unavailable, use the official installers at https://raw.githubusercontent.com/can1357/oh-my-pi/main/scripts/install.sh or https://raw.githubusercontent.com/can1357/oh-my-pi/main/scripts/install.ps1. If the script cannot resolve a build, get the matching standalone binary and SHA256SUMS.txt from https://github.com/can1357/oh-my-pi/releases/latest. Verify its SHA-256 before installing it as omp (omp.exe on Windows) in the standalone install directory. On Unix, mark it executable.",
             "Refresh PATH and run `omp --version`. Windows standalone installs to %LOCALAPPDATA%\\omp\\omp.exe; Unix standalone installs to ~/.local/bin/omp. PI_INSTALL_DIR can override those directories; Bun uses its global bin directory.",
-            "Start `omp` in the user's terminal for any first-run setup or legacy settings migration. Do not run an interactive TUI through shell_exec. EchoBird manages the default OMP configuration separately from Pi, using models.yml / models.yaml and config.yml / config.yaml under ~/.omp/agent.",
+            "Start `omp` in the user's terminal for first-run setup or legacy settings migration. EchoBird applies models through models.yml / models.yaml and config.yml / config.yaml in OMP's agent directory. The default is ~/.omp/agent. EchoBird uses PI_CONFIG_DIR, PI_CODING_AGENT_DIR and OMP_PROFILE (or the legacy PI_PROFILE) from its environment when set.",
             "Preserve the user's other providers, model roles, sessions and credentials. Do not write Pi's defaultProvider/defaultModel JSON schema into OMP."
         ],
         "tell_user": [
@@ -29,7 +29,7 @@
         ]
     },
     "network_requirements": {
-        "test_urls": ["https://omp.sh", "https://github.com/can1357/oh-my-pi", "https://registry.npmjs.org/@oh-my-pi/pi-coding-agent"],
+        "test_urls": ["https://omp.sh", "https://build.stencil.so", "https://github.com/can1357/oh-my-pi", "https://registry.npmjs.org/@oh-my-pi/pi-coding-agent"],
         "note": "Diagnose the failing download host. Use the user's configured proxy or selected package mirror; do not assume Bun or Homebrew bypasses GitHub for every dependency."
     },
     "identity_guard": {

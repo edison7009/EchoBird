@@ -7,13 +7,13 @@
     "kind": "cli",
     "platforms": ["windows", "macos", "linux"],
     "install": {
-        "pip (all platforms — fallback)": "python -m pip install -U --upgrade-strategy only-if-needed aider-chat",
+        "pip (Python 3.10–3.12 virtual environment — fallback)": "python -m pip install -U --upgrade-strategy only-if-needed aider-chat",
         "curl (macOS / Linux)": "curl -LsSf https://aider.chat/install.sh | sh",
         "powershell (Windows)": "powershell -ExecutionPolicy ByPass -c \"irm https://aider.chat/install.ps1 | iex\"",
         "aider-install (official one-shot bootstrap)": "python -m pip install aider-install && aider-install",
-        "WARNING": "Prefer aider-install, the official curl / PowerShell installer, or uv. They isolate Aider and provision Python 3.12 when needed. aider-install can bootstrap from Python 3.8–3.13; direct pip / pipx installs support Python 3.9–3.12. Do not reject Python 3.13 when using the bootstrapper or install into an incompatible global Python. System package-manager builds may have incorrect dependencies.",
-        "note": "After install, verify with `aider --version`. The first run will pick up API credentials from environment vars (OPENAI_API_KEY / ANTHROPIC_API_KEY) or from ~/.aider.conf.yml — Echobird's 'Update model config' flow writes the YAML for you.",
-        "pipx (alternative, Python 3.9–3.12)": "python -m pip install pipx && pipx install aider-chat",
+        "WARNING": "Prefer aider-install, the official curl / PowerShell installer, or uv. They isolate Aider and provision Python 3.12 when needed. The official bootstrapper documents Python 3.8–3.13 as its starting environment. For direct pip or pipx installs, the current aider-chat package on PyPI requires Python 3.10–3.12. Check Requires-Python for the release you install. System package-manager builds may have incorrect dependencies.",
+        "note": "After installation, verify with `aider --version`. EchoBird writes the selected OpenAI Chat Completions or Anthropic Messages model, API key and provider address to ~/.aider.conf.yml. Aider loads project and working-directory configuration after the home file.",
+        "pipx (alternative, Python 3.10–3.12)": "python -m pip install pipx && pipx install aider-chat",
         "uv (isolated Python 3.12 — recommended when uv is available)": "uv tool install --python python3.12 --with pip aider-chat@latest"
     },
     "install_flow": {
@@ -21,7 +21,7 @@
         "agent_steps": [
             "Detect OS. Prefer the official curl / PowerShell one-liner; it installs Aider with Python 3.12 if needed. If uv is already available, use the uv tool command instead.",
             "If using an existing Python 3.8–3.13, run `python -m pip install aider-install`, then `aider-install` as a separate command. The bootstrapper creates an isolated Python 3.12 environment.",
-            "pipx is an alternative only with a supported Python 3.9–3.12 interpreter. Do not use plain global pip as the default.",
+            "Use a Python 3.10–3.12 interpreter for the current pipx or pip fallback. For pip, install into a virtual environment. When multiple interpreters are installed, explicitly select a supported interpreter for pipx.",
             "After install, refresh PATH and run `aider --version`. Preserve ~/.aider.conf.yml and existing model credentials."
         ],
         "tell_user": [

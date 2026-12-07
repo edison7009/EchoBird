@@ -6,13 +6,16 @@
   "kind": "desktop_app",
   "platforms": ["windows", "macos", "linux"],
   "install": {
-    "download": "Choose Antigravity 2.0 on the official download page and select the installer matching the OS and architecture. Antigravity IDE is a separate product."
+    "download": "Choose Antigravity App (also called Antigravity 2.0) on https://antigravity.google/download. Antigravity IDE is a separate product.",
+    "windows": "On Windows 10 or later, download Antigravity-x64.exe or Antigravity-arm64.exe for the system architecture and open the Google-signed installer.",
+    "macos": "On macOS 13 or later, open the DMG for Apple Silicon or Intel and copy Antigravity.app to Applications.",
+    "linux": "Download the App tarball for x64 or ARM64. The App requires glibc 2.28 and glibcxx 3.4.25 or later. Extract the archive and keep its executable and bundled files together. For a system-wide installation under an authorized directory, EchoBird detects /opt/Antigravity/antigravity. The legacy Antigravity 1.x APT and RPM repositories do not provide the current App."
   },
   "install_flow": {
     "agent_steps": [
-      "Detect the OS and architecture, then check for an installed Antigravity 2.0 executable or package registration.",
-      "Download the matching Antigravity 2.0 installer from https://antigravity.google/download. Do not substitute Antigravity IDE or the agy CLI.",
-      "Open the native installer for the user and verify the Antigravity 2.0 executable after completion. Sign in inside the native app."
+      "Detect the OS and architecture, then check for an existing Antigravity App executable or installation. Use the App's own update channel for an existing installation.",
+      "Download the matching Antigravity App artifact and follow the platform-specific installation steps. On Linux, extract the tarball in an authorized location. For a per-user installation, register a desktop entry named Antigravity that points to the extracted antigravity executable.",
+      "Verify the actual executable, startup and installed App version. For a private Linux extraction, report its exact path and confirm that EchoBird detects and launches it. Sign in inside the App when a Google account is needed."
     ]
   },
   "identity_guard": {

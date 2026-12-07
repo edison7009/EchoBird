@@ -30,10 +30,10 @@ This repository hosts the EchoBird website, documentation, changelogs, downloads
 <table>
   <tr>
     <td width="150" align="center">
-      <a href="https://88api.ai/sign-up?aff=knFS"><img src="docs/sponsors/88api.png" width="92" alt="88API" /></a>
+      <a href="https://88api.net/sign-up?aff=knFS"><img src="docs/sponsors/88api.png" width="92" alt="88API" /></a>
     </td>
     <td>
-      <a href="https://88api.ai/sign-up?aff=knFS"><strong>88API</strong></a> — AI token aggregation platform<br/>
+      <a href="https://88api.net/sign-up?aff=knFS"><strong>88API</strong></a> — AI token aggregation platform<br/>
       Thanks to <strong>88API</strong> for sponsoring this project! 88API is a one-stop token aggregation platform: a single API key provides stable access to language &amp; coding models — Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, GPT-6.1 Sol, GPT-6 Astra, DeepSeek V4.1 Flash, Gemini 3.8 Flash, Grok 4.7, GLM 5.3, Kimi K3 and more — along with image models (GPT-Image, Gemini, Grok), video models (Seedance, Veo, MiniMax Hailuo H3, Kling) and speech (Whisper, TTS), covering everything from copywriting and image creation/editing to video generation and voice-overs. New users get free trial credits to test model capabilities, with human support on site. Operated with overseas corporate credentials — stable and dependable, official invoices, and a 1:1 top-up ratio.
     </td>
   </tr>
@@ -119,13 +119,13 @@ Manage multiple saved accounts in EchoBird's **App Manager**, view their usage q
 
 EchoBird's **Smart Router** puts multiple model providers behind one local API. Add free, paid, or private models from Model Nexus, then drag the cards into your preferred order. The router tries models in that order and automatically falls back when a model is rate-limited, out of quota, or temporarily unavailable. After cooldown, it retries models in priority order.
 
-- **Up to 20 models** — reuse your configured models without entering their API keys again.
-- **One endpoint for compatible tools** — supports OpenAI Chat Completions and Anthropic Messages, including clients such as Claude Code.
+- **Reuse configured models** — add models without entering their API keys again.
+- **One local API for compatible tools** — supports OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages. Codex CLI and ChatGPT desktop can use the Responses endpoint for third-party models.
 - **Explicit priority** — you control the order; routing follows that order rather than selecting models by task or price.
 
 **Get started:** open Smart Router → add models from My Models or the free-model directory → drag to set priority → choose **Auto Router** for a compatible tool in App Manager. Keep EchoBird running while tools use its local API.
 
-Smart Router switches between configured model APIs; it does not automatically rotate saved login accounts. ChatGPT / Codex CLI third-party models require the **Responses API**, which Smart Router does not currently expose. For those tools, use account switching or a Responses-compatible provider directly.
+Smart Router can use configured APIs and models from supported saved accounts. Applying a saved account in the tool panel switches the app's own login. Adding an account as a router source lets EchoBird use that account for routed requests.
 
 [Explore account switching and smart routing on the website](https://echobird.ai/#smart-access).
 
@@ -147,7 +147,8 @@ Kimi CLI (Moonshot) · Qwen Code · Aider · OpenCode · MiMo Code (Xiaomi) · K
 ZCode (Z.AI) · OpenClaw · Pi · Vibe-Trading
 
 **Desktop apps** — Claude Desktop (3P profile) · ChatGPT desktop ·
-Kimi Desktop · OpenCode Desktop · OpenScience · WorkBuddy (Tencent CodeBuddy)
+Kimi Desktop · OpenCode Desktop · OpenScience · WorkBuddy (Tencent CodeBuddy) ·
+Hermes Desktop · VS Code (Custom Endpoint)
 
 > Searching GitHub for "switch model for Grok Build" or "switch model for
 > Kimi CLI or Kimi Desktop"? Those are first-class here — pick the model in Model Nexus,
@@ -156,11 +157,10 @@ Kimi Desktop · OpenCode Desktop · OpenScience · WorkBuddy (Tencent CodeBuddy)
 
 ### One-click install & launch
 
-These are detected, installed, and managed by EchoBird, but model switching
-is handled by the app itself (vendor-locked or no model config):
+The Grok Build desktop app and Gemini Desktop manage models in the original app.
+For Coffee CLI, EchoBird provides installation, detection, and launch.
 
-Hermes Desktop · Claude Science · Cursor · VS Code ·
-Gemini Desktop · Coffee CLI
+EchoBird can launch existing Claude Science standalone installations and switch their Anthropic API models. Anthropic has moved new access into Claude. See the [official migration guide](https://claude.com/docs/claude-science/migration-faq).
 
 ## Screenshots
 

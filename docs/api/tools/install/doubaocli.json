@@ -1,0 +1,23 @@
+{
+  "id": "doubaocli",
+  "displayName": "Doubao CLI",
+  "homepage": "https://www.doubao.com/work/docs/zh-cn/doubao-cli",
+  "docs": "https://www.doubao.com/work/docs/zh-cn/articles/247733152152-install-cli-agent.md",
+  "kind": "cli",
+  "platforms": ["windows", "macos", "linux"],
+  "install": {
+    "npm": "npm install -g '@bytedance/doubao-cli' --registry=https://registry.npmjs.org/ '--@bytedance:registry=https://registry.npmjs.org/' --ignore-scripts=false"
+  },
+  "install_flow": {
+    "agent_steps": [
+      "Check whether the official doubao command already works on the selected machine. Reuse a working installation. Doubao CLI is independent of Doubao Work desktop and the dbx developer CLI.",
+      "Check Node.js 18 or newer, npm, npx, curl and tar (Windows includes System32 tar.exe). If PowerShell blocks npm.ps1 or npx.ps1, use npm.cmd or npx.cmd for these checks. Check Node's process.platform and process.arch. The official native packages support only win32-x64, darwin-arm64 and linux-x64. Stop and report any unmet requirement before installing.",
+      "Run the npm command with its public registry settings and enabled install scripts. Use npm.cmd if required by PowerShell. Wait for the installer to finish and report any failure.",
+      "Verify installation by resolving doubao through the system PATH and running doubao --version and doubao --help successfully. These commands skip the update check. On Windows use doubao.cmd if PowerShell blocks doubao.ps1. If the current terminal does not see the npm global executable directory, refresh its environment before retrying verification.",
+      "End the install flow after version and help verification. Leave login, model configuration and interactive launch to separate user actions."
+    ]
+  },
+  "update": {
+    "note": "To update an existing installation, finish running CLI work and exit the CLI instances, then run doubao update. Run doubao --version and doubao --help again after the update."
+  }
+}

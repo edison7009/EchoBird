@@ -1,0 +1,30 @@
+{
+  "id": "qoderclicn",
+  "displayName": "Qoder CN CLI",
+  "homepage": "https://qoder.cn/cli",
+  "docs": "https://docs.qoder.cn/cli/installation",
+  "kind": "cli",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "install": {
+    "windows": "irm https://static.qoder.com.cn/qoder-cli-cn/install.ps1 | iex",
+        "macos_linux": "curl -fsSL https://static.qoder.com.cn/qoder-cli-cn/install.sh | bash",
+        "release_manifest": "https://static.qoder.com.cn/qoder-cli-cn/channels/manifest.json",
+        "legacy_npm": "npm install -g @qodercn-ai/qoderclicn"
+    },
+    "update": {
+        "native": "qodercn update",
+        "legacy_npm": "npm install -g @qodercn-ai/qoderclicn@latest"
+  },
+  "install_flow": {
+    "agent_steps": [
+            "For a new installation, use the official CN native script for the target OS. It uses the current release manifest to choose the architecture and compatible variant. On Windows, check the manifest for x64 or ARM64 and the minimum build of the chosen variant. Node.js is required only for the legacy npm package.",
+            "If asked to upgrade, identify the installed CN CLI and its installation channel. Use the native update command from the matching CN CLI or the matching npm upgrade command for a legacy npm installation.",
+            "Confirm the terminal CLI by running qodercn --version from the selected installation. If a Qoder CN IDE launcher shadows it on PATH, verify the qoderclicn runtime under ~/.qoder-cn/bin/qoderclicn instead. The CN CLI uses ~/.qoder-cn/settings.json unless QODERCN_CONFIG_DIR overrides its directory.",
+      "Leave interactive login, model configuration, and project launch to separate user actions. Run /login in the CN CLI before using a custom API model or a Smart Router route selected in EchoBird."
+    ]
+  }
+}

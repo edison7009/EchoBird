@@ -2,13 +2,13 @@
     "id": "minimaxcode",
     "displayName": "MiniMax CLI",
     "homepage": "https://github.com/MiniMax-AI/minimax-code",
-    "docs": "https://agent.minimax.io/docs/cli/quick-start",
+    "docs": "https://code.minimax.io/docs/cli/quick-start",
     "github": "https://github.com/MiniMax-AI/minimax-code",
     "install": {
         "windows": "irm https://filecdn.minimax.chat/public/install.ps1 | iex",
         "macos_linux": "curl -fsSL https://filecdn.minimax.chat/public/install.sh | bash",
         "npm": "npm install -g @minimax-ai/code",
-        "note": "Official installer prepares compatible Node.js. Supports native Windows, macOS and glibc Linux/WSL; musl/Alpine installer unsupported. Honor MCODE_INSTALL_DIR; reopen terminal to update PATH. Desktop is a separate download."
+        "note": "The official installer prepares compatible Node.js. It supports Windows, macOS and glibc Linux/WSL on x64 and ARM64. Manual npm installation requires Node.js 22.19+ within 22.x or Node.js 24–26. Honor MCODE_INSTALL_DIR and reopen the terminal to refresh PATH."
     },
     "first_run": {
         "verify": "mcode --version",

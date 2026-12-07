@@ -6,9 +6,10 @@
     "github": "https://github.com/XiaomiMiMo/MiMo-Code",
     "install": {
         "curl (macOS / Linux — recommended)": "curl -fsSL https://mimo.xiaomi.com/install | bash",
-        "npm (all platforms)": "npm install -g @mimo-ai/cli --registry=https://registry.npmjs.org",
-        "note": "MiMo CLI is EchoBird's display name for MiMo Code, Xiaomi's CLI coding agent forked from OpenCode. It is separate from MiMo Desktop (MiMo 桌面端 / Xiaomi MiMo); desktop requests use the mimodesktop install reference. The binary is `mimo` (curl installs to ~/.mimocode/bin and updates PATH; restart the shell or source the rc file before verifying). Windows: use the official PowerShell installer or npm. Both official scripts download binaries from Xiaomi FDS, not GitHub Releases. For npm, use the official registry because mirror registries may lag behind platform package releases. Do NOT install OpenCode's `@opencode/cli` — MiMo Code is a separate product with its own npm package `@mimo-ai/cli`.",
-        "powershell (Windows — recommended)": "powershell -ep Bypass -c \"irm https://mimo.xiaomi.com/install.ps1 | iex\""
+        "npm (fallback)": "npm install -g @mimo-ai/cli --registry=https://registry.npmjs.org",
+        "note": "MiMo CLI is EchoBird's display name for Xiaomi MiMo Code. Use the mimodesktop install reference for Xiaomi MiMo Desktop. Prefer the official native shell or PowerShell installer, which places `mimo` in ~/.mimocode/bin and updates PATH. Open a new shell before verifying. The npm launcher has limited support, needs Node.js 20.10 or later, and should use the official npm registry. Use only the MiMo Code package @mimo-ai/cli for npm installations.",
+        "powershell (Windows — recommended)": "powershell -ep Bypass -c \"irm https://mimo.xiaomi.com/install.ps1 | iex\"",
+        "windows_cdn_fallback": "If the default FDS download stalls, set $env:MIMO_FDS_BASE = 'https://mimocode-cdn.xiaomimimo.com/mimocode/mimocode' in the installer terminal, rerun the official PowerShell command, and verify with mimo --version."
     },
     "network_requirements": {
         "test_urls": [
@@ -20,8 +21,8 @@
     },
     "first_run": {
         "description": "Launch `mimo` in the project directory. Onboarding offers Xiaomi MiMo Platform browser OAuth login; /connect inside the TUI connects additional providers. Custom Provider accepts an OpenAI-compatible endpoint and API key, and provider definitions can also be added in the config file.",
-        "config_global": "~/.config/mimocode/mimocode.json",
-        "config_project": ".mimocode/mimocode.json",
+        "config_global": "~/.config/mimocode/mimocode.jsonc. When set, XDG_CONFIG_HOME changes the root; an absolute MIMOCODE_HOME takes precedence and uses its config subdirectory. Global config.json and mimocode.json are also merged, with mimocode.jsonc taking precedence.",
+        "config_project": ".mimocode/mimocode.jsonc or .mimocode/mimocode.json",
         "verify": "mimo --version"
     }
 }

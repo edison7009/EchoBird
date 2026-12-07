@@ -5,19 +5,21 @@
     "docs": "https://docs.x.ai/build/overview",
     "github": "",
     "install": {
-        "curl (macOS / Linux — recommended)": "curl -fsSL https://x.ai/cli/install.sh | bash",
-        "powershell (Windows — recommended)": "irm https://x.ai/cli/install.ps1 | iex",
-        "curl (Windows — Git Bash / MSYS2 alternative)": "curl -fsSL https://x.ai/cli/install.sh | bash",
-        "specific version": "curl -fsSL https://x.ai/cli/install.sh | bash -s 0.1.42",
-        "deployment key (non-interactive)": "GROK_DEPLOYMENT_KEY=<key> bash <(curl -fsSL https://x.ai/cli/install.sh)",
-        "note": "Grok Build is in beta but openly installable — NO subscription required. Authenticate via `grok login` (browser OAuth, token in ~/.grok/auth.json) or the XAI_API_KEY env var. The curl/PowerShell installer drops `grok` (plus an `agent` ACP entry point) under ~/.grok/bin/ on every OS; on Windows add %USERPROFILE%\\.grok\\bin to PATH. WSL uses the Linux binary. Environment variables: GROK_CHANNEL (stable|alpha|enterprise, default stable), GROK_BIN_DIR (override install path), GROK_PROXY_URL (HTTP proxy), GROK_HOME (override config dir, default ~/.grok)."
+        "curl (macOS / Linux / WSL)": "curl -fsSL https://x.ai/cli/unified/install.sh | bash",
+        "powershell (Windows)": "irm https://x.ai/cli/unified/install.ps1 | iex",
+        "check unified CLI update": "grok update --check",
+        "update unified CLI": "grok update",
+        "update legacy Grok CLI": "grok update --channel unified",
+        "update legacy Cursor CLI": "cursor-agent update --channel grok",
+        "note": "Use the official installer for a fresh installation. For a unified installation, check or update the current release channel with grok update. The legacy migration commands switch channels. Reopen the terminal after installation so it can see PATH changes."
     },
     "first_run": {
-        "description": "Grok Build authenticates via xAI account OR via an inline API key. EchoBird's model switcher writes the key into ~/.grok/config.toml; the user only needs to run `grok login` when they restore to xAI Official.",
+        "description": "Use xAI account sign-in or an API key. Grok reads user configuration from ~/.grok/config.toml, or from config.toml inside GROK_HOME when set. If returning to xAI Official, sign in only if an xAI session is needed and none is active.",
         "auth_methods": {
-            "browser oauth (default)": "grok login   # opens a browser to authenticate with xAI; token persists in ~/.grok/auth.json",
-            "api key (headless / no-browser)": "export XAI_API_KEY=xai-...   # bypass the browser flow; required for SSH / scripts",
-            "echobird custom model": "Set via the App Manager; EchoBird writes the API key inline into ~/.grok/config.toml (+ ~/.echobird/grok.json relay). `grok` then runs from any terminal, no manual export needed."
+            "browser oauth (default)": "grok login",
+            "device-code oauth": "grok login --device-auth",
+            "api key (headless / no-browser)": "Set XAI_API_KEY with the syntax for your shell.",
+            "echobird custom model": "Apply the model in App Manager. EchoBird writes the provider and key into the Grok user configuration and stores the selection in its relay file. Models explicitly marked as OpenAI Responses use Grok's responses backend. Other OpenAI models use the default Chat Completions backend."
         },
         "verify": "grok --version   # confirms install; `grok inspect` shows discovered config sources, skills, plugins, hooks, MCP servers"
     },
@@ -27,8 +29,8 @@
         "detect_command": "grok --version",
         "supported_flags": [
             "-p, --single <PROMPT>  send one prompt",
-            "-m, --model <MODEL>    pick a model by name from ~/.grok/config.toml",
-            "-s, --session-id <ID>  create or resume a named headless session",
+            "-m, --model <MODEL>    select a model ID",
+            "-s, --session-id <ID>  start a new session with this UUID",
             "-r, --resume <ID>      resume an existing session",
             "-c, --continue         continue the most recent session in the current directory",
             "--cwd <PATH>           set the working directory",

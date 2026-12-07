@@ -1,23 +1,27 @@
 {
     "id": "minimaxdesktop",
     "displayName": "MiniMax Desktop",
-    "homepage": "https://agent.minimax.cn/download",
-    "docs": "https://agent.minimax.cn/download",
+    "homepage": "https://code.minimax.cn/about",
+    "docs": "https://code.minimax.cn/about",
     "kind": "desktop_app",
     "platforms": [
         "windows",
         "macos"
     ],
     "install": {
-        "china_download_page": "https://agent.minimax.cn/download",
-        "international_download_page": "https://agent.minimax.io/download",
+        "china_download_page": "https://code.minimax.cn/about",
+        "international_download_page": "https://code.minimax.io/about",
+        "china_windows_manifest": "https://filecdn.minimax.chat/public/minimax-agent-prod/release/latest.yml",
+        "china_macos_manifest": "https://filecdn.minimax.chat/public/minimax-agent-prod/release/latest-mac.yml",
+        "international_windows_manifest": "https://file.cdn.minimax.io/public/minimax-agent-prod/release/latest.yml",
+        "international_macos_manifest": "https://file.cdn.minimax.io/public/minimax-agent-prod/release/latest-mac.yml",
         "note": "One desktop tool, two regional editions. Ask China or international before installing unless the user already specified it. Use the selected official page for current links and architectures. No official Linux desktop package. EchoBird supports API model settings and a saved account list shared with the CLI; login requires an explicit regional choice."
     },
     "install_flow": {
         "agent_steps": [
             "Confirm desktop rather than CLI. Ask whether the user wants China or international unless already specified; do not infer the edition from UI language or install both by default.",
             "Detect OS, architecture and existing installation. Both editions are named MiniMax Code and may share the default path. Check resources/app-update.yml: filecdn.minimax.chat is China; file.cdn.minimax.io is international. Both hosts may use /minimax-agent/ or /minimax-agent-prod/. Do not classify by path alone or silently replace another edition.",
-            "Read the official download page or manifest, resolve the matching Windows installer or macOS Intel/Apple Silicon DMG, verify availability and download to Downloads.",
+            "Use the selected region's official manifest to resolve the matching Windows x64 or ARM64 installer, or macOS Intel or Apple Silicon DMG. Download to Downloads and verify its SHA-512 against the manifest entry.",
             "Windows: use the NSIS per-user installer with Start-Process -FilePath <installer> -ArgumentList /S -WindowStyle Hidden -Wait -PassThru. Verify exit code, executable and regional update channel. Explain conflicts before replacing an opposite edition at that location.",
             "macOS: mount the matching DMG read-only with hdiutil attach -nobrowse; copy MiniMax Code.app to ~/Applications with ditto; detach; verify the bundle and regional update channel.",
             "Refresh EchoBird detection. If both editions coexist, use the existing custom scan path priority to select the requested executable. CLI and both desktop editions share API model settings in ~/.minimax/config.yaml. Add an account in EchoBird after explicitly choosing China or international, then apply it to the installed matching edition. Saving an account does not automatically switch the client or query its quota; quota refresh is an explicit action."

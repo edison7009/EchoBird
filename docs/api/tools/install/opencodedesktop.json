@@ -9,20 +9,17 @@
     "install": {
         "macos_brew_cask": "brew install --cask opencode-desktop",
         "macos_download": "Open https://opencode.ai/download in the browser, click the macOS download (.dmg, Apple Silicon or Intel). Saves to ~/Downloads by default.",
-        "windows_download": "Open https://opencode.ai/download in the browser, click the Windows (x64) download — a one-click NSIS .exe installer. Saves to %USERPROFILE%\\Downloads by default.",
-        "linux_download": "Open https://opencode.ai/download in the browser, download the x64 .deb / .rpm and install it.",
-        "note": "Official v2 GUI desktop application (Electron) with a bundled OpenCode CLI. It shares the OpenCode global config directory with the standalone CLI: OPENCODE_CONFIG_DIR when set, otherwise $XDG_CONFIG_HOME/opencode, otherwise ~/.config/opencode. A model configured for one therefore applies to both. Always tell the user the download location and ask them to run the installer themselves."
+        "windows_download": "Open https://opencode.ai/download and select the Windows x64 or ARM64 installer matching the machine. The official .exe is a one-click per-user NSIS installer.",
+        "linux_download": "Choose the official x64 or ARM64 package at https://opencode.ai/download. Install the .deb on Debian-family systems or the .rpm on RPM-family systems. Those packages launch OpenCode from /opt/OpenCode/ai.opencode. For a portable launch, make the matching AppImage executable and open it. Verify detection separately when using an AppImage.",
+        "note": "Official v2 GUI desktop application (Electron) with a bundled OpenCode CLI. It shares the OpenCode global config directory with the standalone CLI: OPENCODE_CONFIG_DIR when set, otherwise $XDG_CONFIG_HOME/opencode, otherwise ~/.config/opencode. EchoBird updates the shared default model for new sessions. A project configuration can override that default. Always tell the user the download location and ask them to run the installer themselves."
     },
     "install_flow": {
-        "summary": "Download installer -> user double-clicks -> installer finishes (Windows is a one-click NSIS installer; macOS/Linux follow the wizard or drag-to-Applications)",
+        "summary": "Download the desktop artifact for the current OS and architecture, then follow its native installation or launch steps.",
         "agent_steps": [
-            "Detect OS first.",
-            "macOS: prefer `brew install --cask opencode-desktop` when Homebrew is available; otherwise download the .dmg from https://opencode.ai/download and open it.",
-            "Windows / Linux: download the installer from https://opencode.ai/download to the Downloads folder.",
-            "After the download finishes, tell the user the EXACT file path.",
-            "Open the installer (`Start-Process` on Windows, `open` on macOS).",
-            "Tell the user to follow the installer to finish; the Windows NSIS build installs in one click with no directory prompt.",
-            "Do NOT try to automate the GUI wizard."
+            "Detect the OS and architecture first.",
+            "On macOS, prefer `brew install --cask opencode-desktop` when Homebrew is available. Otherwise open the official DMG for Apple Silicon or Intel and copy OpenCode.app to Applications.",
+            "For a download, report the exact saved file path. On Windows, open the installer for the user. On Linux, use the distribution package manager for a .deb or .rpm, or launch the AppImage directly.",
+            "Wait for any user-confirmed installer step and then verify the actual App executable and version."
         ],
         "tell_user": [
             "Download location (full path)",

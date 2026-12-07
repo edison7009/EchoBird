@@ -3,12 +3,14 @@
   "displayName": "Command Code",
   "homepage": "https://commandcode.ai/desktop",
   "docs": "https://commandcode.ai/docs/desktop",
+  "kind": "desktop_app",
+  "platforms": ["windows", "macos", "linux"],
   "install": {
-    "Windows x64": "Download https://commandcode.ai/download/windows and run the setup file. The installer may be unsigned; only use this official link.",
-    "macOS Apple Silicon": "Download https://commandcode.ai/download/mac?arch=arm64, open the DMG and move Command Code to Applications.",
-    "macOS Intel": "Download https://commandcode.ai/download/mac?arch=x64, open the DMG and move Command Code to Applications.",
-    "Linux .deb": "Download https://commandcode.ai/download/linux, then run sudo apt install ./CommandCode-*.deb.",
-    "note": "Install the desktop app with these downloads. The agent runtime ships inside it. Command Code CLI is a separate tool with its own reference."
+    "Windows x64": "Download CommandCode-Setup.exe from https://github.com/CommandCodeAI/desktop/releases/latest/download/CommandCode-Setup.exe and run the setup file. For an unsigned installer, verify the SHA-256 on the official release before opening it.",
+    "macOS Apple Silicon": "Download https://github.com/CommandCodeAI/desktop/releases/latest/download/CommandCode-arm64.dmg, open the DMG and move Command Code to Applications.",
+    "macOS Intel": "Download https://github.com/CommandCodeAI/desktop/releases/latest/download/CommandCode-x64.dmg, open the DMG and move Command Code to Applications.",
+    "Linux x64": "Open https://github.com/CommandCodeAI/desktop/releases/latest and select the amd64 DEB for EchoBird detection. Run sudo apt install ./CommandCode-*.deb. The release also offers an x86_64 AppImage for manual launch.",
+    "note": "Install the desktop app with these downloads. The agent runtime ships inside it. Command Code CLI is distributed separately."
   },
   "network_requirements": {
     "test_urls": [
@@ -18,7 +20,7 @@
     "mirrors": {}
   },
   "first_run": {
-    "description": "Open Command Code and sign in, or add an account in EchoBird.",
+    "description": "Open Command Code and sign in, or add an account in EchoBird. To use a model applied by EchoBird, relaunch Command Code and start a new chat. Settings > Providers shows the configured endpoint.",
     "config_global": "~/.commandcode/settings.json"
   },
   "identity_guard": {

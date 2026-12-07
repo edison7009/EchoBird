@@ -8,9 +8,10 @@
         "curl (macOS / Linux — recommended)": "curl -fsSL https://claude.ai/install.sh | bash",
         "powershell (Windows — recommended)": "irm https://claude.ai/install.ps1 | iex",
         "winget (Windows)": "winget install Anthropic.ClaudeCode",
-        "npm (all platforms — still officially listed)": "npm install -g @anthropic-ai/claude-code",
-        "note": "Native curl / PowerShell installs auto-update. Homebrew and WinGet require their package-manager upgrade commands by default. npm is still supported and installs the same native binary through optional dependencies; it requires Node.js 22+ at install time. Keep optional dependencies and the package postinstall enabled. Linux apt / dnf / apk instructions are also available at the official setup docs. Verify installation before starting account setup.",
-        "brew (macOS)": "brew install --cask claude-code"
+        "npm (all platforms)": "npm install -g @anthropic-ai/claude-code",
+        "note": "Native curl / PowerShell installs auto-update. Homebrew and WinGet use their package-manager upgrade commands by default. npm installs the same native binary through optional dependencies and requires Node.js 22+ at install time. Keep optional dependencies and the package postinstall enabled. Linux apt / dnf / apk instructions are in the official setup docs. Verify installation before starting account setup.",
+        "brew (macOS — stable)": "brew install --cask claude-code",
+        "brew (macOS — latest)": "brew install --cask claude-code@latest"
     },
     "network_requirements": {
         "test_urls": ["https://claude.ai", "https://github.com/anthropics/claude-code"],

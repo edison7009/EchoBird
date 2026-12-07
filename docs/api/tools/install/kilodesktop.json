@@ -8,7 +8,7 @@
     "install": {
         "windows_download": "Open https://kilo.ai/install and select the Windows x64 or ARM64 .exe matching this machine. Save it to the user's Downloads directory and open the installer.",
         "macos_download": "Open https://kilo.ai/install and download the Apple Silicon .dmg. Kilo Desktop currently has no official Intel macOS download. Open the disk image and let the user install Kilo.app.",
-        "linux_download": "Open https://kilo.ai/install and download the x64 or ARM64 .deb matching this machine. Install the downloaded Debian package using the system package installer.",
+        "linux_download": "Open https://kilo.ai/install and download the x64 or ARM64 .deb matching this machine. Use the system package installer and verify /usr/lib/kilo-desktop/kilo-desktop or its /usr/bin/kilo-desktop link. Upgrade by installing the new official .deb from Settings > About over the existing package.",
         "note": "Official Kilo Desktop by Anaconda. Its executable is kilo-desktop, with a bundled Kilo CLI. Gateway accounts share the Kilo auth store, while Desktop model preferences are separate from CLI defaults. Do not install Kiro or OpenCode as a substitute."
     },
     "install_flow": {
