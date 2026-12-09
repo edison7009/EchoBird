@@ -1,0 +1,512 @@
+/* Copied from the desktop client: src/pages/VoiceInput/CrossScreen.css (stage part) and
+   src/pages/FreeModels/FreeModels.css (route wires), with the client's dark theme colours. */
+.cross-stage-frame {
+  --bg-base-rgb: 33 31 28;
+  --bg-surface-rgb: 42 39 35;
+  --bg-elevated-rgb: 54 50 44;
+  --accent-rgb: 217 119 87;
+  --text-primary-rgb: 232 226 213;
+  --text-secondary-rgb: 178 172 158;
+  --text-muted-rgb: 135 130 119;
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow: hidden;
+  color: rgb(var(--text-primary-rgb));
+}
+.cross-stage-frame .cross-stage {
+  width: 1000px;
+  margin: 0;
+  transform-origin: 0 0;
+}
+.cross-stage {
+  --free-model-route-rgb: var(--accent-rgb);
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: 400px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+/* ---------- Phone: hold to talk, then send ---------- */
+.cross-stage-phone {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  z-index: 3;
+  width: 148px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 316px;
+  padding: 10px 12px 16px;
+  box-sizing: border-box;
+  border: 5px solid #0d0d0f;
+  border-radius: 30px;
+  background: rgb(var(--bg-surface-rgb));
+  /* A titanium rim around the black glass edge, and the phone's shadow on the desk. */
+  box-shadow:
+    0 0 0 1.5px #6b6c72,
+    0 0 0 3px #2a2b2f,
+    0 26px 30px -10px rgb(0 0 0 / 0.5);
+}
+.cross-stage-phone::before,
+.cross-stage-phone::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: #55565c;
+}
+.cross-stage-phone::before {
+  top: 70px;
+  left: -10px;
+  height: 46px;
+  box-shadow: 0 -24px 0 -2px #55565c;
+}
+.cross-stage-phone::after {
+  top: 86px;
+  right: -10px;
+  height: 58px;
+}
+.cross-stage-phone-island {
+  align-self: center;
+  width: 46px;
+  height: 14px;
+  border-radius: 7px;
+  background: rgb(var(--bg-elevated-rgb));
+}
+.cross-stage-phone-target {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 6px 2px 10px;
+  border-bottom: 1px solid rgb(var(--text-primary-rgb) / 0.08);
+  animation: cross-stage-rise 0.3s ease-out;
+}
+.cross-stage-phone-target[data-opening] {
+  animation: none;
+}
+.cross-stage-phone-target > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cross-stage-phone-target strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.cross-stage-phone-target small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.cross-stage-phone-target .cross-app-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.cross-stage-phone-message {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.cross-stage-phone-message p {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px 12px 4px 12px;
+  background: rgb(var(--bg-elevated-rgb));
+  font-size: 12px;
+  line-height: 1.45;
+  animation: cross-stage-rise 0.3s ease-out;
+}
+.cross-stage-phone[data-phase='deliver'] .cross-stage-phone-message p {
+  opacity: 0.45;
+  transition: opacity 0.4s;
+}
+.cross-stage-phone-bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+}
+.cross-stage-phone-bars i {
+  width: 4px;
+  border-radius: 2px;
+  background: rgb(var(--accent-rgb));
+  transition: height 0.1s linear;
+}
+.cross-stage-phone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.cross-stage-phone-bar span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgb(var(--bg-elevated-rgb));
+  color: rgb(var(--text-muted-rgb));
+  transition:
+    transform 0.15s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.cross-stage-phone-bar span[data-main] {
+  width: 44px;
+  height: 44px;
+  background: rgb(var(--accent-rgb));
+  color: #fff;
+}
+.cross-stage-phone-bar span[data-main][data-pressed='true'] {
+  transform: scale(0.9);
+  box-shadow: 0 0 0 6px rgb(var(--accent-rgb) / 0.22);
+  animation: cross-stage-hold 1.2s ease-in-out infinite;
+}
+.cross-stage-phone-bar span[data-send][data-ready='true'] {
+  background: rgb(var(--text-primary-rgb));
+  color: rgb(var(--bg-base-rgb));
+}
+.cross-stage-phone-bar span[data-send][data-pressed='true'] {
+  transform: scale(0.85);
+}
+@keyframes cross-stage-hold {
+  50% {
+    box-shadow: 0 0 0 10px rgb(var(--accent-rgb) / 0.1);
+  }
+}
+@keyframes cross-stage-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Cables along the desk ---------- */
+.cross-stage-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.cross-stage-wires .free-model-route-glow {
+  animation-iteration-count: 1;
+}
+.cross-stage-wires [data-live='false'] {
+  --free-model-route-rgb: var(--text-muted-rgb);
+  animation: none;
+  opacity: 0.35;
+}
+
+/* ---------- Computers: a laptop, a monitor or an all-in-one on the desk ---------- */
+/* Positioned by the centre of its foot, so nearer ones simply scale up from the desk. */
+.cross-pc {
+  position: absolute;
+  translate: -50% -100%;
+  transform: scale(var(--pc-scale, 1));
+  transform-origin: 50% 100%;
+  /* Only the arrival pulse animates; size changes from the stage width apply at once. */
+  transition: scale 0.3s;
+}
+.cross-pc[data-received] {
+  scale: 1.03;
+}
+.cross-pc-device {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+.cross-pc-device::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  z-index: -1;
+  width: 86%;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(rgb(0 0 0 / 0.38), transparent 70%);
+}
+.cross-pc-device figcaption {
+  position: absolute;
+  /* Undo the computer's scale, so every caption has one size and one gap. */
+  top: calc(100% + 12px / var(--pc-scale, 1));
+  width: calc(240px / var(--pc-scale, 1));
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(12px / var(--pc-scale, 1));
+  color: rgb(var(--text-secondary-rgb));
+}
+.cross-pc-screen {
+  --wallpaper: radial-gradient(120% 90% at 30% 110%, #3d8bff, #0b4ccc 45%, #072a7a);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 196px;
+  height: 122px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 6px solid #111214;
+  border-radius: 10px;
+  background: var(--wallpaper);
+  box-shadow: 0 0 0 1px #3b3c41;
+  transition: box-shadow 0.3s;
+}
+/* Glass catches a soft diagonal reflection. */
+.cross-pc-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, rgb(255 255 255 / 0.13) 0 34%, transparent 34%);
+  pointer-events: none;
+}
+.cross-pc[data-os='macos'] .cross-pc-screen {
+  --wallpaper: linear-gradient(150deg, #2b2a7a, #7b4fd6 45%, #f08a6c 100%);
+}
+.cross-pc[data-os='linux'] .cross-pc-screen {
+  --wallpaper: radial-gradient(110% 100% at 75% 0%, #26c2a8, #0d6e64 50%, #08322f);
+}
+.cross-pc[data-selected] .cross-pc-screen {
+  box-shadow:
+    0 0 0 1px #3b3c41,
+    0 0 0 3px rgb(var(--accent-rgb)),
+    0 0 28px rgb(var(--accent-rgb) / 0.4);
+}
+.cross-pc-window {
+  display: flex;
+  align-items: center;
+  width: 72%;
+  height: 52%;
+  margin-bottom: 14px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-top: 7px solid #e3e3e6;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.3);
+}
+/* An empty input line until the message lands. */
+.cross-pc-window i {
+  width: 70%;
+  height: 5px;
+  border-radius: 3px;
+  background: #d7d7db;
+}
+.cross-pc-window p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #1d1d1f;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  animation: cross-stage-rise 0.3s ease-out;
+}
+/* A dock on macOS and Linux, a taskbar on Windows. */
+.cross-pc-apps {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding: 3px 6px;
+  list-style: none;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.24);
+  transform: translateX(-50%);
+}
+.cross-pc[data-os='windows'] .cross-pc-apps {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  justify-content: center;
+  border-radius: 0;
+  background: rgb(10 14 30 / 0.55);
+  transform: none;
+}
+.cross-pc-app {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.cross-pc-app > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.cross-pc-app .cross-app-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  font-size: 9px;
+}
+.cross-pc-app[data-focused]::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  width: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background: #fff;
+}
+.cross-pc-base {
+  position: relative;
+}
+.cross-pc[data-kind='laptop'] .cross-pc-screen {
+  border-bottom-width: 9px;
+  border-radius: 10px 10px 2px 2px;
+}
+.cross-pc[data-kind='laptop'] .cross-pc-base {
+  width: 240px;
+  height: 9px;
+  border-radius: 1px 1px 12px 12px / 1px 1px 8px 8px;
+  background: linear-gradient(180deg, #d8d9dd, #9a9ca2);
+}
+.cross-pc[data-kind='laptop'] .cross-pc-base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 38px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: #8a8c92;
+  transform: translateX(-50%);
+}
+.cross-pc[data-kind='monitor'] .cross-pc-base,
+.cross-pc[data-kind='imac'] .cross-pc-base {
+  width: 24px;
+  height: 26px;
+  margin-bottom: 5px;
+  background: linear-gradient(90deg, #2c2d31, #4d4e54, #2c2d31);
+}
+.cross-pc[data-kind='monitor'] .cross-pc-base::after,
+.cross-pc[data-kind='imac'] .cross-pc-base::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 84px;
+  height: 6px;
+  border-radius: 4px 4px 3px 3px;
+  background: linear-gradient(180deg, #4a4b51, #2c2d31);
+  transform: translateX(-50%);
+}
+/* The all-in-one: thin black border, a silver chin, a silver stand. */
+.cross-pc[data-kind='imac'] .cross-pc-screen {
+  height: 128px;
+  border-width: 5px 5px 20px;
+  border-color: #141416 #141416 #d3d4d8;
+}
+.cross-pc[data-kind='imac'] .cross-pc-base {
+  width: 40px;
+  background: linear-gradient(90deg, #a9abb0, #d6d7db, #a9abb0);
+}
+.cross-pc[data-kind='imac'] .cross-pc-base::after {
+  background: linear-gradient(180deg, #d6d7db, #a2a4a9);
+}
+.cross-app-mark {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgb(var(--accent-rgb));
+  color: rgb(var(--bg-base-rgb));
+  font-weight: 800;
+}
+img.cross-app-mark {
+  background: transparent;
+  object-fit: contain;
+}
+
+.free-model-route-path {
+  fill: none;
+  stroke: rgb(var(--free-model-route-rgb));
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 8;
+  opacity: 0.68;
+  vector-effect: non-scaling-stroke;
+  animation: free-model-route-flow 1.8s linear infinite;
+}
+.free-model-route-glow {
+  --free-model-route-glow-span: 0.07;
+  fill: none;
+  stroke: rgb(var(--free-model-route-rgb));
+  stroke-width: 4.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: calc(var(--free-model-route-glow-span) * 1px)
+    calc(1px - var(--free-model-route-glow-span) * 1px);
+  stroke-dashoffset: 0;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgb(var(--free-model-route-rgb)))
+    drop-shadow(0 0 8px rgb(var(--free-model-route-rgb) / 0.65));
+  vector-effect: non-scaling-stroke;
+  animation: free-model-route-glow 3.2s ease-in-out infinite;
+}
+@keyframes free-model-route-flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+@keyframes free-model-route-glow {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  7% {
+    opacity: 0.95;
+  }
+  60% {
+    stroke-dashoffset: calc(var(--free-model-route-glow-span) * 1px - 1px);
+    opacity: 0.95;
+  }
+  68%,
+  100% {
+    stroke-dashoffset: calc(var(--free-model-route-glow-span) * 1px - 1px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cross-pc,
+  .cross-stage-phone-bar span,
+  .cross-stage-phone-message p,
+  .cross-stage-phone-target,
+  .cross-stage-phone-bar span[data-main][data-pressed='true'] {
+    transition: none;
+    animation: none;
+  }
+}
+.cross-stage small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgb(var(--text-secondary-rgb));
+}

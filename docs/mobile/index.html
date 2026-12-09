@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 跨屏输入 · 用手机给电脑打字、说话 | EchoBird</title>
+    <meta
+      name="description"
+      content="AI 跨屏输入把手机变成电脑的键盘、遥控和麦克风。配合免费桌面应用 EchoBird 使用，无需账号，端到端加密直连。"
+    />
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <link rel="stylesheet" href="/mobile/assets/stage.css" />
+    <style>
+      :root {
+        /* Homepage tokens (echobird.ai), so the download button matches it exactly. */
+        --color-cta: #ecebe4;
+        --color-cta-ink: #141516;
+        --color-cta-highlight: rgb(255 255 255 / 0.35);
+        --color-cta-hover: #f7f6f0;
+        --color-cta-muted: #5f6058;
+        --color-shadow: rgb(4 4 5 / 0.55);
+        --color-mask: #000;
+        --color-text: #efede6;
+        --color-text-2: #bdbbb1;
+        --color-line: rgb(236 232 222 / 0.08);
+        --color-panel: rgb(22 23 25 / 0.72);
+        --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        --spectrum: linear-gradient(
+          90deg,
+          #ff4d4d,
+          #ffa24d,
+          #ffe14d,
+          #4dff88,
+          #4dd2ff,
+          #6b6bff,
+          #d24dff,
+          #ff4d4d,
+          #ffa24d,
+          #ffe14d,
+          #4dff88,
+          #4dd2ff,
+          #6b6bff,
+          #d24dff,
+          #ff4d4d
+        );
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #101112;
+        color: var(--color-text);
+        font:
+          16px/1.6 -apple-system,
+          system-ui,
+          'Segoe UI',
+          'PingFang SC',
+          'Hiragino Sans',
+          'Microsoft YaHei',
+          'Noto Sans CJK SC',
+          sans-serif;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 18px 24px;
+        font-size: 15px;
+        color: var(--color-text-2);
+      }
+      .nav .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--color-text);
+        font-weight: 700;
+        font-size: 17px;
+        margin-right: auto;
+      }
+      .nav .logo img {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+      }
+
+      .lang {
+        position: relative;
+        font-size: 13px;
+        color: #bdbbb1;
+      }
+      .lang summary {
+        cursor: default;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        margin-inline: -12px;
+        border-radius: 6px;
+        list-style: none;
+        transition:
+          color 0.2s,
+          background-color 0.16s;
+      }
+      .lang summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-options {
+        position: absolute;
+        inset-inline-end: 0;
+        top: 100%;
+        z-index: 100;
+        display: grid;
+        row-gap: 4px;
+        min-width: 180px;
+        max-height: min(65vh, 400px);
+        overflow-y: auto;
+        scrollbar-width: none;
+        padding: 8px;
+        border: 1px solid rgb(236 232 222 / 0.16);
+        border-radius: 14px;
+        background: #1b1c1b;
+        box-shadow: 0 16px 32px -12px rgb(0 0 0 / 0.6);
+      }
+      .lang-options a {
+        padding: 8px 12px;
+        border-radius: 6px;
+        color: #bdbbb1;
+      }
+      .lang-options a[aria-current] {
+        background: rgb(236 232 222 / 0.06);
+        color: #efede6;
+      }
+      @media (hover: hover) {
+        .lang summary:hover,
+        .lang-options a:hover {
+          background: rgb(236 232 222 / 0.06);
+          color: #efede6;
+        }
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 9vh 24px 40px;
+        text-align: center;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(38px, 7vw, 76px);
+        line-height: 1.1;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        margin: 22px 0 0;
+        font-size: clamp(16px, 2.2vw, 22px);
+        color: var(--color-text-2);
+      }
+      .sub b {
+        color: var(--color-text);
+        font-weight: 600;
+      }
+      .sub i {
+        font-style: normal;
+        opacity: 0.35;
+        margin: 0 12px;
+      }
+
+      /* Download button: same rules as the homepage hero button. */
+      .actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 48px;
+        isolation: isolate;
+      }
+      .download-primary {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 60px;
+        min-width: 260px;
+        padding: 0 32px;
+        border-radius: 10px;
+        background: var(--color-cta);
+        color: var(--color-cta-ink);
+        font-size: 18px;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow:
+          0 1px 0 var(--color-cta-highlight) inset,
+          0 10px 24px -12px var(--color-shadow);
+        transition: background-color 0.16s;
+      }
+      .download-primary::before,
+      .download-primary::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+        background: var(--spectrum);
+        background-size: 200% 100%;
+        animation: download-spectrum-flow 6s linear infinite;
+      }
+      .download-primary::after {
+        inset: auto 4px -2px;
+        height: 4px;
+        border-radius: 0 0 4px 4px;
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          var(--color-mask) 4%,
+          var(--color-mask) 96%,
+          transparent
+        );
+      }
+      .download-primary::before {
+        left: 12px;
+        right: 12px;
+        bottom: -8px;
+        height: 18px;
+        border-radius: 50%;
+        filter: blur(9px);
+        opacity: 0.7;
+      }
+      .download-primary[aria-disabled='true'] {
+        background: #2a2b2c;
+        color: #8d8c85;
+        box-shadow: none;
+      }
+      .download-primary[aria-disabled='true']::before,
+      .download-primary[aria-disabled='true']::after {
+        display: none;
+      }
+      @media (hover: hover) {
+        .download-primary:not([aria-disabled='true']):hover {
+          background: var(--color-cta-hover);
+        }
+      }
+      .download-primary:active {
+        transform: translateY(1px);
+      }
+      .download-content {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .download-content svg {
+        width: 22px;
+        height: 22px;
+      }
+      .download-ext {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--color-cta-muted);
+      }
+      @keyframes download-spectrum-flow {
+        from {
+          background-position: 0% 0;
+        }
+        to {
+          background-position: -200% 0;
+        }
+      }
+
+      /* Platform row: same borderless cells as the desktop client's store row. */
+      .platforms {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        max-width: 860px;
+        margin: 44px auto 0;
+      }
+      .tile {
+        flex: 1 1 0;
+        min-width: 110px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 8px;
+        border: 0;
+        border-radius: 12px;
+        background: none;
+        color: var(--color-text-2);
+        font: inherit;
+        font-size: 15px;
+        transition:
+          background-color 0.16s,
+          color 0.16s;
+      }
+      .tile svg {
+        width: 32px;
+        height: 32px;
+        color: currentColor;
+      }
+      .tile svg[data-mark='galaxyStore'] {
+        width: 64px;
+      }
+      .tile small {
+        font-size: 12px;
+        color: #77766f;
+      }
+      .tile[aria-pressed='true'] {
+        color: var(--color-text);
+        background: rgb(255 255 255 / 0.06);
+      }
+      .tile[aria-pressed='true'] small {
+        color: #4dd2ff;
+      }
+      @media (hover: hover) {
+        button.tile:hover {
+          color: var(--color-text);
+          background: rgb(255 255 255 / 0.04);
+        }
+      }
+      .tile[data-soon] {
+        opacity: 0.7;
+      }
+      .qr {
+        display: none;
+        margin: 28px auto 0;
+        width: max-content;
+        padding: 14px 18px 12px;
+        border: 1px solid var(--color-line);
+        border-radius: 14px;
+        background: var(--color-panel);
+        color: var(--color-text-2);
+        font-size: 14px;
+      }
+      .qr img {
+        display: block;
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 8px;
+        border-radius: 8px;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        body[data-platform='ios'] .qr {
+          display: block;
+        }
+      }
+      .hint {
+        margin: 18px 0 0;
+        color: #77766f;
+        font-size: 13px;
+      }
+
+      /* Floating stickers */
+      .sticker {
+        position: absolute;
+        padding: 8px 16px;
+        border-radius: 12px;
+        font-weight: 800;
+        font-size: 17px;
+        color: #101112;
+        box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.6);
+        animation: float 5s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .sticker.s1 {
+        background: #4dff88;
+        top: 20%;
+        left: 6%;
+        --r: -12deg;
+      }
+      .sticker.s2 {
+        background: #4dd2ff;
+        top: 36%;
+        right: 7%;
+        --r: 10deg;
+        animation-delay: -1.5s;
+      }
+      .sticker.s3 {
+        background: #ffa24d;
+        top: 68%;
+        left: 9%;
+        --r: 8deg;
+        animation-delay: -3s;
+      }
+      .spark {
+        position: absolute;
+        width: 34px;
+        height: 34px;
+        animation: float 6s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .spark.k1 {
+        top: 14%;
+        right: 12%;
+        color: #ffe14d;
+        --r: 12deg;
+      }
+      .spark.k2 {
+        top: 42%;
+        left: 15%;
+        color: #d24dff;
+        width: 24px;
+        height: 24px;
+        --r: -8deg;
+        animation-delay: -2s;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(var(--r, 0deg));
+        }
+        50% {
+          transform: translateY(-12px) rotate(var(--r, 0deg));
+        }
+      }
+      @media (max-width: 860px) {
+        .sticker,
+        .spark {
+          display: none;
+        }
+      }
+
+      /* Sections */
+      section.block {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 110px 24px 0;
+      }
+      h2 {
+        margin: 0 0 36px;
+        text-align: center;
+        font-size: clamp(28px, 4vw, 42px);
+        font-weight: 800;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .card {
+        padding: 26px 22px;
+        border: 1px solid var(--color-line);
+        border-radius: 14px;
+        background: var(--color-panel);
+      }
+      .card .dot {
+        width: 36px;
+        height: 6px;
+        border-radius: 3px;
+        margin-bottom: 18px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 19px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--color-text-2);
+        font-size: 15px;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        counter-reset: step;
+      }
+      .steps .card::before {
+        counter-increment: step;
+        content: counter(step);
+        display: block;
+        font-size: 44px;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 14px;
+        background: var(--spectrum);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .steps a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      footer {
+        max-width: 1100px;
+        margin: 110px auto 0;
+        padding: 28px 24px 48px;
+        border-top: 1px solid var(--color-line);
+        color: #77766f;
+        font-size: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+      }
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .steps {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .nav .links {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .nav {
+          gap: 12px;
+        }
+        .nav [data-site-link],
+        .lang-label {
+          display: none;
+        }
+        .sub b {
+          display: block;
+        }
+        .sub i {
+          display: none;
+        }
+        .tile {
+          flex-basis: calc((100% - 16px) / 3);
+          min-width: 0;
+        }
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .download-primary {
+          min-width: 0;
+          width: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .download-primary::before,
+        .download-primary::after,
+        .sticker,
+        .spark {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body data-platform="ios">
+    <nav class="nav">
+      <a class="logo" href="/mobile/"
+        ><img src="/mobile/assets/app-icon.png" alt="" /><span data-i18n="name"
+          >AI 跨屏输入</span
+        ></a
+      >
+      <span class="links"><a href="#features" data-i18n="navFeatures">功能</a></span>
+      <span class="links"><a href="#start" data-i18n="navStart">使用方法</a></span>
+      <a href="/zh/" data-site-link data-i18n="navSite">EchoBird 官网</a>
+      <details class="lang" data-lang-picker>
+        <summary aria-label="Language">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z" />
+          </svg>
+          <span class="lang-label">Language</span>
+        </summary>
+        <div class="lang-options"></div>
+      </details>
+    </nav>
+
+    <header class="hero">
+      <span class="sticker s1" data-i18n="free">免费</span>
+      <span class="sticker s2" data-i18n="e2e">端到端加密</span>
+      <span class="sticker s3" data-i18n="noAccount">无需账号</span>
+      <svg class="spark k1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />
+      </svg>
+      <svg class="spark k2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" />
+      </svg>
+
+      <h1 data-i18n-html="h1">用手机给电脑<br />打字、说话</h1>
+      <p class="sub">
+        <b data-i18n="subLead">键盘 · 遥控 · 麦克风</b><i>|</i
+        ><span data-i18n="subRest">躺着、站着、离开桌子都能输入</span>
+      </p>
+
+      <div class="actions">
+        <a class="download-primary" id="download" href="https://testflight.apple.com/join/yaKAPzsq">
+          <span class="download-content"
+            ><span id="downloadIcon"></span><span id="downloadName">iPhone 下载</span
+            ><span class="download-ext" id="downloadExt">TestFlight 测试版</span></span
+          >
+        </a>
+      </div>
+
+      <div class="platforms" role="group" aria-label="选择平台" data-i18n-label="platforms">
+        <button class="tile" data-platform="ios" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+            /></svg
+          ><span>iPhone</span><small data-i18n="beta">测试版</small>
+        </button>
+        <button class="tile" data-platform="android" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M3 18a9 9 0 0 1 18 0ZM8.5 13.2a1.1 1.1 0 1 0 0 .01ZM15.5 13.2a1.1 1.1 0 1 0 0 .01Z"
+              fill-rule="evenodd"
+            />
+            <path
+              d="M6.6 6.4l2 3.2M17.4 6.4l-2 3.2"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            /></svg
+          ><span>Android</span><small data-i18n="soon">即将推出</small>
+        </button>
+        <div class="tile" data-soon>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+            /></svg
+          ><span data-i18n="appStore">苹果商店</span><small data-i18n="listing">上架中</small>
+        </div>
+        <div class="tile" data-soon>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"
+            /></svg
+          ><span data-i18n="googlePlay">谷歌商店</span><small data-i18n="listing">上架中</small>
+        </div>
+        <div class="tile" data-soon>
+          <svg
+            viewBox="0 9.9 24 4.2"
+            fill="currentColor"
+            aria-hidden="true"
+            data-mark="galaxyStore"
+          >
+            <path
+              d="M19.8166 10.2808l.0459 2.6934h-.023l-.7793-2.6934h-1.2837v3.3925h.8481l-.0458-2.785h.023l.8366 2.785h1.2264v-3.3925zm-16.149 0l-.6418 3.427h.9284l.4699-3.1175h.0229l.4585 3.1174h.9169l-.6304-3.4269zm5.1805 0l-.424 2.6132h-.023l-.424-2.6132H6.5788l-.0688 3.427h.8596l.023-3.0832h.0114l.573 3.0831h.8711l.5731-3.083h.023l.0228 3.083h.8596l-.0802-3.4269zm-7.2664 2.4527c.0343.0802.0229.1949.0114.2522-.0229.1146-.1031.2292-.3324.2292-.2177 0-.3438-.126-.3438-.3095v-.3323H0v.2636c0 .7679.6074.9971 1.2493.9971.6189 0 1.1346-.2178 1.2149-.7794.0458-.298.0114-.4928 0-.5616-.1605-.722-1.467-.9283-1.5588-1.3295-.0114-.0688-.0114-.1375 0-.1834.023-.1146.1032-.2292.3095-.2292.2063 0 .321.126.321.3095v.2063h.8595v-.2407c0-.745-.6762-.8596-1.1576-.8596-.6074 0-1.1117.2063-1.2034.7564-.023.149-.0344.2866.0114.4585.1376.7106 1.364.9169 1.5358 1.3524m11.152 0c.0343.0803.0228.1834.0114.2522-.023.1146-.1032.2292-.3324.2292-.2178 0-.3438-.126-.3438-.3095v-.3323h-.917v.2636c0 .7564.596.9857 1.2379.9857.6189 0 1.1232-.2063 1.2034-.7794.0459-.298.0115-.4814 0-.5616-.1375-.7106-1.4327-.9284-1.5243-1.318-.0115-.0688-.0115-.1376 0-.1835.0229-.1146.1031-.2292.3094-.2292.1948 0 .321.126.321.3095v.2063h.848v-.2407c0-.745-.6647-.8596-1.146-.8596-.6075 0-1.1004.1948-1.192.7564-.023.149-.023.2866.0114.4585.1376.7106 1.341.9054 1.513 1.3524m2.8882.4585c.2407 0 .3094-.1605.3323-.2522.0115-.0343.0115-.0917.0115-.126v-2.533h.871v2.4642c0 .0688 0 .1948-.0114.2292-.0573.6419-.5616.8482-1.192.8482-.6303 0-1.1346-.2063-1.192-.8482 0-.0344-.0114-.1604-.0114-.2292v-2.4642h.871v2.533c0 .0458 0 .0916.0115.126 0 .0917.0688.2522.3095.2522m7.1518-.0344c.2522 0 .3324-.1605.3553-.2522.0115-.0343.0115-.0917.0115-.126v-.4929h-.3553v-.5043H24v.917c0 .0687 0 .1145-.0115.2292-.0573.6303-.596.8481-1.2034.8481-.6075 0-1.1461-.2178-1.2034-.8481-.0115-.1147-.0115-.1605-.0115-.2293v-1.444c0-.0574.0115-.172.0115-.2293.0802-.6419.596-.8482 1.2034-.8482s1.1347.2063 1.2034.8482c.0115.1031.0115.2292.0115.2292v.1146h-.8596v-.1948s0-.0803-.0115-.1261c-.0114-.0802-.0802-.2521-.3438-.2521-.2521 0-.321.1604-.3438.2521-.0115.0458-.0115.1032-.0115.1605v1.5702c0 .0458 0 .0916.0115.126 0 .0917.0917.2522.3323.2522"
+            /></svg
+          ><span data-i18n="galaxyStore">三星商店</span><small data-i18n="listing">上架中</small>
+        </div>
+        <div class="tile" data-soon>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M1.861 0H3.59v3.548h3.861V0H9.19v8.883H7.458V5.136H3.59v3.746H1.858Zm8.248 8.883ZM13.854 0h1.706l2.809 4.7h.1L21.278 0h1.719v8.883h-1.719v-4.38l.1-1.489h-.1l-2.334 3.983h-1.039l-2.347-3.983h-.1l.1 1.489v4.38h-1.706Zm4.702 21.648a4.082 4.082 0 0 1-1.154-.161 3.417 3.417 0 0 1-1.01-.484 3.5 3.5 0 0 1-.8-.782 3.817 3.817 0 0 1-.538-1.092l1.666-.62a2.411 2.411 0 0 0 .643 1.116 1.683 1.683 0 0 0 1.207.434 2.173 2.173 0 0 0 .524-.062 1.749 1.749 0 0 0 .459-.2 1.02 1.02 0 0 0 .328-.335.88.88 0 0 0 .118-.459 1.052 1.052 0 0 0-.092-.447 1.031 1.031 0 0 0-.315-.373 2.538 2.538 0 0 0-.564-.335 8.135 8.135 0 0 0-.852-.335l-.577-.2a4.753 4.753 0 0 1-.774-.335 3.44 3.44 0 0 1-.7-.509 2.662 2.662 0 0 1-.525-.695 2.093 2.093 0 0 1-.2-.918 2.248 2.248 0 0 1 .21-.968 2.433 2.433 0 0 1 .616-.794 2.87 2.87 0 0 1 .957-.533 3.726 3.726 0 0 1 1.246-.2 3.57 3.57 0 0 1 1.22.186 2.783 2.783 0 0 1 .879.459 2.468 2.468 0 0 1 .59.608 2.9 2.9 0 0 1 .328.633l-1.56.62a1.55 1.55 0 0 0-.485-.67 1.387 1.387 0 0 0-.944-.3 1.655 1.655 0 0 0-.957.261.754.754 0 0 0-.38.658.843.843 0 0 0 .367.682 4.232 4.232 0 0 0 1.167.534l.59.186a6.271 6.271 0 0 1 1.023.434 2.948 2.948 0 0 1 .8.57 2.191 2.191 0 0 1 .511.769 2.44 2.44 0 0 1 .183.98 2.317 2.317 0 0 1-.3 1.2 2.559 2.559 0 0 1-.747.819 3.361 3.361 0 0 1-1.036.484 4.184 4.184 0 0 1-1.128.161Zm-13.028 0a4.441 4.441 0 0 1-3.23-1.34 4.757 4.757 0 0 1-.956-1.476 4.912 4.912 0 0 1-.339-1.824 4.813 4.813 0 0 1 .339-1.811 4.569 4.569 0 0 1 .956-1.477 4.38 4.38 0 0 1 1.427-.992 4.5 4.5 0 0 1 1.8-.36 4.417 4.417 0 0 1 1.79.36 4.343 4.343 0 0 1 1.44.992 4.418 4.418 0 0 1 .944 1.477 4.67 4.67 0 0 1 .351 1.811 4.765 4.765 0 0 1-.351 1.824 4.589 4.589 0 0 1-.944 1.476 4.495 4.495 0 0 1-3.23 1.34Zm0-1.588a2.822 2.822 0 0 0 1.125-.223 2.761 2.761 0 0 0 .92-.621 2.723 2.723 0 0 0 .617-.955 3.321 3.321 0 0 0 .23-1.253 3.227 3.227 0 0 0-.23-1.24 2.7 2.7 0 0 0-.617-.968 2.759 2.759 0 0 0-.92-.62 2.821 2.821 0 0 0-1.125-.223 2.856 2.856 0 0 0-2.057.844 2.946 2.946 0 0 0-.617.968 3.388 3.388 0 0 0-.218 1.24 3.488 3.488 0 0 0 .218 1.253 2.972 2.972 0 0 0 .617.955 2.856 2.856 0 0 0 2.057.843Zm4.972 1.389Zm-8.269 1.039h6.5V24h-6.5Z"
+            /></svg
+          ><span data-i18n="harmonyOs">鸿蒙商店</span><small data-i18n="listing">上架中</small>
+        </div>
+      </div>
+
+      <div class="qr">
+        <img
+          src="/mobile/assets/testflight-qr.png"
+          alt="TestFlight 测试版二维码"
+          data-i18n-alt="qrAlt"
+        />
+        <span data-i18n="qr">用 iPhone 相机扫码安装</span>
+      </div>
+      <p class="hint" id="hint">测试版需要先在 iPhone 上安装苹果官方的 TestFlight App</p>
+    </header>
+
+    <div class="cross-stage-frame" aria-label="一部手机连接多台电脑示意" data-i18n-label="stage">
+      <section class="cross-stage" data-cross-stage></section>
+    </div>
+
+    <section class="block" id="features">
+      <h2 data-i18n="featuresTitle">一台手机，三样东西</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="dot" style="background: #4dff88"></div>
+          <h3 data-i18n="f1t">用手机打字</h3>
+          <p data-i18n="f1d">用手机输入法打字或语音输入，文字直接填进电脑上正在用的应用。</p>
+        </div>
+        <div class="card">
+          <div class="dot" style="background: #4dd2ff"></div>
+          <h3 data-i18n="f2t">当遥控用</h3>
+          <p data-i18n="f2d">发送、换行、退格、Tab、方向键，一键完成。</p>
+        </div>
+        <div class="card">
+          <div class="dot" style="background: #d24dff"></div>
+          <h3 data-i18n="f3t">当麦克风用</h3>
+          <p data-i18n="f3d">把手机变成电脑的麦克风，没人说话时不传声音。</p>
+        </div>
+        <div class="card">
+          <div class="dot" style="background: #ffa24d"></div>
+          <h3 data-i18n="f4t">安全私密</h3>
+          <p data-i18n="f4d">无需账号，手机和电脑端到端加密直连，不收集任何数据。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="start">
+      <h2 data-i18n="startTitle">三步开始使用</h2>
+      <div class="steps">
+        <div class="card">
+          <h3 data-i18n="s1t">电脑装 EchoBird</h3>
+          <p data-i18n-html="s1d"></p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="s2t">手机装 AI 跨屏输入</h3>
+          <p data-i18n="s2d">点上方的下载按钮，或用 iPhone 相机扫码安装测试版。</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="s3t">扫码配对</h3>
+          <p data-i18n="s3d"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 EchoBird</span>
+      <a href="/mobile/privacy/" data-i18n="privacy">隐私政策</a>
+      <a href="/zh/" data-site-link data-i18n="navSite">EchoBird 官网</a>
+      <a href="mailto:hi@echobird.ai">hi@echobird.ai</a>
+    </footer>
+
+    <script src="/mobile/assets/i18n.js"></script>
+    <script>
+      const platforms = {
+        ios: {
+          href: 'https://testflight.apple.com/join/yaKAPzsq',
+          name: mobileT('iosName'),
+          ext: mobileT('iosExt'),
+          hint: mobileT('iosHint'),
+        },
+        android: { name: mobileT('androidName'), ext: '', hint: mobileT('androidHint') },
+      };
+      const button = document.getElementById('download');
+      function select(id) {
+        const p = platforms[id];
+        document.body.dataset.platform = id;
+        for (const tile of document.querySelectorAll('button.tile'))
+          tile.setAttribute('aria-pressed', String(tile.dataset.platform === id));
+        document.getElementById('downloadIcon').innerHTML = document
+          .querySelector(`.tile[data-platform="${id}"] svg`)
+          .outerHTML.replace('aria-hidden="true"', 'aria-hidden="true" width="22" height="22"');
+        document.getElementById('downloadName').textContent = p.name;
+        document.getElementById('downloadExt').textContent = p.ext;
+        document.getElementById('hint').textContent = p.hint;
+        if (p.href) {
+          button.href = p.href;
+          button.removeAttribute('aria-disabled');
+        } else {
+          button.removeAttribute('href');
+          button.setAttribute('aria-disabled', 'true');
+        }
+      }
+      for (const tile of document.querySelectorAll('button.tile'))
+        tile.addEventListener('click', () => select(tile.dataset.platform));
+      const ua = navigator.userAgent;
+      select(/Android/i.test(ua) ? 'android' : 'ios');
+    </script>
+    <script src="/mobile/assets/stage.js"></script>
+  </body>
+</html>
