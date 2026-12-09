@@ -16,7 +16,7 @@ async function filesIn(dir, prefix = '') {
   return files.sort();
 }
 const protectedPath = (file) =>
-  /^(?:ccvibe|api|pulse)(?:\/|$)/.test(file) ||
+  /^(?:ccvibe|mobile|api|pulse)(?:\/|$)/.test(file) ||
   /^_(?:worker\.js|routes\.json|headers|redirects)$/.test(file) ||
   /^install\.(?:sh|ps1)$/.test(file);
 // Validate the build before removing any previously generated files.

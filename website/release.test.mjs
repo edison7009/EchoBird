@@ -53,6 +53,7 @@ test('obsolete pages are retired, while CC Vibe and download service resources r
   for (const file of [
     'ccvibe/index.html',
     'ccvibe/step1.webp',
+    'mobile/privacy/index.html',
     'assets/vendor/fonts.css',
     '_worker.js',
     '_routes.json',
