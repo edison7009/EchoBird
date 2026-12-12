@@ -1,7 +1,7 @@
 {
   "$schema-comment": "Remote-updatable free model catalog.",
   "version": 1,
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-12",
   "models": [
     {
       "id": "kilo:kilo-auto/free",
@@ -2836,6 +2836,22 @@
       "phoneRequired": false,
       "commercialOk": true,
       "verifiedAt": "2026-12-09"
+    },
+    {
+      "id": "openrouter:meta/muse-ember-1.1:free",
+      "providerId": "openrouter",
+      "provider": "OpenRouter",
+      "modelId": "meta/muse-ember-1.1:free",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "freeType": "renewing-quota",
+      "freeTier": "A rotating catalog of models whose IDs end in :free, available behind one OpenRouter API key",
+      "rateLimits": "20 req/min; 50 req/day under 10 credits purchased lifetime, 1000 req/day once 10+ credits purchased (one-time, not a subscription)",
+      "notes": "ToS (Jul 2026) prohibits reselling API access or building a competing service — platform-wide, not just the free models; per-model terms still apply",
+      "docsUrl": "https://openrouter.ai/docs/api-reference/limits",
+      "cardRequired": false,
+      "phoneRequired": false,
+      "commercialOk": true,
+      "verifiedAt": "2026-12-12"
     }
   ]
 }
