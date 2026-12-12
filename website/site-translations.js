@@ -31,8 +31,6 @@ export const homeEnglish = {
   'hero.star': 'Star',
   'hero.history':
     '<span>Since 2026.01</span><span>Rust rebuild 2026.03</span><span>Smart Routes 2026.08</span>',
-  'relay.sidrune':
-    'Claude / GPT model access with $3 trial credit on signup. CC Max at about 15% of official pricing, GPT from 1.5%.',
   'relay.ccvibe': 'APIs for Claude, GPT and other coding models',
   'relay.88api': 'Claude Opus 5.5, GPT-6.1 Sol and more',
   'relay.groo': 'GPT-6.1 Sol, Claude Opus 5.5 and more',

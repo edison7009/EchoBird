@@ -15,7 +15,6 @@
   "hero.download": "ดาวน์โหลด EchoBird",
   "hero.star": "ให้ดาว",
   "hero.history": "<span>เริ่มต้น 2026.01</span><span>สร้างใหม่ด้วย Rust ใน 2026.03</span><span>เส้นทางอัจฉริยะตั้งแต่ 2026.08</span>",
-  "relay.sidrune": "เข้าถึงโมเดล Claude และ GPT พร้อมเครดิตทดลอง 3 ดอลลาร์เมื่อลงทะเบียน CC Max ราคาประมาณ 15% ของราคาทางการ และ GPT เริ่มต้นที่ 1.5%",
   "relay.ccvibe": "API สำหรับ Claude, GPT และโมเดลเขียนโค้ดอื่น ๆ",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol และอีกมากมาย",
   "relay.groo": "GPT-6.1 Sol, Claude Opus 5.5 และอีกมากมาย",
