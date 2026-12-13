@@ -1,6 +1,6 @@
 {
-  "version": "6.5.3",
-  "releaseDate": "2026-12-04",
+  "version": "6.5.7",
+  "releaseDate": "2026-12-13",
   "releaseNotes": "- Codex 使用 ChatGPT 账号时可选 GPT-6.3 Astra。\n- Codex 模型目录新增 MiniMax-M4、GLM-5.4（智谱、Z.ai、千问套餐）和 Step 5。\n- Windows 上同一程序不再在应用列表里重复出现；助手对话随窗口宽度铺开。",
   "releaseNotesI18n": {
     "zh-cn": "- Codex 使用 ChatGPT 账号时可选 GPT-6.3 Astra。\n- Codex 模型目录新增 MiniMax-M4、GLM-5.4（智谱、Z.ai、千问套餐）和 Step 5。\n- Windows 上同一程序不再在应用列表里重复出现；助手对话随窗口宽度铺开。",
