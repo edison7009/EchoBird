@@ -1301,7 +1301,6 @@ section > .account-pill:last-child {
 /* Dark logos need contrast on dark pages and on deck cards, which keep
    their dark backgrounds in both themes. */
 :is([data-theme='dark'] img, img.brand-deck-icon):is(
-  [src*='/icons/models/sidrune.svg'],
   [src*='/icons/models/yi.svg'],
   [src*='/icons/models/ollama.svg'],
   [src*='/icons/models/agnes.svg'],

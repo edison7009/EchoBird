@@ -630,7 +630,36 @@
       "url": "https://hubcore.cn",
       "baseUrl": "https://api.hubcore.cn/v1",
       "anthropicUrl": "https://api.hubcore.cn",
-      "region": "cn"
+      "region": "cn",
+      "group": "HubCore",
+      "edition": "Default"
+    },
+    {
+      "name": "HubCore CDN",
+      "url": "https://hubcore.cn",
+      "baseUrl": "https://api-cdn.hubcore.cn/v1",
+      "anthropicUrl": "https://api-cdn.hubcore.cn",
+      "region": "cn",
+      "group": "HubCore",
+      "edition": "CDN"
+    },
+    {
+      "name": "HubCore US",
+      "url": "https://hubcore.cn",
+      "baseUrl": "https://api-us.hubcore.cn/v1",
+      "anthropicUrl": "https://api-us.hubcore.cn",
+      "region": "global",
+      "group": "HubCore",
+      "edition": "US"
+    },
+    {
+      "name": "HubCore CN",
+      "url": "https://hubcore.cn",
+      "baseUrl": "https://api-cn.hubcore.cn/v1",
+      "anthropicUrl": "https://api-cn.hubcore.cn",
+      "region": "cn",
+      "group": "HubCore",
+      "edition": "CN Optimized"
     },
     {
       "name": "CC Vibe",
