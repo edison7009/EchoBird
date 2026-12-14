@@ -17,7 +17,7 @@
   "hero.history": "<span>始於 2026.01</span><span>2026.03 Rust 重構</span><span>2026.08 智慧接入</span>",
   "relay.ccvibe": "Claude、GPT 等程式設計模型 API",
   "relay.88api": "Claude Opus 5.5、GPT-6.1 Sol 等模型",
-  "relay.groo": "GPT-6.1 Sol、Claude Opus 5.5 等模型",
+  "relay.hubcore": "GPT 0.08 倍率起，Claude 0.35 倍率起",
   "relay.contact": "成為贊助商：<a href=\"mailto:hi@echobird.ai\">hi@echobird.ai</a>（依贊助日期排序）",
   "usage.title": "用量島<br />把用量放在桌面上",
   "usage.body": "將帳號額度、模型餘額與重設時間集中在小巧的用量島。五種版面依照你的工作方式展開，隨時掌握使用狀況。",

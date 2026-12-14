@@ -17,7 +17,7 @@
   "hero.history": "<span>2026.01’den beri</span><span>2026.03’te Rust ile yeniden yazıldı</span><span>2026.08’de akıllı yönlendirme</span>",
   "relay.ccvibe": "Claude, GPT ve diğer kodlama modelleri için API’ler",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol ve daha fazlası",
-  "relay.groo": "GPT-6.1 Sol, Claude Opus 5.5 ve daha fazlası",
+  "relay.hubcore": "GPT 0,08×'ten, Claude 0,35×'ten başlayan oranlar",
   "relay.contact": "Sponsor ol: <a href=\"mailto:hi@echobird.ai\">hi@echobird.ai</a> (sponsorluk tarihine göre)",
   "usage.title": "Kullanım Adası<br />Kullanımını masaüstünde gör",
   "usage.body": "Hesap kotalarını, model bakiyelerini ve sıfırlama sürelerini küçük bir Kullanım Adası’nda izle. Beş düzen, çalışma biçimine göre açılır ve kullanımını elinin altında tutar.",

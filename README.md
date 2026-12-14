@@ -39,11 +39,11 @@ This repository hosts the EchoBird website, documentation, changelogs, downloads
   </tr>
   <tr>
     <td width="150" align="center">
-      <a href="https://grooroute.pro/sign-up?aff=FWGVPMYENJQ8"><img src="docs/sponsors/grooroute.png" width="92" alt="GrooRoute Pro" /></a>
+      <a href="https://hubcore.cn"><img src="docs/sponsors/hubcore.svg" width="92" alt="HubCore" /></a>
     </td>
     <td>
-      <a href="https://grooroute.pro/sign-up?aff=FWGVPMYENJQ8"><strong>GrooRoute Pro</strong></a> — Official Claude and GPT models<br/>
-      Thanks to <strong>GrooRoute Pro</strong> for sponsoring this project! Official Claude and GPT models are now available. We invite everyone with a curious mind to explore advanced AI, including GPT-6.1 Sol, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, GPT-6 Sol, GPT-6 Astra, GPT-6 Luna, DeepSeek V4.1 Flash and Grok 4.7. Connect directly from mainland China and get started with a single line of configuration — <a href="https://grooroute.pro/sign-up?aff=FWGVPMYENJQ8">sign up here</a>.
+      <a href="https://hubcore.cn"><strong>HubCore</strong></a> — GPT from 0.08×, Claude from 0.35× rate<br/>
+      Thanks to <strong>HubCore</strong> for sponsoring this project! Endpoints: default <code>https://api.hubcore.cn</code>, CDN <code>https://api-cdn.hubcore.cn</code>, US <code>https://api-us.hubcore.cn</code>, mainland China optimized <code>https://api-cn.hubcore.cn</code>.
     </td>
   </tr>
 </table>

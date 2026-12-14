@@ -17,7 +17,7 @@
   "hero.history": "<span>2026.01 시작</span><span>2026.03 Rust로 재구축</span><span>2026.08 스마트 라우팅 도입</span>",
   "relay.ccvibe": "Claude, GPT 및 기타 코딩 모델용 API",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol 등",
-  "relay.groo": "GPT-6.1 Sol, Claude Opus 5.5 등",
+  "relay.hubcore": "GPT 0.08배부터, Claude 0.35배부터",
   "relay.contact": "후원 문의: <a href=\"mailto:hi@echobird.ai\">hi@echobird.ai</a> (후원 날짜순)",
   "usage.title": "사용량 아일랜드<br />사용 현황을 데스크톱에서",
   "usage.body": "계정 할당량, 모델 잔액, 초기화 시간을 작은 아일랜드에서 확인하세요. 다섯 가지 레이아웃이 작업 방식에 맞춰 펼쳐져 언제든 사용 현황을 살펴볼 수 있습니다.",

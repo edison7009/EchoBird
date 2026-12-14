@@ -626,10 +626,10 @@
       "region": "cn"
     },
     {
-      "name": "GrooRoute Pro",
-      "url": "https://grooroute.pro/sign-up?aff=FWGVPMYENJQ8",
-      "baseUrl": "https://grooroute.pro/v1",
-      "anthropicUrl": "https://grooroute.pro",
+      "name": "HubCore",
+      "url": "https://hubcore.cn",
+      "baseUrl": "https://api.hubcore.cn/v1",
+      "anthropicUrl": "https://api.hubcore.cn",
       "region": "cn"
     },
     {
