@@ -15,7 +15,6 @@
   "hero.download": "EchoBird 다운로드",
   "hero.star": "스타 누르기",
   "hero.history": "<span>2026.01 시작</span><span>2026.03 Rust로 재구축</span><span>2026.08 스마트 라우팅 도입</span>",
-  "relay.ccvibe": "Claude, GPT 및 기타 코딩 모델용 API",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol 등",
   "relay.hubcore": "GPT 0.08배부터, Claude 0.35배부터",
   "relay.contact": "후원 문의: <a href=\"mailto:hi@echobird.ai\">hi@echobird.ai</a> (후원 날짜순)",

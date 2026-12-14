@@ -34,7 +34,7 @@ test('public release contains indexable localized homes and all chapters with re
   }
 });
 
-test('obsolete pages are retired, while CC Vibe and download service resources remain', async () => {
+test('obsolete pages are retired, while download service resources remain', async () => {
   for (const file of [
     'openrouter/index.html',
     'ai-app-store/index.html',
@@ -47,12 +47,11 @@ test('obsolete pages are retired, while CC Vibe and download service resources r
     'legal/refund/index.html',
     'docs/plugins/index.html',
     'zh/docs/plugins/index.html',
+    'ccvibe/index.html',
   ]) {
     await assert.rejects(fs.access(new URL(file, output)), { code: 'ENOENT' });
   }
   for (const file of [
-    'ccvibe/index.html',
-    'ccvibe/step1.webp',
     'mobile/privacy/index.html',
     'assets/vendor/fonts.css',
     '_worker.js',
@@ -69,9 +68,9 @@ test('obsolete pages are retired, while CC Vibe and download service resources r
   const sitemap = await read('sitemap.xml');
   assert.equal(
     (sitemap.match(/<loc>/g) || []).length,
-    siteLocales.length + docsLocales.length * docsArticles.length + 1
+    siteLocales.length + docsLocales.length * docsArticles.length
   );
-  assert.ok(sitemap.includes('https://echobird.ai/ccvibe/'));
+  assert.equal(sitemap.includes('/ccvibe/'), false);
   assert.equal(sitemap.includes('/en/'), false);
   assert.ok((await read('_redirects')).includes('/en/* /:splat 301'));
   assert.equal(/\/legal\/|\/openrouter\/|\/ai-app-store\//.test(sitemap), false);

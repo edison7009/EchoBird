@@ -15,7 +15,6 @@
   "hero.download": "ดาวน์โหลด EchoBird",
   "hero.star": "ให้ดาว",
   "hero.history": "<span>เริ่มต้น 2026.01</span><span>สร้างใหม่ด้วย Rust ใน 2026.03</span><span>เส้นทางอัจฉริยะตั้งแต่ 2026.08</span>",
-  "relay.ccvibe": "API สำหรับ Claude, GPT และโมเดลเขียนโค้ดอื่น ๆ",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol และอีกมากมาย",
   "relay.hubcore": "GPT เริ่มต้น 0.08×, Claude เริ่มต้น 0.35×",
   "relay.contact": "ร่วมเป็นผู้สนับสนุน: <a href=\"mailto:hi@echobird.ai\">hi@echobird.ai</a> (เรียงตามวันที่สนับสนุน)",

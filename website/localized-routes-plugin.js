@@ -118,7 +118,7 @@ export function localizedRoutesPlugin(root) {
       await fs.writeFile(
         path.join(outDir, 'sitemap.xml'),
         `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...sitemapPaths, '/ccvibe/'].map((url) => `<url><loc>https://echobird.ai${url}</loc></url>`).join('')}</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...sitemapPaths].map((url) => `<url><loc>https://echobird.ai${url}</loc></url>`).join('')}</urlset>
 `
       );
       for (const locale of siteLocales) {

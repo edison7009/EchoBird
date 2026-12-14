@@ -15,7 +15,6 @@
   "hero.download": "下載 EchoBird",
   "hero.star": "給個星星",
   "hero.history": "<span>始於 2026.01</span><span>2026.03 Rust 重構</span><span>2026.08 智慧接入</span>",
-  "relay.ccvibe": "Claude、GPT 等程式設計模型 API",
   "relay.88api": "Claude Opus 5.5、GPT-6.1 Sol 等模型",
   "relay.hubcore": "GPT 0.08 倍率起，Claude 0.35 倍率起",
   "relay.contact": "成為贊助商：<a href=\"mailto:hi@echobird.ai\">hi@echobird.ai</a>（依贊助日期排序）",

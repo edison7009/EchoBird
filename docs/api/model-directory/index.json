@@ -660,13 +660,6 @@
       "region": "cn",
       "group": "HubCore",
       "edition": "CN Optimized"
-    },
-    {
-      "name": "CC Vibe",
-      "url": "https://echobird.ai/ccvibe/",
-      "baseUrl": "https://cc-vibe.com/v1",
-      "anthropicUrl": "https://cc-vibe.com",
-      "region": "cn"
     }
   ]
 }

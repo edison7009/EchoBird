@@ -16,7 +16,7 @@ async function filesIn(dir, prefix = '') {
   return files.sort();
 }
 const protectedPath = (file) =>
-  /^(?:ccvibe|mobile|api|pulse)(?:\/|$)/.test(file) ||
+  /^(?:mobile|api|pulse)(?:\/|$)/.test(file) ||
   /^_(?:worker\.js|routes\.json|headers|redirects)$/.test(file) ||
   /^install\.(?:sh|ps1)$/.test(file);
 // Validate the build before removing any previously generated files.
@@ -45,7 +45,7 @@ for (const file of previous) {
   await fs.rm(path.join(output, file), { force: true });
 }
 // Replace old public HTML only. API catalogs, installers, pulse data, vendor assets,
-// README screenshots and the retained CC Vibe page are independent of this build.
+// and README screenshots are independent of this build.
 for (const file of await filesIn(output)) {
   if (file.endsWith('.html') && !protectedPath(file)) await fs.rm(path.join(output, file));
 }
@@ -75,6 +75,4 @@ await fs.writeFile(
     2
   ).replace(/\n/g, '\r\n') + '\r\n'
 );
-console.log(
-  `Prepared ${generated.length} website files in docs/; CC Vibe and service resources retained.`
-);
+console.log(`Prepared ${generated.length} website files in docs/; service resources retained.`);

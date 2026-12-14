@@ -35,9 +35,6 @@ export const getModelIcon = (name: string, modelId?: string): string | null => {
     if (['open design', 'opendesign'].some((kw) => nameText.includes(kw))) {
       return './icons/tools/opendesign.png';
     }
-    if (['ccvibe', 'cc vibe', 'cc-vibe'].some((kw) => nameText.includes(kw))) {
-      return './icons/models/ccvibe.png';
-    }
   }
 
   const text = `${nameText} ${modelIdText}`;
@@ -93,7 +90,7 @@ export const getModelIcon = (name: string, modelId?: string): string | null => {
     [['opencode', 'open code'], 'opencode'],
     [['kilo'], 'kilo'],
     // Resellers (pure compute providers that host third-party models, e.g.
-    // CC Vibe) go LAST. A model card carries a modelId that identifies the
+    // 88API) go LAST. A model card carries a modelId that identifies the
     // actual model brand (glm/kimi/deepseek/minimax), and the model logo must
     // win. The vendor logo only matches when the modelId has no recognized
     // brand — such as provider rows, which pass modelId=''. Model ID and vendor
@@ -106,7 +103,6 @@ export const getModelIcon = (name: string, modelId?: string): string | null => {
     [['fireworks'], 'fireworks'],
     [['baseten'], 'baseten'],
     [['nous'], 'nousresearch'],
-    [['ccvibe', 'cc vibe', 'cc-vibe'], 'ccvibe'],
     // 88API — token aggregation relay hosting many model brands; matches on
     // its own name only, so it never outranks a recognized model brand above.
     [['88api'], '88api'],
@@ -116,7 +112,6 @@ export const getModelIcon = (name: string, modelId?: string): string | null => {
   for (const [keywords, icon] of iconMap) {
     if (keywords.some((kw) => text.includes(kw))) {
       if (icon === 'kilo') return './icons/tools/kilo.png';
-      if (icon === 'ccvibe') return './icons/models/ccvibe.png';
       if (icon === '88api') return './icons/models/88api.png';
       if (icon === 'byteplus') return './icons/models/byteplus.png';
       if (icon === 'qianwen') return './icons/models/qianwen.png';
