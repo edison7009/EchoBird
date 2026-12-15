@@ -34,7 +34,7 @@
     </td>
     <td>
       <a href="https://88api.net/sign-up?aff=knFS"><strong>88API Token聚合平台</strong></a><br/>
-      感谢 <strong>88API</strong> 赞助了本项目！一个 API Key 即可稳定接入 Claude Opus 5.5、GPT-6.1 Sol、Gemini 3.8 Flash、DeepSeek V4.1 Flash 等语言与编程模型，以及图片、视频和语音模型。新用户注册送体验额度，支持正规发票，充值比例 1:1。
+      感谢 <strong>88API</strong> 赞助了本项目！一个 API Key 接入 Claude、GPT、Gemini、DeepSeek 等模型，以及图片、视频和语音模型。新用户送体验额度，充值比例 1:1。
     </td>
   </tr>
   <tr>
