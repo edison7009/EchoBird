@@ -34,7 +34,7 @@ This repository hosts the EchoBird website, documentation, changelogs, downloads
     </td>
     <td>
       <a href="https://88api.net/sign-up?aff=knFS"><strong>88API</strong></a> — AI token aggregation platform<br/>
-      Thanks to <strong>88API</strong> for sponsoring this project! One API key gives stable access to Claude Opus 5.5, GPT-6.1 Sol, Gemini 3.8 Flash, DeepSeek V4.1 Flash and more, plus image, video and speech models. Free trial credits for new users, official invoices and a 1:1 top-up ratio.
+      Thanks to <strong>88API</strong> for sponsoring this project! One API key for Claude, GPT, Gemini, DeepSeek and more, plus image, video and speech models. Free trial credits and a 1:1 top-up ratio.
     </td>
   </tr>
   <tr>
