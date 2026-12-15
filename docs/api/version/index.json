@@ -1,6 +1,6 @@
 {
-  "version": "6.5.7",
-  "releaseDate": "2026-12-13",
+  "version": "6.5.8",
+  "releaseDate": "2026-12-15",
   "releaseNotes": "- 修复 WorkBuddy 5.13 切换账号显示成功但不生效。\n- 适配 Antigravity 桌面版 2.40 的统一 Google 登录，切换账号正常生效。\n- Windows 之后的更新改为静默安装，装完自动重新打开 EchoBird。",
   "releaseNotesI18n": {
     "zh-cn": "- 修复 WorkBuddy 5.13 切换账号显示成功但不生效。\n- 适配 Antigravity 桌面版 2.40 的统一 Google 登录，切换账号正常生效。\n- Windows 之后的更新改为静默安装，装完自动重新打开 EchoBird。",
