@@ -660,6 +660,13 @@
       "region": "cn",
       "group": "HubCore",
       "edition": "CN Optimized"
+    },
+    {
+      "name": "ChaseLux",
+      "url": "https://chaselux.com/register?promo_code=ECHO-3ML85Y",
+      "baseUrl": "https://chaselux.com/v1",
+      "anthropicUrl": "https://chaselux.com",
+      "region": "cn"
     }
   ]
 }

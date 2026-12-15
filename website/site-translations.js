@@ -33,6 +33,7 @@ export const homeEnglish = {
     '<span>Since 2026.01</span><span>Rust rebuild 2026.03</span><span>Smart Routes 2026.08</span>',
   'relay.88api': 'Claude Opus 5.5, GPT-6.1 Sol and more',
   'relay.hubcore': 'GPT from 0.08×, Claude from 0.35× rate',
+  'relay.chaselux': 'APIs for Claude, GPT and more',
   'relay.contact':
     'Become a sponsor: <a href="mailto:hi@echobird.ai">hi@echobird.ai</a> (Ordered by sponsorship date)',
   'usage.title': 'Usage Island<br />Keep usage on your desktop',

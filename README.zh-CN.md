@@ -46,6 +46,15 @@
       感谢 <strong>HubCore</strong> 赞助了本项目！接入地址：默认 <code>https://api.hubcore.cn</code>，CDN 加速 <code>https://api-cdn.hubcore.cn</code>，美国 <code>https://api-us.hubcore.cn</code>，国内优化 <code>https://api-cn.hubcore.cn</code>。
     </td>
   </tr>
+  <tr>
+    <td width="150" align="center">
+      <a href="https://chaselux.com/register?promo_code=ECHO-3ML85Y"><img src="docs/sponsors/chaselux.png" width="92" alt="ChaseLux" /></a>
+    </td>
+    <td>
+      <a href="https://chaselux.com/register?promo_code=ECHO-3ML85Y"><strong>ChaseLux</strong></a> — Claude 与 GPT 模型 API<br/>
+      感谢 <strong>ChaseLux</strong> 赞助了本项目！接入地址：OpenAI <code>https://chaselux.com/v1</code>，Anthropic <code>https://chaselux.com</code>。
+    </td>
+  </tr>
 </table>
 
 赞助联系：[hi@echobird.ai](mailto:hi@echobird.ai)

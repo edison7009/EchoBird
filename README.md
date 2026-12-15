@@ -46,6 +46,15 @@ This repository hosts the EchoBird website, documentation, changelogs, downloads
       Thanks to <strong>HubCore</strong> for sponsoring this project! Endpoints: default <code>https://api.hubcore.cn</code>, CDN <code>https://api-cdn.hubcore.cn</code>, US <code>https://api-us.hubcore.cn</code>, mainland China optimized <code>https://api-cn.hubcore.cn</code>.
     </td>
   </tr>
+  <tr>
+    <td width="150" align="center">
+      <a href="https://chaselux.com/register?promo_code=ECHO-3ML85Y"><img src="docs/sponsors/chaselux.png" width="92" alt="ChaseLux" /></a>
+    </td>
+    <td>
+      <a href="https://chaselux.com/register?promo_code=ECHO-3ML85Y"><strong>ChaseLux</strong></a> — Claude and GPT model APIs<br/>
+      Thanks to <strong>ChaseLux</strong> for sponsoring this project! Endpoints: OpenAI <code>https://chaselux.com/v1</code>, Anthropic <code>https://chaselux.com</code>.
+    </td>
+  </tr>
 </table>
 
 Sponsorship contact: [hi@echobird.ai](mailto:hi@echobird.ai)

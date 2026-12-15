@@ -17,6 +17,7 @@
   "hero.history": "<span>Sejak 2026.01</span><span>Dibangun ulang dengan Rust pada 2026.03</span><span>Rute cerdas sejak 2026.08</span>",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol, dan lainnya",
   "relay.hubcore": "GPT mulai 0,08×, Claude mulai 0,35×",
+  "relay.chaselux": "API untuk Claude, GPT, dan lainnya",
   "relay.contact": "Menjadi sponsor: <a href=\"mailto:hi@echobird.ai\">hi@echobird.ai</a> (berdasarkan tanggal dukungan)",
   "usage.title": "Pulau penggunaan<br />Pantau penggunaan di desktop",
   "usage.body": "Lihat kuota akun, saldo model, dan waktu pengaturan ulang dalam Pulau penggunaan yang ringkas. Lima tata letak menyesuaikan cara Anda bekerja, agar penggunaan selalu mudah dipantau.",

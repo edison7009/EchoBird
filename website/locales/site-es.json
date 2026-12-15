@@ -17,6 +17,7 @@
   "hero.history": "<span>Desde 2026.01</span><span>Reescrito en Rust en 2026.03</span><span>Rutas inteligentes desde 2026.08</span>",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol y más",
   "relay.hubcore": "GPT desde 0,08×, Claude desde 0,35×",
+  "relay.chaselux": "API para Claude, GPT y más",
   "relay.contact": "Patrocina el proyecto: <a href=\"mailto:hi@echobird.ai\">hi@echobird.ai</a> (por fecha de patrocinio)",
   "usage.title": "Isla de uso<br />Tu consumo siempre en el escritorio",
   "usage.body": "Consulta cuotas de cuentas, saldos de modelos y tiempos de restablecimiento en una isla compacta. Cinco diseños se adaptan a tu forma de trabajar, con el consumo siempre a mano.",

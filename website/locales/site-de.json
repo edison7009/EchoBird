@@ -17,6 +17,7 @@
   "hero.history": "<span>Seit 2026.01</span><span>In Rust neu entwickelt 2026.03</span><span>Intelligentes Routing seit 2026.08</span>",
   "relay.88api": "Claude Opus 5.5, GPT-6.1 Sol und mehr",
   "relay.hubcore": "GPT ab 0,08×, Claude ab 0,35×",
+  "relay.chaselux": "APIs für Claude, GPT und mehr",
   "relay.contact": "Sponsor werden: <a href=\"mailto:hi@echobird.ai\">hi@echobird.ai</a> (nach Sponsoring-Datum)",
   "usage.title": "Verbrauchsinsel<br />Dein Verbrauch direkt auf dem Desktop",
   "usage.body": "Behalte Kontokontingente, Modellguthaben und Rücksetzzeiten in einer kompakten Verbrauchsinsel im Blick. Fünf Layouts passen sich deiner Arbeitsweise an, damit dein Verbrauch stets griffbereit bleibt.",

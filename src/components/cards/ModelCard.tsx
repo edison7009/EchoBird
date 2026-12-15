@@ -107,12 +107,14 @@ export const getModelIcon = (name: string, modelId?: string): string | null => {
     // its own name only, so it never outranks a recognized model brand above.
     [['88api'], '88api'],
     [['hubcore'], 'hubcore'],
+    [['chaselux'], 'chaselux'],
   ];
 
   for (const [keywords, icon] of iconMap) {
     if (keywords.some((kw) => text.includes(kw))) {
       if (icon === 'kilo') return './icons/tools/kilo.png';
       if (icon === '88api') return './icons/models/88api.png';
+      if (icon === 'chaselux') return './icons/models/chaselux.png';
       if (icon === 'byteplus') return './icons/models/byteplus.png';
       if (icon === 'qianwen') return './icons/models/qianwen.png';
       if (icon === 'meta') return './icons/models/meta.png';

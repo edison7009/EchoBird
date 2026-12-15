@@ -17,6 +17,7 @@
   "hero.history": "<span>2026.01 開始</span><span>2026.03 Rust で再構築</span><span>2026.08 スマートルーティング</span>",
   "relay.88api": "Claude Opus 5.5、GPT-6.1 Sol など",
   "relay.hubcore": "GPT 0.08倍から、Claude 0.35倍から",
+  "relay.chaselux": "Claude、GPT などのモデル API",
   "relay.contact": "スポンサーのお問い合わせ：<a href=\"mailto:hi@echobird.ai\">hi@echobird.ai</a>（協賛日順）",
   "usage.title": "使用量アイランド<br />使用状況をデスクトップに",
   "usage.body": "アカウントの利用枠、モデルの残高、リセット時刻をコンパクトなアイランドで確認。5 種類のレイアウトが作業スタイルに合わせて展開し、使用状況をいつでも把握できます。",
