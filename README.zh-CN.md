@@ -42,7 +42,7 @@
       <a href="https://hubcore.cn"><img src="docs/sponsors/hubcore.svg" width="92" alt="HubCore" /></a>
     </td>
     <td>
-      <a href="https://hubcore.cn"><strong>HubCore</strong></a> — GPT 0.08 倍率起，Claude 0.35 倍率起<br/>
+      <a href="https://hubcore.cn"><strong>HubCore</strong></a> — 充值 1:1 刀，GPT 0.08 倍率起，Claude 0.35 倍率起<br/>
       感谢 <strong>HubCore</strong> 赞助了本项目！接入地址：默认 <code>https://api.hubcore.cn</code>，CDN 加速 <code>https://api-cdn.hubcore.cn</code>，美国 <code>https://api-us.hubcore.cn</code>，国内优化 <code>https://api-cn.hubcore.cn</code>。
     </td>
   </tr>

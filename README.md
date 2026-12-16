@@ -42,7 +42,7 @@ This repository hosts the EchoBird website, documentation, changelogs, downloads
       <a href="https://hubcore.cn"><img src="docs/sponsors/hubcore.svg" width="92" alt="HubCore" /></a>
     </td>
     <td>
-      <a href="https://hubcore.cn"><strong>HubCore</strong></a> — GPT from 0.08×, Claude from 0.35× rate<br/>
+      <a href="https://hubcore.cn"><strong>HubCore</strong></a> — 1:1 USD top-up, GPT from 0.08× pricing, Claude from 0.35× pricing<br/>
       Thanks to <strong>HubCore</strong> for sponsoring this project! Endpoints: default <code>https://api.hubcore.cn</code>, CDN <code>https://api-cdn.hubcore.cn</code>, US <code>https://api-us.hubcore.cn</code>, mainland China optimized <code>https://api-cn.hubcore.cn</code>.
     </td>
   </tr>
