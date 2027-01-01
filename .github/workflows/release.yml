@@ -226,7 +226,7 @@ jobs:
 
       - name: Set up Python for installer validation
         if: runner.os != 'macOS' && inputs.platforms != 'macos-arm'
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
